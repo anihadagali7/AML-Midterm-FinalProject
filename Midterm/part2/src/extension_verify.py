@@ -3,13 +3,13 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize,resolve,digest
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.improvement_report import audit_track
-from Midterm.part2.src.extension_common import current,OUT,PREVIOUS,REFERENCES,previous_packet
-from Midterm.part2.src.extension_meta import RECIPES as META_RECIPES
-from Midterm.part2.src.extension_neighbors import RECIPES as NN_RECIPES
-from Midterm.part2.src.extension_followthrough import DECISION,selection
+from benchmark_protocol import initialize,resolve,digest
+from experiments import ROOT
+from improvement_report import audit_track
+from extension_common import current,OUT,PREVIOUS,REFERENCES,previous_packet
+from extension_meta import RECIPES as META_RECIPES
+from extension_neighbors import RECIPES as NN_RECIPES
+from extension_followthrough import DECISION,selection
 
 
 def verify():

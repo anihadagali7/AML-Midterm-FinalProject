@@ -5,8 +5,8 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.extension_followthrough import infer
+from experiments import ROOT
+from extension_followthrough import infer
 
 
 def main():

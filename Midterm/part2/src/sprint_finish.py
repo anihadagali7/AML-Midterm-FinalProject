@@ -4,14 +4,14 @@ import hashlib
 import json
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize,resolve,digest,DIRECTORY
-from Midterm.part2.src.experiments import ROOT,load_data
-from Midterm.part2.src.improvement_report import audit_track,paired_interval
-from Midterm.part2.src.local_benchmark import predict_and_score
-from Midterm.part2.src.sprint_refine import load_components,native_components,blend,DEPENDENCIES,current as refine_current
-from Midterm.part2.src.sprint_benchmark import OUT,DECISION
-from Midterm.part2.src.sprint_export import BUNDLE,LEGACY
-from Midterm.part2.src.sprint_tree_export import current as tree_current
+from benchmark_protocol import initialize,resolve,digest,DIRECTORY
+from experiments import ROOT,load_data
+from improvement_report import audit_track,paired_interval
+from local_benchmark import predict_and_score
+from sprint_refine import load_components,native_components,blend,DEPENDENCIES,current as refine_current
+from sprint_benchmark import OUT,DECISION
+from sprint_export import BUNDLE,LEGACY
+from sprint_tree_export import current as tree_current
 
 CONTROLS={"file11":dict(legacy=.2),"file13":dict(legacy=.3),"file15":dict(legacy=.2,tree=.1,trend=.1)}
 RECIPES={f"path{a:g}":dict(legacy=.3-.1*a,tree=.1*a,trend=.1*a) for a in [.25,.5,.75,1.25,1.5]}

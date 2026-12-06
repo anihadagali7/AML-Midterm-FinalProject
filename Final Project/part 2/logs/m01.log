@@ -1,0 +1,5 @@
+[classical] official: 52s  emb_lr=0.5859  know_lr=0.6087  know_cb=0.5958  knowtext_cb=0.5788
+[classical] w2007: 48s  emb_lr=0.6023  know_lr=0.6085  know_cb=0.6298  knowtext_cb=0.5870
+[classical] w2009: 52s  emb_lr=0.5836  know_lr=0.5894  know_cb=0.6064  knowtext_cb=0.5754
+[classical] w2011: 53s  emb_lr=0.4734  know_lr=0.4898  know_cb=0.5079  knowtext_cb=0.4586
+[classical] test: 44s

@@ -1,9 +1,9 @@
 """Frozen fast iteration around the scored 0.58609 file 10."""
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from Midterm.part2.src.extension_neighbors import x_meta
-from Midterm.part2.src.improvement_models import recency_weights
-from Midterm.part2.src.ani_models import onehot
+from extension_neighbors import x_meta
+from improvement_models import recency_weights
+from ani_models import onehot
 
 BASELINE = "file10"
 RECIPES = {}

@@ -3,7 +3,7 @@ import numpy as np
 from scipy import sparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from Midterm.part2.src.experiments import Features,matrix
+from experiments import Features,matrix
 
 
 class OurLinear:

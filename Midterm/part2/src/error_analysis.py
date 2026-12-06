@@ -5,7 +5,7 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.experiments import ROOT, OUT, REASONS, PHASES, metrics, load_data
+from experiments import ROOT, OUT, REASONS, PHASES, metrics, load_data
 
 
 def reason_labels():

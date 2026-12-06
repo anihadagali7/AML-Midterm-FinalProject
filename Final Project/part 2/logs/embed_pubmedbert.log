@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11666.15it/s]
+10,550 rows, 165,061 unique criteria on mps
+  0/165,061
+  25,600/165,061
+  51,200/165,061
+  76,800/165,061
+  102,400/165,061
+  128,000/165,061
+  153,600/165,061
+  0/3,087
+  0/7,969
+saved /Users/anihadagali/Documents/AML-Midterm/Final Project/part 2/cache/emb_pubmedbert.npz

@@ -14,11 +14,11 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.ani_models import AniFeatures
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest, DIRECTORY
-from Midterm.part2.src.experiments import ROOT, load_data
-from Midterm.part2.src.improvement_models import RECIPES, TAUS, fit_bank, fit_recipes, replay
-from Midterm.part2.src.local_benchmark import predict_and_score, summarize
+from ani_models import AniFeatures
+from benchmark_protocol import initialize, resolve, digest, DIRECTORY
+from experiments import ROOT, load_data
+from improvement_models import RECIPES, TAUS, fit_bank, fit_recipes, replay
+from local_benchmark import predict_and_score, summarize
 
 OUT = ROOT / "experiments/stack_improvements"
 

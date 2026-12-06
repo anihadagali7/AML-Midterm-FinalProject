@@ -6,9 +6,9 @@ is a conservative interpolation toward Ani's existing Phase III alternative.
 """
 import json
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize,digest
-from Midterm.part2.src.local_benchmark import run_directory,predict_and_score,summarize
-from Midterm.part2.src.experiments import ROOT
+from benchmark_protocol import initialize,digest
+from local_benchmark import run_directory,predict_and_score,summarize
+from experiments import ROOT
 
 WEIGHTS={'ani_mild_phase3_trend':{'ani_stack':.75,'ani_phase3_trend':.25},
          'ani_anchored_linear25':{'ani_stack':.75,'our_linear':.25}}

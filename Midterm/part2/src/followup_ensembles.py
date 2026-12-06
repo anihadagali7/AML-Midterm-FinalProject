@@ -8,9 +8,9 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.experiments import ROOT,OUT,PHASES,load_data,split_data,metrics
-from Midterm.part2.src.ensemble_search import collect,weighted
-from Midterm.part2.src.submission_models import predict,reported_kaggle_score
+from experiments import ROOT,OUT,PHASES,load_data,split_data,metrics
+from ensemble_search import collect,weighted
+from submission_models import predict,reported_kaggle_score
 
 
 def run():

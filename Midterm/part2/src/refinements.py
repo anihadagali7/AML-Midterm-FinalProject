@@ -13,7 +13,7 @@ from sklearn.preprocessing import StandardScaler, normalize
 from sklearn.naive_bayes import MultinomialNB
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Descriptors, rdFingerprintGenerator
-from Midterm.part2.src.experiments import ROOT, OUT, PHASES, load_data, prepare, matrix, metrics
+from experiments import ROOT, OUT, PHASES, load_data, prepare, matrix, metrics
 
 RDLogger.DisableLog('rdApp.*')
 

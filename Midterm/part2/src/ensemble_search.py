@@ -2,7 +2,7 @@
 import json
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.experiments import OUT, load_data, split_data, metrics
+from experiments import OUT, load_data, split_data, metrics
 
 FAMILIES=['linear','refined','extra','boosted','robust','yearcap']
 

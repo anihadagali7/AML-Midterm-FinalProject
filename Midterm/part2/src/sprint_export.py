@@ -9,13 +9,13 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from Midterm.part2.src.ani_models import BASES, predict_base
-from Midterm.part2.src.benchmark_protocol import initialize, digest
-from Midterm.part2.src.experiments import ROOT, load_data
-from Midterm.part2.src.extension_neighbors import RECIPES as NEIGHBOR_RECIPES, neighbor_predictions, x_meta, fit_recipes as fit_neighbors
-from Midterm.part2.src.improvement_models import RECIPES as ORIGINAL_RECIPES, fit_recipes as fit_original, meta_inputs, recency_weights
-from Midterm.part2.src.sprint_models import RECIPES, design
-from Midterm.part2.src.sprint_benchmark import current, OUT
+from ani_models import BASES, predict_base
+from benchmark_protocol import initialize, digest
+from experiments import ROOT, load_data
+from extension_neighbors import RECIPES as NEIGHBOR_RECIPES, neighbor_predictions, x_meta, fit_recipes as fit_neighbors
+from improvement_models import RECIPES as ORIGINAL_RECIPES, fit_recipes as fit_original, meta_inputs, recency_weights
+from sprint_models import RECIPES, design
+from sprint_benchmark import current, OUT
 
 BUNDLE = ROOT / "experiments/ani_extensions/cache/decision/final/submission_bundle.joblib"
 LEGACY = OUT / "cache/legacy_full.joblib"

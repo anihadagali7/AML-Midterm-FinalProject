@@ -5,7 +5,7 @@ import gc
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
-from Midterm.part2.src.ani_models import AniFeatures, BASES, fit_base, predict_base, onehot
+from ani_models import AniFeatures, BASES, fit_base, predict_base, onehot
 
 TAUS = {"unweighted": None, "recent": 3., "moderate": 6.}
 # Freeze this registry before scoring. Do not silently add a post-hoc winner.

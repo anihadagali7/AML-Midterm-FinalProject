@@ -9,14 +9,14 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest, DIRECTORY
-from Midterm.part2.src.experiments import ROOT, load_data
-from Midterm.part2.src.improvement_report import audit_track, paired_interval
-from Midterm.part2.src.local_benchmark import predict_and_score
-from Midterm.part2.src.sprint_benchmark import OUT, DECISION, current as initial_current
-from Midterm.part2.src.sprint_tree_export import current as tree_current
-from Midterm.part2.src.sprint_export import BUNDLE, LEGACY, native_packets, original_components
-from Midterm.part2.src.sprint_tree import dense
+from benchmark_protocol import initialize, resolve, digest, DIRECTORY
+from experiments import ROOT, load_data
+from improvement_report import audit_track, paired_interval
+from local_benchmark import predict_and_score
+from sprint_benchmark import OUT, DECISION, current as initial_current
+from sprint_tree_export import current as tree_current
+from sprint_export import BUNDLE, LEGACY, native_packets, original_components
+from sprint_tree import dense
 
 CONTROLS = {
     "file10": {}, "file11": {"legacy": .2},

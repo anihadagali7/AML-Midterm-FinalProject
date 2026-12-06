@@ -10,10 +10,10 @@ import pandas as pd
 from scipy import sparse
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import ExtraTreesClassifier
-from Midterm.part2.src.experiments import ROOT, OUT, PHASES, load_data, prepare, matrix, fit_linear, predict_linear, metrics
-from Midterm.part2.src.boosted import transform_dense
-from Midterm.part2.src.ensemble_search import collect, weighted
-from Midterm.part2.src.refinements import interactions
+from experiments import ROOT, OUT, PHASES, load_data, prepare, matrix, fit_linear, predict_linear, metrics
+from boosted import transform_dense
+from ensemble_search import collect, weighted
+from refinements import interactions
 
 SUBMISSIONS=ROOT/'submissions'
 

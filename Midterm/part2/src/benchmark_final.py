@@ -8,9 +8,9 @@ import hashlib,json
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_models import OurLinear
-from Midterm.part2.src.benchmark_protocol import DIRECTORY,initialize,digest
-from Midterm.part2.src.experiments import ROOT,load_data
+from benchmark_models import OurLinear
+from benchmark_protocol import DIRECTORY,initialize,digest
+from experiments import ROOT,load_data
 
 
 def run():

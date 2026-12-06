@@ -10,12 +10,12 @@ import shutil
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from Midterm.part2.src.ani_models import onehot
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest
-from Midterm.part2.src.experiments import ROOT, load_data
-from Midterm.part2.src.improvement_models import RECIPES, meta_inputs, recency_weights
-from Midterm.part2.src.improvement_report import current, audit_track, eligible, REFERENCES
-from Midterm.part2.src.local_benchmark import predict_and_score
+from ani_models import onehot
+from benchmark_protocol import initialize, resolve, digest
+from experiments import ROOT, load_data
+from improvement_models import RECIPES, meta_inputs, recency_weights
+from improvement_report import current, audit_track, eligible, REFERENCES
+from local_benchmark import predict_and_score
 
 TRENDS = {
     "unweighted_phase3_year": dict(bank="unweighted", tau=None, phases="III", scale=1.),
@@ -114,7 +114,7 @@ def select():
 
 def final():
     import joblib
-    from Midterm.part2.src.improvement_benchmark import packet_path
+    from improvement_benchmark import packet_path
     out = current()
     universe, _ = initialize()
     test = load_data()["test"]

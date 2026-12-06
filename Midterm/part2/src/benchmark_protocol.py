@@ -4,7 +4,7 @@ import hashlib,json
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
-from Midterm.part2.src.experiments import ROOT,load_data
+from experiments import ROOT,load_data
 
 VERSION='part2-local-v1'
 DIRECTORY=ROOT/'experiments/local_benchmark'

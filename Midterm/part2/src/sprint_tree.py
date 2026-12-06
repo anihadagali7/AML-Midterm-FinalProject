@@ -12,13 +12,13 @@ import joblib
 import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
-from Midterm.part2.src.benchmark_protocol import initialize,resolve,digest,DIRECTORY
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.boosted import transform_dense
-from Midterm.part2.src.improvement_models import recency_weights
-from Midterm.part2.src.improvement_report import audit_track
-from Midterm.part2.src.local_benchmark import predict_and_score
-from Midterm.part2.src.sprint_benchmark import OUT,OLD_ALL,current as sprint_current,DECISION
+from benchmark_protocol import initialize,resolve,digest,DIRECTORY
+from experiments import ROOT
+from boosted import transform_dense
+from improvement_models import recency_weights
+from improvement_report import audit_track
+from local_benchmark import predict_and_score
+from sprint_benchmark import OUT,OLD_ALL,current as sprint_current,DECISION
 
 TREE=dict(iterations=1000,depth=6,learning_rate=.035,l2_leaf_reg=6,loss_function="Logloss",
           random_seed=42,thread_count=4,verbose=False,allow_writing_files=False)

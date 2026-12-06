@@ -2,12 +2,12 @@
 import json
 from pathlib import Path
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import digest
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.sprint_benchmark import OUT,current as initial_current
-from Midterm.part2.src.sprint_tree_export import current as tree_current
-from Midterm.part2.src.sprint_refine import current as refine_current
-from Midterm.part2.src.sprint_finish import current as finish_current
+from benchmark_protocol import digest
+from experiments import ROOT
+from sprint_benchmark import OUT,current as initial_current
+from sprint_tree_export import current as tree_current
+from sprint_refine import current as refine_current
+from sprint_finish import current as finish_current
 
 
 def run():

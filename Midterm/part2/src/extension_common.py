@@ -6,9 +6,9 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest, DIRECTORY
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.improvement_report import audit_track
+from benchmark_protocol import initialize, resolve, digest, DIRECTORY
+from experiments import ROOT
+from improvement_report import audit_track
 
 PREVIOUS = ROOT / "experiments/stack_improvements/runs/097ac8161372126d"
 CACHE = ROOT / "experiments/stack_improvements/cache/097ac8161372126d"

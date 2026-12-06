@@ -10,10 +10,10 @@ from scipy.special import expit
 from scipy.optimize import minimize
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier
-from Midterm.part2.src.ani_models import onehot
-from Midterm.part2.src.improvement_models import recency_weights, meta_inputs
-from Midterm.part2.src.extension_common import register, previous_packet, controls, summary, resolve
-from Midterm.part2.src.local_benchmark import predict_and_score
+from ani_models import onehot
+from improvement_models import recency_weights, meta_inputs
+from extension_common import register, previous_packet, controls, summary, resolve
+from local_benchmark import predict_and_score
 
 RECIPES = {}
 for tau in [1.,1.5,2.]:

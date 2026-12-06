@@ -2,12 +2,12 @@
 import json
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.improvement_models import RECIPES
-from Midterm.part2.src.improvement_trends import TRENDS
-from Midterm.part2.src.improvement_text import TEXT_RECIPES
-from Midterm.part2.src.improvement_report import current, audit_track, REFERENCES
+from benchmark_protocol import initialize, resolve, digest
+from experiments import ROOT
+from improvement_models import RECIPES
+from improvement_trends import TRENDS
+from improvement_text import TEXT_RECIPES
+from improvement_report import current, audit_track, REFERENCES
 
 
 def verify():

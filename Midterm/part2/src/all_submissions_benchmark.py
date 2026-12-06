@@ -12,11 +12,11 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.all_submission_models import LegacySubmissions, recipes
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest, DIRECTORY
-from Midterm.part2.src.experiments import ROOT, load_data
-from Midterm.part2.src.local_benchmark import predict_and_score
-from Midterm.part2.src.improvement_report import audit_track
+from all_submission_models import LegacySubmissions, recipes
+from benchmark_protocol import initialize, resolve, digest, DIRECTORY
+from experiments import ROOT, load_data
+from local_benchmark import predict_and_score
+from improvement_report import audit_track
 
 OUT = ROOT / "experiments/all_submissions"
 EXTENSION = ROOT / "experiments/ani_extensions/decision"

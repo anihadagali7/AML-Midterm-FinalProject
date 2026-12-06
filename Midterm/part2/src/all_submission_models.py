@@ -5,10 +5,10 @@ import numpy as np
 from sklearn.decomposition import TruncatedSVD
 from sklearn.linear_model import LogisticRegression
 from catboost import CatBoostClassifier
-from Midterm.part2.src.benchmark_models import OurLinear
-from Midterm.part2.src.boosted import transform_dense
-from Midterm.part2.src.ensemble_search import weighted
-from Midterm.part2.src.experiments import ROOT, matrix
+from benchmark_models import OurLinear
+from boosted import transform_dense
+from ensemble_search import weighted
+from experiments import ROOT, matrix
 
 LINEAR_NAMES = ["text_wordwide_C2", "recency_criteria_C2_half6",
                 "recency_clinical_C0.5_half3"]

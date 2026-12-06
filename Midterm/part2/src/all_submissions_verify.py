@@ -4,11 +4,11 @@ import hashlib
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.all_submissions_benchmark import current, NAMES, EXTENSION, ALIASES
-from Midterm.part2.src.all_submission_models import recipes
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest, DIRECTORY
-from Midterm.part2.src.experiments import ROOT, load_data
-from Midterm.part2.src.improvement_report import audit_track
+from all_submissions_benchmark import current, NAMES, EXTENSION, ALIASES
+from all_submission_models import recipes
+from benchmark_protocol import initialize, resolve, digest, DIRECTORY
+from experiments import ROOT, load_data
+from improvement_report import audit_track
 
 
 def verify():

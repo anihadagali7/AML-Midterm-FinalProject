@@ -19,10 +19,10 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss
-from Midterm.part2.src.ani_models import AniStack
-from Midterm.part2.src.benchmark_models import OurLinear
-from Midterm.part2.src.benchmark_protocol import DIRECTORY,initialize,resolve,digest
-from Midterm.part2.src.experiments import ROOT,PHASES,metrics
+from ani_models import AniStack
+from benchmark_models import OurLinear
+from benchmark_protocol import DIRECTORY,initialize,resolve,digest
+from experiments import ROOT,PHASES,metrics
 
 MODELS=['ani_stack','ani_meta_C0.3','ani_phase3_trend','our_linear','blend_ani75_linear25','blend_ani50_linear50']
 

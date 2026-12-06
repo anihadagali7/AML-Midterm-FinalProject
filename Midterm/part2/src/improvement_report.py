@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest
-from Midterm.part2.src.experiments import ROOT, metrics, load_data
-from Midterm.part2.src.improvement_models import RECIPES
+from benchmark_protocol import initialize, resolve, digest
+from experiments import ROOT, metrics, load_data
+from improvement_models import RECIPES
 
 OUT = ROOT / "experiments/stack_improvements"
 REFERENCES = ["ani_stack", "ani_first"]
@@ -137,8 +137,8 @@ def select():
 
 
 def comparisons():
-    from Midterm.part2.src.improvement_trends import TRENDS
-    from Midterm.part2.src.improvement_text import TEXT_RECIPES
+    from improvement_trends import TRENDS
+    from improvement_text import TEXT_RECIPES
     out = current()
     universe, protocol = initialize()
     all_intervals = []
@@ -162,8 +162,8 @@ def comparisons():
 
 
 def export():
-    from Midterm.part2.src.improvement_trends import TRENDS
-    from Midterm.part2.src.improvement_text import TEXT_RECIPES
+    from improvement_trends import TRENDS
+    from improvement_text import TEXT_RECIPES
     out = current()
     selection = json.loads((out / "selection.json").read_text())
     assert (out / "robustness/verification.json").exists(), "Complete the predeclared robustness check first"

@@ -240,5 +240,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=["screen"], default="screen")
     args = parser.parse_args()
-    from Midterm.part2.src.experiments import screen
+    from experiments import screen
     screen()

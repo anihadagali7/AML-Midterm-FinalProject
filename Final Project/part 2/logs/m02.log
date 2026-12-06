@@ -1,0 +1,5 @@
+[hint_lite] official: 36s  hint_lite=0.5932
+[hint_lite] w2007: 24s  hint_lite=0.5880
+[hint_lite] w2009: 30s  hint_lite=0.5714
+[hint_lite] w2011: 63s  hint_lite=0.4613
+[hint_lite] test: 79s

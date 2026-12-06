@@ -2,12 +2,12 @@
 import json
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize,resolve,digest,DIRECTORY
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.improvement_report import audit_track
-from Midterm.part2.src.sprint_finish import current,NAMES,CONTROLS,RECIPES
-from Midterm.part2.src.sprint_benchmark import DECISION
-from Midterm.part2.src.sprint_report import table
+from benchmark_protocol import initialize,resolve,digest,DIRECTORY
+from experiments import ROOT
+from improvement_report import audit_track
+from sprint_finish import current,NAMES,CONTROLS,RECIPES
+from sprint_benchmark import DECISION
+from sprint_report import table
 
 
 def run():

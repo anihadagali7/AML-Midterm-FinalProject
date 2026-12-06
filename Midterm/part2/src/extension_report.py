@@ -7,11 +7,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import nbformat
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.extension_common import OUT,REFERENCES,current
-from Midterm.part2.src.extension_followthrough import DECISION,selection
-from Midterm.part2.src.extension_meta import RECIPES as META_RECIPES
-from Midterm.part2.src.extension_neighbors import RECIPES as NN_RECIPES
+from experiments import ROOT
+from extension_common import OUT,REFERENCES,current
+from extension_followthrough import DECISION,selection
+from extension_meta import RECIPES as META_RECIPES
+from extension_neighbors import RECIPES as NN_RECIPES
 
 
 def table(df):

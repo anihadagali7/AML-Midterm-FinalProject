@@ -4,10 +4,10 @@ for key in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]
     os.environ.setdefault(key, "4")
 import json
 import joblib
-from Midterm.part2.src.all_submission_models import LegacySubmissions
-from Midterm.part2.src.benchmark_protocol import initialize, digest
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.sprint_export import LEGACY
+from all_submission_models import LegacySubmissions
+from benchmark_protocol import initialize, digest
+from experiments import ROOT
+from sprint_export import LEGACY
 
 
 def run():

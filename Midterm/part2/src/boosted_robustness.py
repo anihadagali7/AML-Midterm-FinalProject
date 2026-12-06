@@ -7,8 +7,8 @@ import joblib
 import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
-from Midterm.part2.src.experiments import OUT, PHASES, load_data, prepare, metrics
-from Midterm.part2.src.boosted import dense_features
+from experiments import OUT, PHASES, load_data, prepare, metrics
+from boosted import dense_features
 
 
 def run():

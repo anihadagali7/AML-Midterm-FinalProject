@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.metrics import RocCurveDisplay, PrecisionRecallDisplay
-from Midterm.part2.src.experiments import ROOT,OUT,PHASES,load_data
+from experiments import ROOT,OUT,PHASES,load_data
 
 FIGURES=OUT/'figures'
 

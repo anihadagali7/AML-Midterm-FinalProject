@@ -12,11 +12,11 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from Midterm.part2.src.ani_models import AniStack
-from Midterm.part2.src.benchmark_models import OurLinear
-from Midterm.part2.src.benchmark_protocol import initialize,resolve,digest
-from Midterm.part2.src.local_benchmark import run_directory,predict_and_score,summarize
-from Midterm.part2.src.experiments import ROOT
+from ani_models import AniStack
+from benchmark_models import OurLinear
+from benchmark_protocol import initialize,resolve,digest
+from local_benchmark import run_directory,predict_and_score,summarize
+from experiments import ROOT
 
 
 def run():

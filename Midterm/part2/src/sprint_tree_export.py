@@ -6,12 +6,12 @@ import joblib
 import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
-from Midterm.part2.src.benchmark_protocol import initialize,digest
-from Midterm.part2.src.experiments import ROOT,load_data
-from Midterm.part2.src.improvement_models import recency_weights
-from Midterm.part2.src.sprint_tree import TREE,RECIPES,dense
-from Midterm.part2.src.sprint_benchmark import OUT
-from Midterm.part2.src.sprint_export import BUNDLE,LEGACY,native_packets,original_components
+from benchmark_protocol import initialize,digest
+from experiments import ROOT,load_data
+from improvement_models import recency_weights
+from sprint_tree import TREE,RECIPES,dense
+from sprint_benchmark import OUT
+from sprint_export import BUNDLE,LEGACY,native_packets,original_components
 
 
 def current():

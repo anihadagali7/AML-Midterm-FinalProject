@@ -5,7 +5,7 @@ os.environ.setdefault('OPENBLAS_NUM_THREADS','4')
 import json
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.experiments import OUT,load_data,prepare,matrix,fit_linear,predict_linear,metrics
+from experiments import OUT,load_data,prepare,matrix,fit_linear,predict_linear,metrics
 
 
 def run():

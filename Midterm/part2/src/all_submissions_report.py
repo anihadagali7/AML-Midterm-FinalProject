@@ -7,10 +7,10 @@ import matplotlib.pyplot as plt
 import nbformat
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.all_submissions_benchmark import current, NAMES, EXTENSION, SOURCES
-from Midterm.part2.src.benchmark_protocol import initialize, digest
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.improvement_report import audit_track, paired_interval
+from all_submissions_benchmark import current, NAMES, EXTENSION, SOURCES
+from benchmark_protocol import initialize, digest
+from experiments import ROOT
+from improvement_report import audit_track, paired_interval
 
 TARGET = "10_ani_fast2_neighbors_half"
 

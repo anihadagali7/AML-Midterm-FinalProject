@@ -4,8 +4,8 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import DIRECTORY,initialize,resolve,digest
-from Midterm.part2.src.experiments import ROOT
+from benchmark_protocol import DIRECTORY,initialize,resolve,digest
+from experiments import ROOT
 
 
 def run(verify_cache=False):

@@ -9,8 +9,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator,FormatStrFormatter
-from Midterm.part2.src.benchmark_protocol import DIRECTORY,initialize
-from Midterm.part2.src.experiments import ROOT
+from benchmark_protocol import DIRECTORY,initialize
+from experiments import ROOT
 
 LABELS={'ani_stack':'Ani stack','ani_meta_C0.3':'Stronger meta L2','ani_phase3_trend':'Full Phase III trend',
         'our_linear':'Our linear component','blend_ani75_linear25':'75% Ani + 25% linear',

@@ -6,8 +6,8 @@ import json,time
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.experiments import ROOT,load_data,metrics
-from Midterm.part2.src.ani_models import AniFeatures,AniStack,BASES
+from experiments import ROOT,load_data,metrics
+from ani_models import AniFeatures,AniStack,BASES
 
 OUT=ROOT/'experiments/ani_comparison'
 

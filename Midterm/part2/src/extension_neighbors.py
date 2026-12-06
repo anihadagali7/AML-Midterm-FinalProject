@@ -12,11 +12,11 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold
 from sklearn.linear_model import LogisticRegression
-from Midterm.part2.src.ani_models import AniFeatures, BASES, PHASES, fit_base, predict_base
-from Midterm.part2.src.improvement_models import recency_weights, meta_inputs
-from Midterm.part2.src.extension_common import OUT, register, previous_packet, controls, summary, resolve
-from Midterm.part2.src.experiments import load_data
-from Midterm.part2.src.local_benchmark import predict_and_score
+from ani_models import AniFeatures, BASES, PHASES, fit_base, predict_base
+from improvement_models import recency_weights, meta_inputs
+from extension_common import OUT, register, previous_packet, controls, summary, resolve
+from experiments import load_data
+from local_benchmark import predict_and_score
 
 FAST={"fast15":1.5,"fast2":2.}
 NEIGHBORS=[dict(view="criteria",k=k,tau=None,power=1) for k in [10,50,200]]+[

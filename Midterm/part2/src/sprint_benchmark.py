@@ -10,15 +10,15 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest, DIRECTORY
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.extension_common import previous_packet, current as extension_current
-from Midterm.part2.src.extension_followthrough import DECISION
-from Midterm.part2.src.extension_neighbors import fit_recipes as fit_neighbors
-from Midterm.part2.src.improvement_models import fit_recipes as fit_original
-from Midterm.part2.src.improvement_report import audit_track
-from Midterm.part2.src.local_benchmark import predict_and_score
-from Midterm.part2.src.sprint_models import RECIPES, BASELINE, predict_recipes
+from benchmark_protocol import initialize, resolve, digest, DIRECTORY
+from experiments import ROOT
+from extension_common import previous_packet, current as extension_current
+from extension_followthrough import DECISION
+from extension_neighbors import fit_recipes as fit_neighbors
+from improvement_models import fit_recipes as fit_original
+from improvement_report import audit_track
+from local_benchmark import predict_and_score
+from sprint_models import RECIPES, BASELINE, predict_recipes
 
 OUT = ROOT / "experiments/leaderboard_sprint"
 OLD_ALL = ROOT / "experiments/all_submissions/runs/8f68385e25e07615"

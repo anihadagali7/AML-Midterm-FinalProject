@@ -10,15 +10,15 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.ani_models import AniFeatures,BASES,predict_base
-from Midterm.part2.src.benchmark_protocol import initialize,resolve,digest
-from Midterm.part2.src.experiments import ROOT,load_data,metrics,PHASES
-from Midterm.part2.src.improvement_models import fit_bank,fit_recipes as baseline_recipes,meta_inputs as baseline_inputs,RECIPES as BASE_RECIPES
-from Midterm.part2.src.improvement_report import audit_track,paired_interval
-from Midterm.part2.src.extension_common import OUT,PREVIOUS,CACHE,REFERENCES,current,previous_packet
-from Midterm.part2.src.extension_meta import RECIPES as META_RECIPES,fit_metas,inputs as meta_inputs
-from Midterm.part2.src.extension_neighbors import RECIPES as NN_RECIPES,fit_extended,fit_recipes as neighbor_recipes,neighbor_predictions,x_meta
-from Midterm.part2.src.local_benchmark import predict_and_score
+from ani_models import AniFeatures,BASES,predict_base
+from benchmark_protocol import initialize,resolve,digest
+from experiments import ROOT,load_data,metrics,PHASES
+from improvement_models import fit_bank,fit_recipes as baseline_recipes,meta_inputs as baseline_inputs,RECIPES as BASE_RECIPES
+from improvement_report import audit_track,paired_interval
+from extension_common import OUT,PREVIOUS,CACHE,REFERENCES,current,previous_packet
+from extension_meta import RECIPES as META_RECIPES,fit_metas,inputs as meta_inputs
+from extension_neighbors import RECIPES as NN_RECIPES,fit_extended,fit_recipes as neighbor_recipes,neighbor_predictions,x_meta
+from local_benchmark import predict_and_score
 
 DECISION=OUT/"decision"
 
@@ -83,7 +83,7 @@ def compare():
                     pairs.append(dict(track=track,**paired_interval(frames,item["model"],reference,kind)))
     pd.DataFrame(pairs).to_csv(DECISION/"paired_comparisons.csv",index=False)
     labels=pd.read_csv(ROOT/"experiments/model_search/reason_labels_for_analysis.csv")
-    from Midterm.part2.src.error_analysis import errors_by_reason
+    from error_analysis import errors_by_reason
     rows=[];phase_rows=[]
     for track in ["strict","published"]:
         _,ev=resolve(universe,next(s for s in protocol["splits"] if s["name"]=="official"))

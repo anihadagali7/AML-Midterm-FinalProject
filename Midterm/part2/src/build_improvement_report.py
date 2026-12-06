@@ -6,8 +6,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import nbformat
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.improvement_report import current, REFERENCES
+from experiments import ROOT
+from improvement_report import current, REFERENCES
 
 
 def table(df):

@@ -17,14 +17,14 @@ import pandas as pd
 from scipy import sparse
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
-from Midterm.part2.src.ani_models import AniFeatures, matrix
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest
-from Midterm.part2.src.experiments import ROOT, load_data
-from Midterm.part2.src.improvement_models import RECIPES, recency_weights, meta_inputs
-from Midterm.part2.src.improvement_report import current, audit_track, eligible
-from Midterm.part2.src.improvement_trends import TRENDS
-from Midterm.part2.src.improvement_benchmark import packet_path
-from Midterm.part2.src.local_benchmark import predict_and_score
+from ani_models import AniFeatures, matrix
+from benchmark_protocol import initialize, resolve, digest
+from experiments import ROOT, load_data
+from improvement_models import RECIPES, recency_weights, meta_inputs
+from improvement_report import current, audit_track, eligible
+from improvement_trends import TRENDS
+from improvement_benchmark import packet_path
+from local_benchmark import predict_and_score
 
 TEXT_RECIPES = {
     "recent_joint_stack": dict(bank="recent", tau=3., extra=[0], trend=False),

@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest
-from Midterm.part2.src.experiments import ROOT
-from Midterm.part2.src.improvement_report import audit_track, paired_interval
-from Midterm.part2.src.sprint_benchmark import current, DECISION, CONTROLS
-from Midterm.part2.src.sprint_models import RECIPES
+from benchmark_protocol import initialize, resolve, digest
+from experiments import ROOT
+from improvement_report import audit_track, paired_interval
+from sprint_benchmark import current, DECISION, CONTROLS
+from sprint_models import RECIPES
 
 
 def table(df):

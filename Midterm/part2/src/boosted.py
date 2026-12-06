@@ -11,7 +11,7 @@ from scipy import sparse
 from sklearn.decomposition import TruncatedSVD
 from sklearn.ensemble import HistGradientBoostingClassifier, ExtraTreesClassifier
 from catboost import CatBoostClassifier
-from Midterm.part2.src.experiments import ROOT, OUT, load_data, prepare, metrics
+from experiments import ROOT, OUT, load_data, prepare, metrics
 
 
 def transform_dense(df, blocks, svds, mask, year_median):

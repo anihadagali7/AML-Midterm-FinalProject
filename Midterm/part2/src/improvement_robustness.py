@@ -9,15 +9,15 @@ import time
 import joblib
 import numpy as np
 import pandas as pd
-from Midterm.part2.src.ani_models import AniFeatures
-from Midterm.part2.src.benchmark_protocol import initialize, resolve, digest
-from Midterm.part2.src.experiments import load_data, ROOT
-from Midterm.part2.src.improvement_benchmark import packet_path
-from Midterm.part2.src.improvement_models import fit_bank, fit_recipes
-from Midterm.part2.src.improvement_trends import fit_trends
-from Midterm.part2.src.improvement_text import TEXT_RECIPES, fit_extra_bank, fit_text
-from Midterm.part2.src.improvement_report import current, audit_track, paired_interval, REFERENCES
-from Midterm.part2.src.local_benchmark import predict_and_score
+from ani_models import AniFeatures
+from benchmark_protocol import initialize, resolve, digest
+from experiments import load_data, ROOT
+from improvement_benchmark import packet_path
+from improvement_models import fit_bank, fit_recipes
+from improvement_trends import fit_trends
+from improvement_text import TEXT_RECIPES, fit_extra_bank, fit_text
+from improvement_report import current, audit_track, paired_interval, REFERENCES
+from local_benchmark import predict_and_score
 
 
 def run(track):
