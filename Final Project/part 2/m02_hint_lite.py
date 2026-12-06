@@ -9,6 +9,7 @@ Mirrors HINT's design at our data scale (Fu et al., 2022, Fig. 5):
   * prediction node         -> pooled representation -> logit.
 Trained with recency-weighted BCE, early stopping on a trial-grouped inner holdout, 5-seed ensemble.
 """
+import sys
 import numpy as np
 import torch
 import torch.nn as nn
@@ -20,7 +21,9 @@ from knowledge import knowledge_features
 
 torch.set_num_threads(4)
 BLOCKS = ("inclusion", "exclusion", "disease", "drug")
-D, SEEDS, MAX_EPOCHS, PATIENCE = 64, 5, 60, 8
+D, SEEDS, MAX_EPOCHS, PATIENCE, LR, NAME = 64, 5, 60, 8, 1e-3, "hint_lite"
+if len(sys.argv) > 1 and sys.argv[1] == "slow":  # longer, gentler schedule (v2)
+    MAX_EPOCHS, PATIENCE, LR, NAME = 200, 20, 2e-4, "hint_lite_v2"
 
 
 class HintLite(nn.Module):
@@ -52,7 +55,7 @@ def train_one(xs, ph, y, w, groups, seed):
     torch.manual_seed(seed)
     fit, hold = next(GroupShuffleSplit(1, test_size=0.15, random_state=seed).split(y, groups=groups))
     model = HintLite([x.shape[1] for x in xs])
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
+    opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-2)
     yt, wt = torch.tensor(y, dtype=torch.float32), torch.tensor(w, dtype=torch.float32)
     best, best_state, bad = np.inf, None, 0
     gen = torch.Generator().manual_seed(seed)
@@ -92,8 +95,8 @@ def fit_predict(train, ev, all_rows):
         model = train_one(xtr, ptr, y, w, train.trial_id.to_numpy(), seed=s)
         with torch.no_grad():
             probs.append(torch.sigmoid(model(xev, pev)).numpy())
-    return {"hint_lite": np.mean(probs, axis=0)}
+    return {NAME: np.mean(probs, axis=0)}
 
 
 if __name__ == "__main__":
-    run("hint_lite", fit_predict)
+    run(NAME, fit_predict)
