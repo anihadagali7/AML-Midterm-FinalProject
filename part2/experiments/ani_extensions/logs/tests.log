@@ -1,7 +1,0 @@
-..............    model  completed_splits  expected_splits  official_logloss  temporal_windows  temporal_mean_logloss  worst_temporal_logloss  cv_completed_repeats  cv_mean_logloss  cv_repeat_std  temporal_mean_delta_vs_ani  cv_mean_delta_vs_ani  complete_comparison
-ani_stack                 1               10               0.5                 0                    NaN                     NaN                     0              NaN            NaN                         NaN                   NaN                False
-..
-----------------------------------------------------------------------
-Ran 16 tests in 1.340s
-
-OK

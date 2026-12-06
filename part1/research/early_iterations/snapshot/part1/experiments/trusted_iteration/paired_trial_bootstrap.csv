@@ -1,3 +1,0 @@
-name,reference,delta,lower_95,upper_95,caveat
-final_r2_control,ani_train_only,0.0064716312056737595,0.0012411347517730504,0.012234042553191491,Descriptive paired trial bootstrap; not adjusted for model selection or correlated training fits.
-final_r2_control,dbscan_train_only,0.02702127659574468,0.009113475177304967,0.04610062056737587,Descriptive paired trial bootstrap; not adjusted for model selection or correlated training fits.

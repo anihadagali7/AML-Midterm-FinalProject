@@ -1,3 +1,0 @@
-pool,delta,lower_95,upper_95,caveat
-train157,0.0038216560509554145,-0.005955414012738846,0.01358811040339703,Descriptive paired-trial bootstrap. Not adjusted for selection or overlapping fits.
-trainval235,0.007801418439716313,0.0028368794326241132,0.013475177304964541,Descriptive paired-trial bootstrap. Not adjusted for selection or overlapping fits.

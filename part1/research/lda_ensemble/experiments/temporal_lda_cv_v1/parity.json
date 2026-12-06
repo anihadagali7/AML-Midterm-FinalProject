@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "native_control_parity": true,
-  "latest_revision_control_parity": true,
-  "query_batch_invariance": true,
-  "temporal_fit_boundaries_verified": true,
-  "class_weight_masses_preserved": true
-}
