@@ -1,1 +1,5 @@
 [knowledge_v2] official: 151s  kt2_base=0.5788  kt2_phase=0.5804  kt2_nn=0.5837  kt2_full=0.5773
+[knowledge_v2] w2007: 140s  kt2_base=0.5870  kt2_phase=0.5877  kt2_nn=0.5865  kt2_full=0.5888
+[knowledge_v2] w2009: 166s  kt2_base=0.5754  kt2_phase=0.5828  kt2_nn=0.5733  kt2_full=0.5779
+[knowledge_v2] w2011: 160s  kt2_base=0.4586  kt2_phase=0.4637  kt2_nn=0.4602  kt2_full=0.4623
+[knowledge_v2] test: 151s

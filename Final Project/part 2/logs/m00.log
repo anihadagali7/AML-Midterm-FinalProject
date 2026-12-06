@@ -2,3 +2,4 @@
 [midterm] w2007: 451s  mid_ani_stack=0.5894  mid_file10=0.5886  mid_legacy01=0.5887  mid_file13=0.5855
 [midterm] w2009: 371s  mid_ani_stack=0.5635  mid_file10=0.5612  mid_legacy01=0.5613  mid_file13=0.5580
 [midterm] w2011: 404s  mid_ani_stack=0.4562  mid_file10=0.4547  mid_legacy01=0.4646  mid_file13=0.4550
+[midterm] test: 521s
