@@ -10,7 +10,8 @@ CS5785 / ECE 5414 / ORIE 5750 Final Project, due **Tuesday Dec 15, 2026, 11:59 P
 | --- | ---: |
 | Pretrained HINT (Part 1 Kaggle) | 0.61076 |
 | Our Midterm Part 2 model (file 13) | 0.58465 |
-| **Part 2 submission 01** (Midterm + new knowledge/text CatBoost) | **0.58153** |
+| Part 2 submission 01 (Midterm + new knowledge/text CatBoost) | 0.58153 |
+| **Part 2 submission 07** (program history + shared-trial pooling) | **0.57799 (3rd place)** |
 
 ## Status
 
@@ -18,9 +19,9 @@ CS5785 / ECE 5414 / ORIE 5750 Final Project, due **Tuesday Dec 15, 2026, 11:59 P
 | --- | --- |
 | Part 1 Q1–Q4 | Done. Write-ups, code, tables and figures are in [part 1/](part%201/) |
 | Part 1 Kaggle (HINT) | Submitted: 0.61076 |
-| Part 2 experiments | Midterm control, 4 new model families, ablations, blending, CatBoost scan and HINT-lite schedule test all run |
-| Part 2 Kaggle | 1 submission: 0.58153 |
-| Not done yet | A final model with 10-seed CatBoost averaging; Part 2 write-up and figures; the 6-page report; the `final/` code folder for Gradescope |
+| Part 2 experiments | Midterm control, knowledge and text models, HINT-lite, protocol stack, program-history ablation, blending, and calibration |
+| Part 2 Kaggle | Best reported score 0.57799 (3rd place) for submission 07. See the [submission ledger](part%202/submissions/LEDGER.md). |
+| Not done yet | 10-seed CatBoost experiment, Part 2 write-up and figures, 6-page report, and `final/` code folder for Gradescope |
 
 ## Folder layout
 
