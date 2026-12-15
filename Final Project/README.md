@@ -9,6 +9,7 @@ CS5785 / ECE 5414 / ORIE 5750 Final Project, due **Tuesday Dec 15, 2026, 11:59 P
 | Result | Kaggle log loss |
 | --- | ---: |
 | Pretrained HINT (Part 1 Kaggle) | 0.61076 |
+| **Part 1 submission 02** (Phase I calibration of pretrained HINT) | **0.60915 (3rd place)** |
 | Our Midterm Part 2 model (file 13) | 0.58465 |
 | Part 2 submission 01 (Midterm + new knowledge/text CatBoost) | 0.58153 |
 | **Part 2 submission 07** (program history + shared-trial pooling) | **0.57799 (3rd place)** |
@@ -18,7 +19,7 @@ CS5785 / ECE 5414 / ORIE 5750 Final Project, due **Tuesday Dec 15, 2026, 11:59 P
 | Item | State |
 | --- | --- |
 | Part 1 Q1–Q4 | Done. Write-ups, code, tables and figures are in [part 1/](part%201/) |
-| Part 1 Kaggle (HINT) | Submitted: 0.61076 |
+| Part 1 Kaggle (HINT) | Best reported score 0.60915 (3rd place) for submission 02. See the [Part 1 results](part%201/HINT_TRIALS.md#kaggle-results). |
 | Part 2 experiments | Midterm control, knowledge and text models, HINT-lite, protocol stack, program-history ablation, blending, and calibration |
 | Part 2 Kaggle | Best reported score 0.57799 (3rd place) for submission 07. See the [submission ledger](part%202/submissions/LEDGER.md). |
 | Not done yet | 10-seed CatBoost experiment, Part 2 write-up and figures, 6-page report, and `final/` code folder for Gradescope |

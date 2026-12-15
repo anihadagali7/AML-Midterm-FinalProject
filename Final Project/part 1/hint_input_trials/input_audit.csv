@@ -1,0 +1,4 @@
+phase,icd_added_ancestors,icd_known_changes,icd_no_known_codes_after_ancestor,icd_no_known_codes_before,icd_parse_differences,protocol_changed,smiles_parse_differences,smiles_recovered_rows
+I,0,0,0,0,0,10,45,0
+II,0,0,0,0,0,7,45,0
+III,0,36,0,3,36,4,40,0
