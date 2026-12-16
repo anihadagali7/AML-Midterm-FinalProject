@@ -4,11 +4,17 @@
 | --- | --- | --- | ---: | ---: |
 | — | Midterm file 13 (reference) | Midterm recipe | 0.5382 (refit control) | 0.58465 |
 | 01 | `p2_01_mid70_knowtext30.csv` | 0.695 · Midterm control + 0.305 · CatBoost(knowledge + PubMedBERT PCs), logit average | 0.5358 (LOSO) | 0.58153 |
-| 07 | [`p2_07_program_history.csv`](p2_07_program_history.csv) | 75% of 02 + 15% program CatBoost + 10% program CatBoost with year, followed by shared-trial pooling | 0.53307 (fixed) | **0.57799 (3rd place)** |
+| 07 | [`p2_07_program_history.csv`](p2_07_program_history.csv) | 75% of 02 + 15% program CatBoost + 10% program CatBoost with year, followed by shared-trial pooling | 0.53307 (fixed) | 0.57799 (3rd place at submission) |
+| 11 | [Combined](followup/p2_11_combined.csv) | Phase-specific weights, HINT-lite and calibration | 0.52860 | 0.58133 |
+| 12 | [More history](program_followup/p2_12_more_history.csv) | 31.25% program history and 18.75% semantic neighbors | 0.53326 | 0.57761 |
+| 15 | [History step](program_followup/p2_15_history_step.csv) | 37.5% program history and 22.5% semantic neighbors | 0.53366 | **0.57750** |
+| 17 | [Criteria matching](program_followup/p2_17_criteria_match.csv) | Adjust 15 using outcomes of trials sharing uncommon eligibility criteria | 0.53288 | 0.57961 |
+
+Submission 15 improved on 07 by 0.00049. The [follow-up results](FOLLOWUP_RESULTS.md) document the reported score order, validation results and reproduction steps. The other generated variants have no reported Kaggle score.
 
 The team reported 07's score and leaderboard rank on December 15, 2026. Its Kaggle loss was 0.00354 lower than submission 01 and 0.00666 lower than the Midterm reference.
 
-## Follow-up variants
+## Initial variants 01–07
 
 Each file has the 1,500 sample submission IDs in order and a finite `label` probability. The scores are phase-mean log loss. The forward average gives equal weight to the three chronological windows. The four-split average also includes official validation.
 
