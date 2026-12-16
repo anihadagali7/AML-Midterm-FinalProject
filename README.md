@@ -12,9 +12,9 @@ The [Part 1 evaluation](Final%20Project/part%201/README.md) uses the original pr
 | [Midterm Part 2, file 13](Midterm/part2/submissions/13_file10_legacy30.csv) | 0.58465 |
 | [Final Part 2, file 15](Final%20Project/part%202/submissions/p2_15_history_step.csv) | **0.57750** |
 
-## [Midterm](Midterm/)
+## [Midterm](Midterm/README.md)
 
-[Hand-in materials](Midterm/submission/README.md) · [Report PDF](Midterm/submission/report.pdf) · [Report source](Midterm/report/main.tex)
+[Replay both winners](Midterm/README.md#check-the-winners) · [Hand-in materials](Midterm/submission/README.md) · [Report PDF](Midterm/submission/report.pdf) · [Report source](Midterm/report/main.tex)
 
 - [Midterm Part 1](Midterm/part1/README.md) predicted stopping reasons. The selected anchored/Cand2 blend scored 0.89935 sample-wise F1.
 - [Midterm Part 2](Midterm/part2/README.md) predicted trial outcomes. The [model history](Midterm/part2/MODEL_DEVELOPMENT.md) explains how recency weighting and recent neighbors entered file 13.

@@ -1,6 +1,6 @@
 # Source-code guide
 
-Edit these files here; execute them with `python part2/run.py SCRIPT.py` from
+Edit these files here; execute them with `python3 Midterm/part2/run.py SCRIPT.py` from
 the repository root. Their original contents are preserved so saved experiment
 hashes and notebook-embedded source continue to match.
 
@@ -19,7 +19,7 @@ hashes and notebook-embedded source continue to match.
 | Checks and reports | `verify_*.py`, `*_verify.py`, `*_report.py`, and `build_*.py`; see [Make targets](../Makefile) |
 
 The [development narrative](../MODEL_DEVELOPMENT.md) explains the decisions
-behind these families. The [experiment index](../experiments/README.md) points
+behind these families. The [experiment index](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/README.md) points
 to their saved evidence. Models and preprocessing are unchanged by the folder
 reorganization; [execution-layout details](../docs/ORGANIZATION.md#why-the-launcher-exists)
 explain how their recorded paths continue to work.

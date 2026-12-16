@@ -12,7 +12,7 @@ appropriate to the workflow:
 For the full environment:
 
 ```sh
-.venv/bin/python -m pip install -r part2/requirements/requirements.txt
+.venv/bin/python -m pip install -r Midterm/part2/requirements/requirements.txt
 ```
 
 The pinned versions are preserved from the recorded work. Choose the same Python

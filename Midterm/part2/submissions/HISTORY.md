@@ -12,12 +12,12 @@ the corresponding commits in the main-integration history.
 
 | Commit | Phase | Evidence |
 | --- | --- | --- |
-| `c12df86` | Initial model search, original ensembles, Ani reproduction and initial fixed benchmark | [Initial experiments](../experiments/model_search), [benchmark](../experiments/local_benchmark/RESULTS.md) |
-| `6f23dd5` | Compare both Ani winners and improvement variants | [Stack improvement results](../experiments/stack_improvements/RESULTS.md) |
-| `135765c` | Recent and sharper neighbor extensions; prepare files 09/10 | [Neighbor extension results](../experiments/ani_extensions/RESULTS.md) |
-| `3a880e9` | Refit and compare all original numbered recipes on identical splits | [Common benchmark](../experiments/all_submissions/RESULTS.md) |
-| `269630e` | Sprint: 32 blend/meta proposals and four recent-tree mixtures; prepare files 11–14 | [Initial sprint](../experiments/leaderboard_sprint/runs/4dc0f274d45bce9e/RESULTS.md), [recent-tree batch](../experiments/leaderboard_sprint/recent_tree/dea847f57c7c07ee/RESULTS.md) |
-| `a250cb9` | Post-first-place tuning: 19 refinements, nine final-slot checks, files 15/16 and the hold decision | [Refinements](../experiments/leaderboard_sprint/refine/2e5c792462013673/RESULTS.md), [final-slot checks](../experiments/leaderboard_sprint/finish/b235582538f63f9c/RESULTS.md) |
+| `c12df86` | Initial model search, original ensembles, Ani reproduction and initial fixed benchmark | [Initial experiments](../experiments/model_search), [benchmark](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/local_benchmark/RESULTS.md) |
+| `6f23dd5` | Compare both Ani winners and improvement variants | [Stack improvement results](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/stack_improvements/RESULTS.md) |
+| `135765c` | Recent and sharper neighbor extensions; prepare files 09/10 | [Neighbor extension results](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/ani_extensions/RESULTS.md) |
+| `3a880e9` | Refit and compare all original numbered recipes on identical splits | [Common benchmark](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/all_submissions/RESULTS.md) |
+| `269630e` | Sprint: 32 blend/meta proposals and four recent-tree mixtures; prepare files 11–14 | [Initial sprint](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/runs/4dc0f274d45bce9e/RESULTS.md), [recent-tree batch](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/recent_tree/dea847f57c7c07ee/RESULTS.md) |
+| `a250cb9` | Post-first-place tuning: 19 refinements, nine final-slot checks, files 15/16 and the hold decision | [Refinements](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/refine/2e5c792462013673/RESULTS.md), [final-slot checks](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/finish/b235582538f63f9c/RESULTS.md) |
 
 These are broad phases. The two sprint batches share `269630e`; the refinement
 and final-slot batches share `a250cb9`. They were not originally committed one
@@ -66,7 +66,7 @@ From the repository root:
 git tag --list 'part2-submission-*'
 git show --stat part2-submission-13-kaggle-0.58465
 git show part2-submission-13-kaggle-0.58465:part2/submissions/13_file10_legacy30.csv > /tmp/part2_winner.csv
-.venv/bin/python part2/run.py verify_submission_tags.py
+python3 Midterm/part2/run.py verify_submission_tags.py
 ```
 
 The verifier checks one distinct commit per record, annotated tags, the score

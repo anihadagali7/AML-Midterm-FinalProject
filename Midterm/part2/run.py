@@ -54,6 +54,9 @@ def prepare_workspace(root=ROOT):
             copy_source(source, target)
         else:
             link_to(source, target)
+    # Git omits the empty output directory. Create it before linking so
+    # historical imports can create experiments/model_search on a fresh clone.
+    (root / "experiments").mkdir(exist_ok=True)
     for folder in ["experiments", "submissions"]:
         link_to(root / folder, workspace / folder)
     link_to(root.parent / "part1", workspace.parent / "part1")
@@ -132,10 +135,10 @@ sys.path.insert(0, str(_workspace))
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in ["-h", "--help"]:
-        print("Usage: python part2/run.py SCRIPT.py [arguments]\n"
-              "       python part2/run.py test [test_pattern.py]\n"
-              "       python part2/run.py list\n\n"
-              "Edit code in part2/src; open saved notebooks in part2/notebooks.\n"
+        print("Usage: python3 Midterm/part2/run.py SCRIPT.py [arguments]\n"
+              "       python3 Midterm/part2/run.py test [test_pattern.py]\n"
+              "       python3 Midterm/part2/run.py list\n\n"
+              "Edit code in Midterm/part2/src and open notebooks in Midterm/part2/notebooks.\n"
               "Training runs only when you select a training script or Make target.")
         return 0
     if args[0] == "list":

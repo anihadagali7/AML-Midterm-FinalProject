@@ -1,6 +1,6 @@
 # Part 1 report guide
 
-The selected winner is **80% anchored / 20% strict-inductive five-seed Cand2**, user-reported Kaggle **0.89935**. This page is generated from retained measurement tables and immutable scored records by `python part1/reporting/build.py`. It does not fit models. [Complete method](MODEL.md) · [Report handoff](REPORT_HANDOFF.md) · [Source tables](reporting/benchmark_comparison.csv) · [Exact submissions](reporting/scored_submissions.csv).
+The selected winner is **80% anchored / 20% strict-inductive five-seed Cand2**, user-reported Kaggle **0.89935**. This page was generated in the [historical checkout](../README.md#historical-experiments-and-notebook-builds) from retained measurement tables and immutable scored records by `python part1/reporting/build.py`. It does not fit models. [Complete method](MODEL.md) · [Report handoff](REPORT_HANDOFF.md) · [Source tables](reporting/benchmark_comparison.csv) · [Exact submissions](reporting/scored_submissions.csv).
 
 ## Comparable results
 
@@ -41,6 +41,6 @@ For the winner's validation result, use `experiments/cand2_followup_v1/results/l
 
 Start with the embedding-based anchored classifier, then explain why adding a small contribution from the graph/cluster/neighbor Cand2 pipeline helped even though standalone Cand2 scored worse. Keep the previous LDA blend as a strong control. Summarize later negative directions: log-odds pooling, altered pseudo-label treatment for Other, learned combiners, explicit diversity penalties, and bounded symbolic regression.
 
-The [research index](RESEARCH_INDEX.html) links each recipe, fixed settings, full results and outcome. The original J audit is a small selected historical panel, not proof of a general-purpose ranking metric. Its ungrouped CV and chronology boundaries differ from the current grouped/earlier-only checks. Use [the matched audit](experiments/cand2_followup_v1/README.md) for those exact definitions and counts; do not mix J and grouped sample-F1 values into one ranking.
+The [research index](RESEARCH_INDEX.html) links each recipe, fixed settings, full results and outcome. The original J audit is a small selected historical panel, not proof of a general-purpose ranking metric. Its ungrouped CV and chronology boundaries differ from the current grouped/earlier-only checks. Use [the matched audit](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/README.md) for those exact definitions and counts; do not mix J and grouped sample-F1 values into one ranking.
 
 Use the selected artifact and method as the report conclusion. No additional model search or submission is queued. Historical studies keep their original preparation-time conclusions; later result records and this guide determine current status.

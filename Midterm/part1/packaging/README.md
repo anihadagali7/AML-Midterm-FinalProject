@@ -1,5 +1,7 @@
 # Part 1 notebook packaging
 
+> The original workflow below uses the [historical checkout](../../README.md#historical-experiments-and-notebook-builds). For the current tree, [replay the winners](../../README.md#check-the-winners).
+
 This builds the report-focused hand-in at `submission/midterm/part1/` without
 changing any frozen experiment, selected model, score record, or annotated tag.
 It started from main `b83f8bd2`, after the new submission layout was pulled.

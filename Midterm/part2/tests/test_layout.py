@@ -22,6 +22,18 @@ class LayoutTests(unittest.TestCase):
         }}))
         (root / "run.py").write_bytes((PROJECT / "run.py").read_bytes())
 
+    def test_missing_experiment_directory_is_writable_and_reused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.fixture(root)
+            (root / "experiments").rmdir()
+            workspace = RUNNER["prepare_workspace"](root)
+            output = workspace / "experiments/model_search/result.txt"
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text("saved")
+            RUNNER["prepare_workspace"](root)
+            self.assertEqual((root / "experiments/model_search/result.txt").read_text(), "saved")
+
     def test_execution_copies_preserve_source_and_share_canonical_artifacts(self):
         with tempfile.TemporaryDirectory(prefix="part2 layout ") as directory:
             root = Path(directory); self.fixture(root)

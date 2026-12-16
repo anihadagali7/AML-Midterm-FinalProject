@@ -1,5 +1,7 @@
 # Part Two: clinical-trial outcome prediction
 
+> The original workflow below uses the [historical checkout](../../README.md#historical-experiments-and-notebook-builds). For the current tree, [replay the winners](../../README.md#check-the-winners).
+
 **Model development:** [why we chose these models and how tuning led to file 13](../MODEL_DEVELOPMENT.md).
 Read this consolidated guide for the hypotheses, unsuccessful trials, benchmark
 decisions, Kaggle feedback, final recipe, and data-use methodology, with links to
@@ -17,14 +19,14 @@ keeps Part One work separate while preserving the original score tags.
 tied to the exact CSV hash in [the ledger](../submissions/leaderboard_results.json).
 Use file 13 as the scored reference for any further experiment.
 
-**Current iteration:** [files 11–16 and the fixed-benchmark comparison](../experiments/leaderboard_sprint/RESULTS.md).
+**Current iteration:** [files 11–16 and the fixed-benchmark comparison](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/RESULTS.md).
 The first upload, file 11, reached first place at 0.58474; file 13 improved to
 0.58465; file 15 worsened to 0.58492. The additional 28 refinements use the same
 13 splits and both preprocessing policies. **Hold the final slot:** file 16's
 small local gains do not justify another upload on current evidence. It remains
 an unsubmitted reserve. Native replay checks pass and all 16 regression tests pass.
 
-**Earlier comparison of files 01–10:** [common benchmark results](../experiments/all_submissions/RESULTS.md)
+**Earlier comparison of files 01–10:** [common benchmark results](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/all_submissions/RESULTS.md)
 and [executed notebook](../notebooks/all_submissions.ipynb). All ten numbered recipes, both Ani
 winners, and the trend control use identical fitting/evaluation trials across the
 ten original splits and three longer-gap checks. Files 02/03 include their full
@@ -38,11 +40,11 @@ The recent-neighbor blend improves all six chronological windows in both
 preprocessing tracks and slightly improves grouped CV versus Ani's recency winner.
 [Submission 09](../submissions/09_ani_replace_knn5.csv) has a larger original-window
 gain, with a small CV regression. **File 09's Kaggle score is unknown.** See the
-[new findings](../experiments/ani_extensions/RESULTS.md), [source-embedded notebook](../notebooks/ani_extensions.ipynb),
+[new findings](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/ani_extensions/RESULTS.md), [source-embedded notebook](../notebooks/ani_extensions.ipynb),
 and [separate extension protocol](EXTENSION_PROTOCOL.md). Native replay and all
 800 extension evaluations are checked; all 16 tests pass.
 
-**Previous comparison of both Ani winners:** [complete findings](../experiments/stack_improvements/RESULTS.md),
+**Previous comparison of both Ani winners:** [complete findings](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/stack_improvements/RESULTS.md),
 [executed notebook](../notebooks/stack_improvements.ipynb), and [testing/selection protocol](IMPROVEMENT_PROTOCOL.md).
 This evaluates 27 recipes on the same ten saved splits under strict and published
 preprocessing, with paired comparisons against both 0.58810 and 0.58688 references.
@@ -50,7 +52,7 @@ It preserves all unsuccessful experiments and keeps unknown Kaggle scores explic
 Use `make -C part2 improve-test` and `make -C part2 improve-verify` from the repository
 root; create `.venv` with `part2/requirements/requirements-benchmark.txt` first.
 
-**Historical recommendation: hold 05/06.** Ani's published 0.58688 model was reproduced. The [original benchmark](../experiments/local_benchmark/RESULTS.md) and selection below are historical; the current best is file 13 at 0.58465. Optional Ani-anchored candidates are documented in [ani_candidates_manifest.json](../submissions/ani_candidates_manifest.json); their Kaggle scores remain unknown.
+**Historical recommendation: hold 05/06.** Ani's published 0.58688 model was reproduced. The [original benchmark](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/local_benchmark/RESULTS.md) and selection below are historical; the current best is file 13 at 0.58465. Optional Ani-anchored candidates are documented in [ani_candidates_manifest.json](../submissions/ani_candidates_manifest.json); their Kaggle scores remain unknown.
 
 The initial four manual submissions and two follow-ups are preserved below. **Lower log loss is better.** Their reference was **0.58688**. Our `03_phase_specialized.csv` scored **0.59562**; `02_text_heavy.csv` improved to **0.58993**. File 10 later reached **0.58609**. Initial candidates 01 and 04 have unknown Kaggle scores. Results are recorded against exact file hashes in [submissions/leaderboard_results.json](../submissions/leaderboard_results.json).
 
@@ -92,7 +94,7 @@ Text models share signal across phases. Separate phase fits and phase interactio
 | 03_phase_specialized | II | 501 | 0.58893 | 0.66809 | 0.75061 | 0.73351 |
 | 03_phase_specialized | III | 363 | 0.50493 | 0.82576 | 0.79966 | 0.88611 |
 
-![Per-phase ROC and precision-recall curves](../experiments/model_search/figures/phase_roc_pr.png)
+![Per-phase ROC and precision-recall curves](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/model_search/figures/phase_roc_pr.png)
 
 ## Stopping-reason error analysis
 
@@ -123,7 +125,7 @@ The baseline incorrectly predicts success for 8 of 9 Phase III efficacy-tagged f
 | III | Other | 8 | 5 | 6 | 2 | 6 |
 | III | No recorded stopping reason | 82 | 46 | 45 | 0 | 0 |
 
-![Baseline and modified false-success rates](../experiments/model_search/figures/reason_errors.png)
+![Baseline and modified false-success rates](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/model_search/figures/reason_errors.png)
 
 Per-category rates, Wilson intervals, known/predicted-label counts, and all four candidates are saved in `experiments/model_search/*reason_errors.csv`. Small groups and predicted reason-label errors limit category-level conclusions. The paired trial-level bootstrap is descriptive and uses the same validation population used for selection.
 

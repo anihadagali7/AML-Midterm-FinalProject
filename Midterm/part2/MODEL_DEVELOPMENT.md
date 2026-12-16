@@ -6,6 +6,32 @@ recency/neighbor extension of Ani's model with our earlier text/tree ensemble.
 This guide explains how the experiments led to that recipe. The linked reports
 retain the complete comparisons, unsuccessful trials, and reproduction commands.
 
+## What carried forward
+
+We expected newer trials to resemble the test cohort more closely. In the
+[strict comparison](../evidence/part2_recency.csv), weighting recent trials
+improved the forward mean but hurt grouped CV. Adding recent neighbors helped
+the forward mean again while giving up some validation performance.
+The [longer-gap windows](../evidence/part2_time_gaps.csv) showed the same direction
+on average. That trade-off motivated keeping the earlier ensemble in the blend.
+
+| Midterm model | Official validation | Forward mean | Grouped CV |
+| --- | ---: | ---: | ---: |
+| Unweighted stack | 0.55737 | 0.54215 | 0.57965 |
+| Recency-weighted stack | 0.55504 | 0.53745 | 0.58741 |
+| File 10, including faster recency and neighbors | 0.55784 | 0.53589 | 0.58689 |
+| [File 13, adding 30% original ensemble](../submission/midterm/part2/results/common_benchmark.csv) | 0.55328 | 0.53341 | 0.57897 |
+
+The [Final Project](../../Final%20Project/MODEL_DEVELOPMENT.md) tested this idea
+independently in both parts. In Part 1 we kept the original HINT result
+(0.61076) and separately moved the Phase I average halfway toward a recent
+historical estimate (0.60915). In Part 2 we refit file 13 on the Final inputs
+and added evidence from related trials. The [matched comparison](../../Final%20Project/part%202/results/comparisons.csv)
+shows validation loss moving from 0.55430 for the refit to 0.55061 for Final
+file 15. Removing program history alone raised that loss to 0.55265 and barely
+changed the forward mean. Several components use recency, so this comparison
+isolates the history features only.
+
 ## The submitted results
 
 Lower log loss is better. These are reported Kaggle results for specific saved
@@ -54,7 +80,7 @@ comparison with his stronger model.
 
 Evidence: [initial methods and diagnostics](docs/EXPERIMENT_OVERVIEW.md#methods-and-comparisons),
 [original ensemble recipes](submissions/manifest.json), and
-[submission review with superseding decisions](experiments/model_search/POST_SUBMISSION_REVIEW.md).
+[submission review with superseding decisions](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/model_search/POST_SUBMISSION_REVIEW.md).
 
 ## 2. Reproduce both Ani models and establish a common benchmark
 
@@ -73,8 +99,8 @@ validation and grouped-CV scores. This showed why a single local ranking was
 insufficient for a test set drawn from later years.
 
 Evidence: [benchmark methodology](docs/LOCAL_TESTING.md),
-[Ani source provenance](experiments/ani_comparison/provenance.json), and
-[all-submission comparison](experiments/all_submissions/RESULTS.md).
+[Ani source provenance](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/ani_comparison/provenance.json), and
+[all-submission comparison](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/all_submissions/RESULTS.md).
 
 ## 3. Learn from the first unsuccessful tuning round
 
@@ -90,7 +116,7 @@ No proposal passed that round's declared selection rule, so we retained Ani.
 The failed recipes remain part of the record.
 
 Evidence: [hypotheses and original selection rule](docs/IMPROVEMENT_PROTOCOL.md),
-[complete findings](experiments/stack_improvements/RESULTS.md), and
+[complete findings](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/stack_improvements/RESULTS.md), and
 [executed notebook](notebooks/stack_improvements.ipynb).
 
 ## 4. Address recency and the neighbor component: file 10
@@ -116,7 +142,7 @@ preprocessing policies. Grouped CV improved slightly against that model;
 supplied-validation loss worsened. Kaggle then improved to **0.58609**.
 
 Evidence: [extension hypotheses and revised rule](docs/EXTENSION_PROTOCOL.md),
-[mechanisms, comparisons, and trade-offs](experiments/ani_extensions/RESULTS.md),
+[mechanisms, comparisons, and trade-offs](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/ani_extensions/RESULTS.md),
 and [executed notebook](notebooks/ani_extensions.ipynb).
 
 ## 5. Test complementary predictions: files 11 and 13
@@ -134,9 +160,9 @@ already-tested 30% weight. File 13 scored **0.58465**, a further 0.00009 gain.
 The small increment argued for cautious refinement rather than extrapolating
 that more of the original ensemble would keep helping.
 
-Evidence: [32-proposal batch and the 20% selection rationale](experiments/leaderboard_sprint/runs/4dc0f274d45bce9e/RESULTS.md),
-[recent-tree comparisons](experiments/leaderboard_sprint/recent_tree/dea847f57c7c07ee/RESULTS.md),
-and [how Kaggle feedback changed the decisions](experiments/leaderboard_sprint/RESULTS.md#what-the-feedback-changed).
+Evidence: [32-proposal batch and the 20% selection rationale](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/runs/4dc0f274d45bce9e/RESULTS.md),
+[recent-tree comparisons](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/recent_tree/dea847f57c7c07ee/RESULTS.md),
+and [how Kaggle feedback changed the decisions](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/RESULTS.md#what-the-feedback-changed).
 
 ## 6. Test further refinements and retain file 13
 
@@ -153,9 +179,9 @@ included zero, and some other metrics regressed. With first place reported and
 one submission slot left, the final decision was to hold it. File 13 remains
 the best scored artifact; no Kaggle improvement is claimed for file 16.
 
-Evidence: [refinements and submission decision](experiments/leaderboard_sprint/refine/2e5c792462013673/RESULTS.md),
-[final-slot alternatives](experiments/leaderboard_sprint/finish/b235582538f63f9c/RESULTS.md),
-and [overall sprint comparison](experiments/leaderboard_sprint/RESULTS.md).
+Evidence: [refinements and submission decision](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/refine/2e5c792462013673/RESULTS.md),
+[final-slot alternatives](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/finish/b235582538f63f9c/RESULTS.md),
+and [overall sprint comparison](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/RESULTS.md).
 
 ## The final recipe and data boundaries
 
@@ -172,7 +198,7 @@ labeled rows for the final submission; we did not simply reuse the old file 01
 predictions fitted on 8,037 rows. Exact weights and artifact provenance are in
 [file 13's submission record](submissions/records/13_kaggle_0.58465.json), the
 [original recipe manifest](submissions/manifest.json), and the
-[export receipt](experiments/leaderboard_sprint/runs/4dc0f274d45bce9e/exports/13_file10_legacy30.json).
+[export receipt](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/runs/4dc0f274d45bce9e/exports/13_file10_legacy30.json).
 
 | Stage | Data use |
 | --- | --- |
@@ -216,9 +242,9 @@ evidence used to choose the submission; they are not untouched estimates for
 the full research process. Final train + validation refits are kept separate
 from the held-out benchmark scores.
 
-For the full record, start with the [benchmark instructions](docs/LOCAL_TESTING.md),
+To [replay the scored probabilities](../README.md#check-the-winners), use the saved components. For the full [historical checkout](../README.md#historical-experiments-and-notebook-builds), start with the [benchmark instructions](docs/LOCAL_TESTING.md),
 [all-submission notebook](notebooks/all_submissions.ipynb), and
-[sprint reproduction commands](experiments/leaderboard_sprint/RESULTS.md#verification-and-reproduction).
+[sprint reproduction commands](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/RESULTS.md#verification-and-reproduction).
 The [cache guide](docs/CACHE_REPRODUCTION.md) explains which fitted artifacts must be
 rebuilt in a fresh checkout. The [trial commits and scored tags](submissions/HISTORY.md)
 and [main-integration mapping](docs/MAIN_INTEGRATION.md) connect this narrative to

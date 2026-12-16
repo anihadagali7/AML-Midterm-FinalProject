@@ -1,1 +1,1 @@
-../../midterm/report/ieeenat_fullname.bst
+../../report/ieeenat_fullname.bst

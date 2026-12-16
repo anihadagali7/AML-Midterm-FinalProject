@@ -1,7 +1,7 @@
 # Part Two manual Kaggle submissions
 
 See [commit and score-tag history](HISTORY.md) for the trial phases and the separate
-record commit for each confirmed submission. Run `python part2/run.py verify_submission_tags.py`
+record commit for each confirmed submission. Run `python3 Midterm/part2/run.py verify_submission_tags.py`
 from the repository root to check every tag against its exact CSV and original evidence.
 
 **Current best: file 13, Kaggle 0.58465, user-reported first place.** The improvement
@@ -14,10 +14,10 @@ The [current ledger](leaderboard_results.json) records the score against its has
 File 15 scored 0.58492 and did not improve it. **Hold file 16 and the final slot:**
 its small local gains are insufficient evidence for another upload. Three of four
 additional uploads have reported results; the user reports nine total submissions.
-See the [common comparison and evidence](../experiments/leaderboard_sprint/RESULTS.md)
+See the [common comparison and evidence](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/RESULTS.md)
 and [four-submission queue](sprint_queue.json).
 
-The [complete common benchmark](../experiments/all_submissions/RESULTS.md) directly
+The [complete common benchmark](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/all_submissions/RESULTS.md) directly
 compares all ten files and both Ani winners on the same fixed splits. Use its
 tables for cross-recipe comparisons; the historical 01–06 temporal scores below
 used a different holdout and should not be compared with the newer scores.
@@ -43,12 +43,12 @@ The chronological uncertainty intervals remain unchanged by the Kaggle result.
 | 15: recent tree and phase trend | 0.532700 | 0.578254 | 0.560879 | 0.58492 |
 | 16: 30% original ensemble + 20% sharp neighbors | 0.533037 | 0.579112 | 0.561154 | Unknown; hold |
 
-See [full findings](../experiments/ani_extensions/RESULTS.md) and the
+See [full findings](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/ani_extensions/RESULTS.md) and the
 [recipes, checksums and native bundle manifest](ani_extensions_manifest.json).
 The export manifest is frozen at its pre-Kaggle state; the current ledger records
 later scores. The all-submission benchmark retains its original ledger snapshot
 so local fitting and selection evidence remain reproducible.
-The [previous research round](../experiments/stack_improvements/RESULTS.md) and its
+The [previous research round](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/stack_improvements/RESULTS.md) and its
 [empty promotion manifest](stack_improvements_manifest.json) remain historical records.
 
 Historical results below used Ani's **0.58688** reference. Our 03 scored **0.59562**, then 02 improved to **0.58993**, file 10 to **0.58609**, and file 11 to **0.58474**. Initial 01/04 remain unscored. **Hold 05/06; use the fixed benchmark for future comparisons.**
@@ -71,7 +71,7 @@ Hold **05/06** after the Ani comparison. The new chronological benchmark favors 
 
 ## Optional Ani-anchored candidates
 
-07 blends 75% of the known 0.58688 reference with 25% of Ani's capped Phase III trend alternative. It has small favorable point differences across both benchmark tracks, but temporal intervals include zero. 08 is an Ani-heavy linear blend: it improves grouped CV but is less consistent across time. Neither has a known Kaggle score. These are historical proposals; file 13 is now the confirmed best. See [the benchmark report](../experiments/local_benchmark/RESULTS.md).
+07 blends 75% of the known 0.58688 reference with 25% of Ani's capped Phase III trend alternative. It has small favorable point differences across both benchmark tracks, but temporal intervals include zero. 08 is an Ani-heavy linear blend: it improves grouped CV but is less consistent across time. Neither has a known Kaggle score. These are historical proposals; file 13 is now the confirmed best. See [the benchmark report](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/local_benchmark/RESULTS.md).
 
 | submission | mean_abs_change_from_ani | kaggle_score |
 | --- | --- | --- |

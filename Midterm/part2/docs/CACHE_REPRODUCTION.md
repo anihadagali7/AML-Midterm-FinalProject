@@ -1,5 +1,7 @@
 # Model caches and source-checkout reproduction
 
+> The original workflow below uses the [historical checkout](../../README.md#historical-experiments-and-notebook-builds). For the current tree, [replay the winners](../../README.md#check-the-winners).
+
 For the full 01–10 comparison, install `requirements-all-submissions.txt`, then
 run `.venv/bin/python part2/run.py all_submissions_benchmark.py --workers 2`,
 `all_submissions_verify.py`, and `all_submissions_report.py`. Legacy fold models
@@ -16,7 +18,7 @@ regenerable and ignored. Rebuild the final bundle with
 the old base bundle too if needed. Replay the recommended candidate using
 `.venv/bin/python part2/run.py extension_predict.py --input part2/data/outcome_test.csv --output /tmp/replayed.csv`.
 Full comparison commands and source are in [ani_extensions.ipynb](../notebooks/ani_extensions.ipynb)
-and the [extension report](../experiments/ani_extensions/RESULTS.md).
+and the [extension report](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/ani_extensions/RESULTS.md).
 
 The repository includes the complete experiment code, executed notebooks, supplied data, frozen benchmark splits, held-out predictions, score tables, uncertainty estimates, figures, source snapshots, and submission CSVs. Regenerable `.joblib` model/feature caches are excluded from Git. They remain intact in the original working directory.
 

@@ -1,18 +1,20 @@
 # Repeatable Part Two local benchmark
 
-The [all-submission comparison](../experiments/all_submissions/RESULTS.md) evaluates
+> The original workflow below uses the [historical checkout](../../README.md#historical-experiments-and-notebook-builds). For the current tree, [replay the winners](../../README.md#check-the-winners).
+
+The [all-submission comparison](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/all_submissions/RESULTS.md) evaluates
 the exact recipes for files 01–10, both Ani winners, and the trend control on all
 ten splits below plus the three saved gap checks. It replaces linear-component
 proxies with the full original ensembles. Run `make -C part2 compare-all`, then
 `compare-all-check` and `compare-all-report`, after installing
 `requirements-all-submissions.txt`. [Policy](ALL_SUBMISSIONS_PROTOCOL.md).
 
-The [latest neighbor extensions](../experiments/ani_extensions/RESULTS.md) reuse all
+The [latest neighbor extensions](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/ani_extensions/RESULTS.md) reuse all
 splits below and compare both Ani winners. Their separate, prospectively declared
 decision rule is in [EXTENSION_PROTOCOL.md](EXTENSION_PROTOCOL.md); it prioritizes
 later-cohort prediction and retains all CV and supplied-validation trade-offs.
 
-The [previous comparison](../experiments/stack_improvements/RESULTS.md) adds Ani's earlier
+The [previous comparison](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/stack_improvements/RESULTS.md) adds Ani's earlier
 unweighted 0.58810 winner as a second reference and evaluates 27 recipes on these
 unchanged splits. Follow [IMPROVEMENT_PROTOCOL.md](IMPROVEMENT_PROTOCOL.md) for the
 previous two-reference selection rule and adaptive-batch history. This document

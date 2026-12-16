@@ -1,6 +1,6 @@
 # Part 1 testing policy
 
-This is the current contract for apples-to-apples Part 1 comparisons. It preserves the saved grouped folds and rules from the [archived policy](research/lda_ensemble/TESTING_POLICY.md), using paths that work in this repository. Archived references to older leaders, worktrees, or submission quotas describe their original checkpoint. [Current model and results](README.md).
+This is the current contract for apples-to-apples Part 1 comparisons. It preserves the saved grouped folds and rules from the [archived policy](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/lda_ensemble/TESTING_POLICY.md), using paths that work in this repository. Archived references to older leaders, worktrees, or submission quotas describe their original checkpoint. [Current model and results](README.md).
 
 ## Required checks
 
@@ -19,10 +19,10 @@ Use these files, including their saved IDs and fold assignments. Do not regenera
 
 | Pool | Initial three repeats | Additional five repeats |
 |---|---|---|
-| Train157 | [train3.json](experiments/current_leaders_grouped_v1/snapshots/train3.json) | [train5.json](experiments/current_leaders_grouped_v1/snapshots/train5.json) |
-| Pooled235 | [pooled3.json](experiments/current_leaders_grouped_v1/snapshots/pooled3.json) | [pooled5.json](experiments/current_leaders_grouped_v1/snapshots/pooled5.json) |
+| Train157 | [train3.json](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/current_leaders_grouped_v1/snapshots/train3.json) | [train5.json](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/current_leaders_grouped_v1/snapshots/train5.json) |
+| Pooled235 | [pooled3.json](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/current_leaders_grouped_v1/snapshots/pooled3.json) | [pooled5.json](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/current_leaders_grouped_v1/snapshots/pooled5.json) |
 
-Chronology uses `chronological_splits` in [chronology.json](experiments/current_leaders_grouped_v1/snapshots/chronology.json). The five files are byte-identical to the copies used by the replay adapter under [research/new_directions/reproduction/protocols](research/new_directions/reproduction/protocols/). Original provenance is retained in the archived policy and each JSON.
+Chronology uses `chronological_splits` in [chronology.json](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/current_leaders_grouped_v1/snapshots/chronology.json). The five files are byte-identical to the copies used by the replay adapter under [research/new_directions/reproduction/protocols](https://github.com/anihadagali7/AML-Midterm-FinalProject/tree/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/new_directions/reproduction/protocols). Original provenance is retained in the archived policy and each JSON.
 
 Both CV pools use iterative multilabel stratification over embedding groups. Groups hash all 150 reason-embedding coordinates rounded to ten decimals using the frozen helper. Initial seeds are **20261126, 20261127, 20261128**; confirmation seeds are **20261129, 20261130, 20261201, 20261202, 20261203**. Retain every saved repeat, including unfavorable ones.
 
@@ -77,8 +77,8 @@ The [Part 1 README](README.md#testing-and-verification) gives working verificati
 
 | Historical procedure | Saved splits | Difference from current grouped CV |
 |---|---|---|
-| Train157 classifier CV | [classifier_cross_validation/splits](experiments/classifier_cross_validation/splits/) | Five repeats × three folds, seeds 42–46, no embedding-group purge |
-| Pooled235 paired recipe CV | [paired_recipe_cv/splits](experiments/paired_recipe_cv/splits/) | Eight repeats × five ordinary shuffled KFold splits, seeds 100–107, no embedding-group purge |
+| Train157 classifier CV | [classifier_cross_validation/splits](https://github.com/anihadagali7/AML-Midterm-FinalProject/tree/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/classifier_cross_validation/splits) | Five repeats × three folds, seeds 42–46, no embedding-group purge |
+| Pooled235 paired recipe CV | [paired_recipe_cv/splits](https://github.com/anihadagali7/AML-Midterm-FinalProject/tree/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/paired_recipe_cv/splits) | Eight repeats × five ordinary shuffled KFold splits, seeds 100–107, no embedding-group purge |
 
 Their scores retain meaning within those protocols. They cannot be compared directly to the current grouped means. Historical reports also use sample repeat SD in places; current reporting uses population SD. Older chronological cutoffs are separate diagnostics.
 

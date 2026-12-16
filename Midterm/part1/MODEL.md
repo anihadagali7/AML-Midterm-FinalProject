@@ -4,7 +4,7 @@
 
 `score = 0.8 * anchored_score + 0.2 * Cand2_label_marginal`.
 
-Return every label scoring at least .3, and always include the highest-scoring label. The weights and cutoff are fixed. Scores are not established calibrated probabilities. [Exact CSV](submissions/candidates/anchored80_cand2_inductive20.csv) · [score record](submissions/results/anchored80-cand2-inductive20-trainval235.json) · [benchmark evidence](experiments/cand2_followup_v1/README.md).
+Return every label scoring at least .3, and always include the highest-scoring label. The weights and cutoff are fixed. Scores are not established calibrated probabilities. [Exact CSV](submissions/candidates/anchored80_cand2_inductive20.csv) · [score record](submissions/results/anchored80-cand2-inductive20-trainval235.json) · [benchmark evidence](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/README.md).
 
 ## Inputs and fitting population
 
@@ -23,7 +23,7 @@ On the final 235 anchored fit, 757 masked rows were accepted in the last refresh
 
 ## Cand2 component
 
-[Frozen supplied configuration](experiments/cand2_followup_v1/cand2_manifest.json), [strict adapter](experiments/cand2_followup_v1/strict_adapter.py), and [supplied pipeline implementation](experiments/cand2_followup_v1/source/p1lib/).
+[Frozen supplied configuration](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/cand2_manifest.json), [strict adapter](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/strict_adapter.py), and [supplied pipeline implementation](https://github.com/anihadagali7/AML-Midterm-FinalProject/tree/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/source/p1lib).
 
 Cand2 models eight fixed label combinations and converts their probabilities into five label marginals. It adds soft membership features from 8-cluster k-means and 20-neighbor label-vote features to standardized embeddings. A Correct-and-Smooth graph labeler supplies pseudo-labels; its graph uses standardized embeddings reduced to 64 PCA coordinates, L2 normalization, 10-neighbor connectivity and symmetric maximum weights. The fixed configuration has generated-label weight .06307249103049938, correction coefficient .8, smoothing coefficient .4199619766036297, hard label generation and confidence cutoff .5.
 
@@ -33,9 +33,9 @@ The supplied manifest's `transductive: true` field describes the original suppli
 
 ## Reproduction and verification
 
-The winning final export refit anchored and reused the hash-verified final five-seed Cand2 packet. Its [frozen exporter](experiments/cand2_followup_v1/export_blend.py) reproduces anchored's exact scored predictions and reconstructs the standalone Cand2 CSV hash before writing the blend. Its [export protocol](experiments/cand2_followup_v1/blend_export_protocol.json) and [preparation manifest](experiments/cand2_followup_v1/blend_prepared_submission.json) retain their original pre-submission status; the later score record supersedes it.
+The winning final export refit anchored and reused the hash-verified final five-seed Cand2 packet. Its [frozen exporter](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/export_blend.py) reproduces anchored's exact scored predictions and reconstructs the standalone Cand2 CSV hash before writing the blend. Its [export protocol](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/blend_export_protocol.json) and [preparation manifest](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/blend_prepared_submission.json) retain their original pre-submission status; the later score record supersedes it.
 
-The winner's complete benchmark, source dependencies and final probability packets are now available in this checkout. Run the retained verifier from the repository root using Python 3.12 and the [recorded dependencies](experiments/cand2_followup_v1/requirements-lock.txt):
+Run `python3 Midterm/verify.py` from the current repository root to replay the blend from [saved scores](../evidence/README.md). The following full benchmark commands require the [historical checkout](../README.md#historical-experiments-and-notebook-builds), Python 3.12 and the [recorded dependencies](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/requirements-lock.txt):
 
 ```sh
 python part1/experiments/cand2_followup_v1/verify_retained.py

@@ -1,9 +1,6 @@
 __pycache__/
 .runtime/
-experiments/.ipython/
-experiments/.jupyter_runtime/
-experiments/.matplotlib/
+/experiments/
 
-# Regenerable fitted models and feature caches. Saved predictions, scores,
-# split definitions, provenance, figures and submissions remain versioned.
+# Fitted models and feature caches can be regenerated.
 *.joblib

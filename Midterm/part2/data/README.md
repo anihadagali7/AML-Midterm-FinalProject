@@ -9,6 +9,6 @@
 | [pathway_catalog.csv](pathway_catalog.csv) | Supplied pathway reference |
 
 These files are unchanged from before the reorganization. The
-[data audit](../experiments/model_search/data_audit.json) records outcome-file
+[data audit](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/model_search/data_audit.json) records outcome-file
 hashes and split checks. The [methodology](../MODEL_DEVELOPMENT.md#the-final-recipe-and-data-boundaries)
 explains how the labeled pool and unlabeled test text were used.

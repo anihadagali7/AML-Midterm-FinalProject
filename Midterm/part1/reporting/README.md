@@ -4,7 +4,7 @@
 
 `benchmark_comparison.csv` maps nine report recipes to exact local measurement tables and scored records. `scored_submissions.csv` lists twelve canonical scored artifacts, their hashes, result commits, and annotated tags. Earlier logistic/clustering artifacts remain in the [historical submission ledger](../submissions/README.md).
 
-From the repository root, Python 3.12 or later:
+For the current tree, [replay both scored submissions](../../README.md#check-the-winners). All commands below use the root of the [historical checkout](../../README.md#historical-experiments-and-notebook-builds) with Python 3.12 or later.
 
 ```sh
 python3 part1/reporting/build.py
@@ -32,7 +32,7 @@ python part1/research/blend_followup_v1/verify.py
 
 The derived/J study froze hashes of the then-current retention document and submission ledger. Those two living records changed as research continued. `verify_derived.py` checks their historical bytes at the protocol's base commit, and all **165 other protected files from the live checkout**. It runs the original verifier unchanged in a disposable symlink tree, rescoring 840 model/case predictions. It does not rewrite the frozen protocol or saved verification. This exception covers documentation and the historical ledger only.
 
-Evidence checks are not a fresh training replay. Use each study's recorded dependencies and replay instructions in a disposable output directory for that purpose. In particular, the [Cand2 lock](../experiments/cand2_followup_v1/requirements-lock.txt), [LDA environment](../research/lda_ensemble/research/independent/requirements-lock.txt), and [New Directions environment](../research/new_directions/reproduction/requirements.txt) describe distinct historical environments. Passing the commands above does not establish that every archived training dependency is installed. PySR retained verification does not require reinstalling its removed Julia training environment.
+Evidence checks are not a fresh training replay. Use each study's recorded dependencies and replay instructions in a disposable output directory for that purpose. In particular, the [Cand2 lock](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/requirements-lock.txt), [LDA environment](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/lda_ensemble/research/independent/requirements-lock.txt), and [New Directions environment](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/new_directions/reproduction/requirements.txt) describe distinct historical environments. Passing the commands above does not establish that every archived training dependency is installed. PySR retained verification does not require reinstalling its removed Julia training environment.
 
 ## Report build
 

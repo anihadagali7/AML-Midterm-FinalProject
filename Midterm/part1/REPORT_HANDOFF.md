@@ -1,6 +1,6 @@
 # Part 1 report handoff
 
-The selected winner is **80% anchored / 20% strict-inductive five-seed Cand2**, user-reported Kaggle sample-wise F1 **0.89935**. Model search is closed. The complete source and evidence are now in this checkout alongside the reconciled PySR work.
+The selected winner is **80% anchored / 20% strict-inductive five-seed Cand2**, user-reported Kaggle sample-wise F1 **0.89935**. Model search is closed. The [replay guide](../README.md#check-the-winners) covers the saved scores and hand-in copies.
 
 ## Exact winning checkpoint
 
@@ -11,11 +11,11 @@ The selected winner is **80% anchored / 20% strict-inductive five-seed Cand2**, 
 | Exact submitted CSV | [anchored80_cand2_inductive20.csv](submissions/candidates/anchored80_cand2_inductive20.csv) |
 | CSV SHA-256 | `c20aa937fa8b1e5aea55bcd6564c6acd952f0d74030cc7c1a437eac54a1ee257` |
 | Canonical score record | [anchored80-cand2-inductive20-trainval235.json](submissions/results/anchored80-cand2-inductive20-trainval235.json) |
-| Frozen export protocol | [blend_export_protocol.json](experiments/cand2_followup_v1/blend_export_protocol.json) |
+| Frozen export protocol | [blend_export_protocol.json](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/blend_export_protocol.json) |
 | Protocol SHA-256 | `8b4e2e9e69c2fddf026038a883411aa3c4e59cb870025d01c5fe2729a4b76cb4` |
 | Preparation source commit | `ef4d7e0e`; later score record supersedes its unsubmitted status |
 
-All links are relative to this repository. No separate research worktree is needed to read or verify the winner. Scored tags and their original commits remain intact.
+Research links point to the [pre-move snapshot](../README.md#historical-experiments-and-notebook-builds). The result commit and score tag retain their original repository paths.
 
 ## Report files and evidence
 
@@ -25,7 +25,7 @@ All links are relative to this repository. No separate research worktree is need
 - [Verification and integration record](reporting/README.md) explains how to audit artifacts, numerical summaries, and documentation without retraining.
 - [Research index](RESEARCH_INDEX.html) and [submission ledger](submissions/README.md) cover the completed alternatives, including PySR .89423, fixed diverse kernel .89316, log-odds pooling .88888, and partial-Other .86645.
 
-The anchored notebook remains a component notebook. It does not implement the complete winning blend. Use the frozen [blend exporter](experiments/cand2_followup_v1/export_blend.py), [strict Cand2 adapter](experiments/cand2_followup_v1/strict_adapter.py), and retained final score packets for full reproduction.
+The anchored notebook remains a component notebook. It does not implement the complete winning blend. Use the frozen [blend exporter](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/export_blend.py), [strict Cand2 adapter](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/cand2_followup_v1/strict_adapter.py), and retained final score packets for full reproduction.
 
 ## Claims that need care
 

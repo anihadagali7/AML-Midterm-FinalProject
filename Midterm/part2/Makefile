@@ -1,4 +1,4 @@
-PYTHON ?= ../.venv/bin/python
+PYTHON ?= python3
 
 .PHONY: benchmark benchmark-quick benchmark-test benchmark-report benchmark-verify
 .PHONY: improve improve-test improve-report improve-verify

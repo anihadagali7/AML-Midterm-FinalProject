@@ -1,48 +1,31 @@
 # Running the organized Part Two project
 
-The [folder map](../README.md#folder-map) separates material by purpose. Research
-results remain under `experiments/`, and scored CSVs/records remain under
-`submissions/` at their original paths. All original Python source, supplied
-data, pinned requirements, and frozen protocol documents retain their bytes.
-The [path mapping](../layout.json) records every moved top-level file and the
-Git commit immediately before the reorganization.
+The [folder map](../README.md#folder-map) lists the preserved sources, inputs,
+notebooks and scored submissions. The [path mapping](../layout.json) records
+the earlier migration within Part 2. The launcher creates `experiments/` on
+demand for generated output. Both that directory and `.runtime/` are ignored.
+The [selected evidence](../../evidence/README.md) stays separate.
 
 ## Commands
 
-Run these from the repository root after installing the appropriate
-[dependencies](../requirements/README.md):
+Run these from the repository root using the [Part 2 environment](../requirements/README.md)
+and a clone with history and score tags.
 
 ```sh
-# Existing model/benchmark tests plus layout tests, and scored-tag verification.
-make -C part2 check
-
-# List scripts or execute a particular preserved script.
-.venv/bin/python part2/run.py list
-.venv/bin/python part2/run.py verify_submission_tags.py
-.venv/bin/python part2/run.py all_submissions_verify.py
-
-# Existing workflows retain their Make target names.
-make -C part2 compare-all
-make -C part2 compare-all-report
+make -C Midterm/part2 check
+python3 Midterm/part2/run.py list
+python3 Midterm/part2/run.py verify_submission_tags.py
 ```
 
-Other existing workflows include `benchmark`, `improve`, `extensions`, `sprint`,
-and `sprint-refine`; their report/check/final targets are listed in the
-[Makefile](../Makefile). Training targets can be expensive and may require
-rebuilding ignored caches; see [CACHE_REPRODUCTION.md](CACHE_REPRODUCTION.md).
-Reading saved reports or opening notebooks does not require training.
+Make uses `python3` from the active environment. Override it with
+`PYTHON=/absolute/path/to/python` when needed. Input and output arguments stay
+relative to the directory from which you launch the command.
 
-For a Python environment elsewhere, pass `PYTHON=/absolute/path/to/python` to
-Make. Script input/output arguments stay relative to the directory from which
-you launch the command. For example:
-
-```sh
-.venv/bin/python part2/run.py extension_predict.py \
-  --input part2/data/outcome_test.csv --output /tmp/replayed.csv
-```
-
-That example replays the earlier extension candidate; the final winning blend
-and its export commands are documented in the [sprint report](../experiments/leaderboard_sprint/RESULTS.md).
+To reproduce all-submission benchmarks, extensions or sprints, start from
+the [historical checkout](../../README.md#historical-experiments-and-notebook-builds).
+Those [Make targets](../Makefile) use saved splits and predictions from the archive.
+See the [cache guide](CACHE_REPRODUCTION.md) and the [sprint report](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/leaderboard_sprint/RESULTS.md)
+before running training or export commands.
 
 ## Why the launcher exists
 
@@ -74,5 +57,4 @@ original submission records and artifacts.
 The [verification record](layout_verification.json) records the checks against
 the pre-move commit: preserved source/data/protocol bytes, unchanged saved
 artifacts, notebook execution, benchmark rescoring, tagged submissions, and
-native replay of the winning model. The three layout tests cover isolation of
-notebook-written source copies, notebook startup, and migrated report links.
+native replay of the winning model. Current layout tests cover isolation of notebook-written source copies, notebook startup, migrated report links and fresh output directories.

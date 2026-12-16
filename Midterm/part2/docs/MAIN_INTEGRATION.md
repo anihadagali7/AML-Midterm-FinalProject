@@ -50,4 +50,4 @@ All 16 regression tests pass. All six annotated score tags and original CSV
 hashes verify. The common benchmark independently rescored 338 model/split
 results. File 13 reproduces from native models with maximum probability error
 1.11e-16, including after evaluation labels and identifiers are replaced. The
-Part One tree hash matches the main baseline. See [verification](../experiments/main_integration/verification.json).
+Part One tree hash matches the main baseline. See [verification](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part2/experiments/main_integration/verification.json).

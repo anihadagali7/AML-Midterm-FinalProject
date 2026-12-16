@@ -11,17 +11,17 @@ These twelve canonical records identify intended exact CSVs, SHA-256 hashes, fro
 | [anchored80-cand2-inductive20-trainval235](results/anchored80-cand2-inductive20-trainval235.json) | 0.89935 | [CSV](candidates/anchored80_cand2_inductive20.csv) |
 | [anchored75-lda25-trainval235](results/anchored75-lda25-trainval235.json) | 0.89850 | [CSV](ready/part1_anchored75_lda25_trainval235.csv) |
 | [anchored-trainval235](results/anchored-trainval235.json) | 0.89636 | [CSV](archive/submitted/anchored_reason_trainval235__kaggle_0.89636.csv) |
-| [ani-original](results/ani-original.json) | 0.89423 | [CSV](../research/lda_ensemble/submissions/archive/submitted/ani_original_trainval235__kaggle_0.89423.csv) |
+| [ani-original](results/ani-original.json) | 0.89423 | [CSV](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/lda_ensemble/submissions/archive/submitted/ani_original_trainval235__kaggle_0.89423.csv) |
 | [current80-pysr20-trainval235](results/current80-pysr20-trainval235.json) | 0.89423 | [CSV](ready/part1_current80_pysr20_trainval235.csv) |
-| [lda-ensemble-trainval235](results/lda-ensemble-trainval235.json) | 0.89401 | [CSV](../research/lda_ensemble/experiments/final_lda_ensemble_trainval235_v1/part1_lda_ensemble_trainval235.csv) |
-| [three-way-trainval235](results/three-way-trainval235.json) | 0.89401 | [CSV](../research/lda_ensemble/submissions/archive/submitted/three_way_trainval235__kaggle_0.89401.csv) |
+| [lda-ensemble-trainval235](results/lda-ensemble-trainval235.json) | 0.89401 | [CSV](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/lda_ensemble/experiments/final_lda_ensemble_trainval235_v1/part1_lda_ensemble_trainval235.csv) |
+| [three-way-trainval235](results/three-way-trainval235.json) | 0.89401 | [CSV](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/lda_ensemble/submissions/archive/submitted/three_way_trainval235__kaggle_0.89401.csv) |
 | [anchored80-diverse-kernel20-trainval235](results/anchored80-diverse-kernel20-trainval235.json) | 0.89316 | [CSV](candidates/anchored80_diverse_kernel20_trainval235.csv) |
 | [cand2-cs-features-inductive5-trainval235](results/cand2-cs-features-inductive5-trainval235.json) | 0.89102 | [CSV](candidates/cand2_cs_features_inductive5.csv) |
 | [anchored80-cand2-inductive20-log-odds-trainval235](results/anchored80-cand2-inductive20-log-odds-trainval235.json) | 0.88888 | [CSV](candidates/refinement_log_pool.csv) |
-| [tri-training-trainval235](results/tri-training-trainval235.json) | 0.88012 | [CSV](../research/lda_ensemble/submissions/archive/submitted/tri_training_trainval235__kaggle_0.88012.csv) |
+| [tri-training-trainval235](results/tri-training-trainval235.json) | 0.88012 | [CSV](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/lda_ensemble/submissions/archive/submitted/tri_training_trainval235__kaggle_0.88012.csv) |
 | [partial-other-unknown80-cand2-inductive20-trainval235](results/partial-other-unknown80-cand2-inductive20-trainval235.json) | 0.86645 | [CSV](candidates/partial_other_unknown80_cand2_inductive20_trainval235.csv) |
 
-Scores come from user/branch reports; uploaded bytes and leaderboard partition were not independently inspected. Original Ani's .89423 is the original `a548721` transductive artifact, distinct from PySR's .89423. The later `8a8c3fc` Ani source and CSV changed and have no established score; see [Ani provenance](../research/lda_ensemble/research/ani_snapshots/README.md).
+Scores come from user/branch reports; uploaded bytes and leaderboard partition were not independently inspected. Original Ani's .89423 is the original `a548721` transductive artifact, distinct from PySR's .89423. The later `8a8c3fc` Ani source and CSV changed and have no established score; see [Ani provenance](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/lda_ensemble/research/ani_snapshots/README.md).
 
 Preparation paths such as `ready/` and `candidates/` remain unchanged to preserve frozen references. Their filenames do not establish submission status. Later result records supersede preparation-time manifests. Never move a scored tag or transfer a score to another CSV; equal scores get distinct recipe names.
 
@@ -38,10 +38,10 @@ Preparation paths such as `ready/` and `candidates/` remain unchanged to preserv
 
 The Safety-boost row retains uncertainty about which variant was uploaded. [index.csv](index.csv) and [archive_manifest.json](archive_manifest.json) preserve earlier submitted and unsubmitted artifacts, hashes, and notes. They are historical ledgers; the scored checkpoints above carry the later consolidated result provenance. Historical `current-best-kaggle` tags were not moved and should not be read as a live leaderboard.
 
-The original DBSCAN validation F1 .910256 belongs to its 157-label fit. The 235-label refit used the former validation labels and has no independent validation score. Its lower reported Kaggle result does not isolate which part of refitting caused the difference. [Original-fit result](../experiments/additional_methods/kaggle_result_original157.json), [refit record](../experiments/final_dbscan_trainval235/submission_manifest.json), and [historical comparison](next_submission.json).
+The original DBSCAN validation F1 .910256 belongs to its 157-label fit. The 235-label refit used the former validation labels and has no independent validation score. Its lower reported Kaggle result does not isolate which part of refitting caused the difference. [Original-fit result](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/additional_methods/kaggle_result_original157.json), [refit record](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/experiments/final_dbscan_trainval235/submission_manifest.json), and [historical comparison](next_submission.json).
 
 ## Closed submission phase
 
-The user selected .89935 for the report. No further upload is queued. Two blend-follow-up exports are archived as **unsubmitted**, as the user confirmed; see [closeout](../research/blend_followup_v1/README.md). Historical daily-slot counts are not a current budget.
+The user selected .89935 for the report. No further upload is queued. Two blend-follow-up exports are archived as **unsubmitted**, as the user confirmed; see [closeout](https://github.com/anihadagali7/AML-Midterm-FinalProject/blob/5f0c3304b7073dad3f36a9d1f46e630b840cdabb/part1/research/blend_followup_v1/README.md). Historical daily-slot counts are not a current budget.
 
 Uploads remain manual. [Workflow rules](../AGENTS.md) require exact artifacts, separate result commits, and immutable annotated tags. A final 235-label refit is a separate artifact from cross-validation and original validation. [Testing policy](../TESTING_POLICY.md) defines those boundaries.

@@ -1,5 +1,7 @@
 # Part 2 hand-in preparation
 
+> The original workflow below uses the [historical checkout](../../README.md#historical-experiments-and-notebook-builds). For the current tree, [replay the winners](../../README.md#check-the-winners).
+
 The working project stays in `part2/`. The finalized reading order is in
 [`submission/midterm/part2/`](../../submission/midterm/part2/README.md).
 
