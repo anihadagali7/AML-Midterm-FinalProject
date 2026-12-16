@@ -1,0 +1,5 @@
+# Keep checked results separate from disposable local runs.
+part 1/generated/
+part 2/generated/
+part 2/logs/
+part 2/tuning/

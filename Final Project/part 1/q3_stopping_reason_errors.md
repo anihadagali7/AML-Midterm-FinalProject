@@ -4,7 +4,7 @@
 
 - **Model:** our final Midterm recipe (file 13), **fit on the 8,037 training rows only**, scoring the 1,013 rows
   in `outcome_val.csv`. Its validation phase-mean log loss is 0.55328. The predictions
-  ([midterm_file13_val_predictions.csv](midterm_file13_val_predictions.csv)) come from the Midterm experiment
+  ([midterm_file13_val_predictions.csv](inputs/midterm_file13_val_predictions.csv)) come from the Midterm experiment
   record. Their IDs and labels match `outcome_val.csv` row for row.
 - **Labels:** the ground-truth `stopping_reason_val.csv` covers 198 validation trials, all of which failed
   (label = 0). 19 of them have two or three reasons, and they are counted in every category they belong to.
@@ -26,7 +26,7 @@
 | *Failed, no stopping reason* | 254 | 95 | 0.374 | 0.32–0.44 | 0.45 |
 | *All failed validation trials* | 452 | 149 | 0.330 | 0.29–0.37 | 0.43 |
 
-![False-success rate by stopping reason](q3_reason_errors.png)
+![False-success rate by stopping reason](results/q3_reason_errors.png)
 
 **By phase:** fraction wrong, shown as wrong / n.
 
@@ -38,36 +38,10 @@
 
 ## Discussion
 
-1. **Efficacy failures are the hardest: half are predicted to succeed.** It is the only category whose mean
-   predicted probability is above 0.5 (0.56). A trial that fails on efficacy usually *looks* like a good trial
-   before it starts: it enrolled, was safe and was funded. The failure appears only when the endpoint data
-   arrive. Our model sees only pre-trial descriptors (eligibility text, disease, drug, ICD codes, metadata),
-   which carry little information about whether the drug actually works. The 254 failed trials with no
-   stopping reason behave similarly (37% wrong). Most of them presumably ran to completion and then missed
-   their endpoint, which is effectively a silent efficacy failure.
-2. **Operational failures are caught more often.** Recruitment (22%), Funding (22%) and Safety (24%) all fall
-   below the overall 27%. Recruitment problems are partly visible in the protocol: long, restrictive
-   eligibility criteria, rare diseases and small sponsors. Our TF-IDF and neighbor features capture these, and
-   similar past trials that under-enrolled pull the prediction down (mean P = 0.37). Recruitment is 68% of the
-   annotated set (135/198), so it largely determines the annotated average.
-3. **"Other" is close to Efficacy (47%).** This category mixes sponsor decisions, strategic or business
-   reasons and study-design changes. These are external to the protocol text, so a pre-trial model has little
-   to go on.
-4. **Phase matters as much as the reason.** Phase III errors are high in every category, for example
-   Recruitment 57% vs. 13–17% in Phases I/II. Phase III has the highest base success rate (0.65 in train+val)
-   and success rates rise over time. Our recency-weighted, log-loss-calibrated model therefore assigns most
-   Phase III trials probabilities above 0.5, which is correct on average but pushes the failures over the
-   threshold. Phase II has the lowest base rate (0.48) and the fewest false successes. A fixed 0.5 threshold
-   interacts with each phase's prior. This is one reason Log Loss and a single-threshold error rate can tell
-   different stories (see Question 4).
-5. **Caveats.** Funding (n = 9), Efficacy (20) and Safety (21) are small, and their intervals overlap. Only the
-   gap between Efficacy/Other and Recruitment approaches significance: Recruitment's interval is 0.16–0.30 and
-   Efficacy's is 0.30–0.70. Many phase-level cells have fewer than 5 trials and should not be read individually.
-   The annotations cover only 198 of the 452 failed validation trials (44%), and those annotated trials are
-   biased toward trials that stopped early.
+**Efficacy had the highest observed false-success rate.** The Midterm model called 10 of 20 efficacy failures successful, compared with 30 of 135 recruitment failures. Restrictive eligibility criteria can give early clues about enrollment difficulties. A trial's eventual response to treatment may be harder to infer from its protocol. This motivated testing outcomes from related drug programs in [Part 2](../MODEL_DEVELOPMENT.md).
 
-**Implication for Part 2:** the remaining error is concentrated in failures that cannot be seen from the
-protocol, efficacy failures in particular, and in Phase III. Improvements should target features that predict
-efficacy, such as drug mechanism, molecular structure and the disease's historical success rate (the kind of
-knowledge HINT injects through its ADMET and disease-risk modules), and phase-aware calibration, rather than
-more eligibility-text modeling.
+**Other and unannotated failures need separate interpretations.** The model missed 16 of 34 failures marked Other. Another 254 failed rows lacked annotations, and the model missed 95 of them. We cannot infer their reasons from these labels. The annotated subset covers only 44% of the 452 failures.
+
+**Phase changes the meaning of a 0.5 decision threshold.** Among recruitment failures, false successes rose from 3 of 24 in Phase I and 15 of 90 in Phase II to 12 of 21 in Phase III. The model assigned success to 81% of all Phase III validation rows. [Question 4](q4_alternative_metrics.md) compares this threshold behavior with the model's ranking.
+
+Small groups and overlapping reasons limit the comparisons. Several phase-specific cells contain only one trial. The Wilson intervals describe each group separately and do not test differences between groups.

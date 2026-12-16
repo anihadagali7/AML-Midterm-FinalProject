@@ -2,7 +2,7 @@
 
 Sources: Fu et al., "HINT: Hierarchical interaction network for clinical-trial-outcome
 predictions", *Patterns* 3(4), 2022 (Method section, Eqs. 5-15, Fig. 5), and the provided
-`HINT_Final_Project.ipynb`. Midterm details are from our Midterm Part 2 report.
+[HINT notebook](../assignment/HINT_Final_Project.ipynb). Midterm details are from our Midterm Part 2 report.
 
 ## Input features
 

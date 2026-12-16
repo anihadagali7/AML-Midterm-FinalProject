@@ -10,7 +10,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / "cs-5785-final-2026-part-1"
+DATA = HERE.parent / "data"
+OUTPUT = HERE / "generated" / "results"
+OUTPUT.mkdir(parents=True, exist_ok=True)
 REASONS = ["Safety", "Funding", "Efficacy", "Recruitment", "Other"]
 THRESHOLD = 0.5
 
@@ -31,8 +33,8 @@ def summarize(rows, name):
 
 
 val = pd.read_csv(DATA / "outcome_val.csv", usecols=["ID", "phase", "label"])
-reasons = pd.read_csv(DATA / "stopping_reason_val.csv")
-pred = pd.read_csv(HERE / "midterm_file13_val_predictions.csv", usecols=["ID", "probability"])
+reasons = pd.read_csv(DATA / "part1_only" / "stopping_reason_val.csv")
+pred = pd.read_csv(HERE / "inputs" / "midterm_file13_val_predictions.csv", usecols=["ID", "probability"])
 assert pred.ID.equals(val.ID), "predictions must align with outcome_val.csv"
 
 df = val.merge(pred, on="ID", validate="one_to_one").merge(reasons, on="ID", how="left")
@@ -57,8 +59,8 @@ by_phase = pd.DataFrame([dict(phase=p, **summarize(ann[(ann.phase == p) & (ann[r
 assert overall.set_index("group").loc[REASONS, "n"].tolist() == reasons[REASONS].sum().tolist()
 assert overall.loc[0, "false_success"] == int(((ann.Safety == 1) & (ann.probability >= .5)).sum())
 
-overall.to_csv(HERE / "q3_reason_errors.csv", index=False)
-by_phase.to_csv(HERE / "q3_reason_errors_by_phase.csv", index=False)
+overall.to_csv(OUTPUT / "q3_reason_errors.csv", index=False)
+by_phase.to_csv(OUTPUT / "q3_reason_errors_by_phase.csv", index=False)
 with pd.option_context("display.width", 200, "display.precision", 3):
     print(overall.to_string(index=False)); print(); print(by_phase.to_string(index=False))
     print("\nMulti-label annotated trials:", int((ann[REASONS].sum(axis=1) > 1).sum()))
@@ -82,4 +84,4 @@ ax.grid(axis="x", color="#e5e5e5", lw=0.8); ax.set_axisbelow(True)
 for s in ["top", "right"]:
     ax.spines[s].set_visible(False)
 fig.tight_layout()
-fig.savefig(HERE / "q3_reason_errors.png", dpi=200)
+fig.savefig(OUTPUT / "q3_reason_errors.png", dpi=200)
