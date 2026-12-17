@@ -1,0 +1,35 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{HINT.}
+HINT~\cite{fu2022hint} predicts $\hat{y}=f_\theta(M,D,C)$ from a trial's drug molecules $M$,
+diseases $D$ and eligibility criteria $C$. Each modality has its own encoder: an MPNN over
+the molecular graph~\cite{gilmer2017mpnn}, a GRAM graph-attention embedding over the ICD
+hierarchy~\cite{choi2017gram}, and a clinical
+BERT~\cite{alsentzer2019clinicalbert,lee2020biobert} over each criterion sentence. Two
+\emph{knowledge} encoders are pretrained outside the outcome task: an ADMET module on public
+pharmacokinetic and toxicity assays, and a disease-risk module on historical success rates.
+Aggregation networks build pharmacokinetic, interaction and prediction nodes; the $K{=}13$
+node embeddings are then refined by a dynamic attentive graph convolution with learned edge
+weights, and a sigmoid over the prediction node gives the output. One model is trained per
+phase. The design choice we return to repeatedly is that HINT encodes a trial's
+\emph{mechanism}, and that its historical-risk signal lives in frozen pretrained weights
+rather than being estimated from the labels at hand.
+
+\paragraph{What we build on instead.}
+Our models stay closer to the supplied labels. Dense text representations come from
+PubMedBERT-style domain-specific pretraining~\cite{gu2021pubmedbert}, replacing the sparse
+TF-IDF of our Midterm system. The role HINT gives its pretrained disease-risk encoder is
+played here by smoothed target encoding of high-cardinality
+entities~\cite{miccibarreca2001preprocessing}, computed out-of-fold and weighted toward
+recent trials. Gradient-boosted trees~\cite{prokhorenkova2018catboost} consume these tabular
+features, and a logistic meta-learner in the style of stacked
+generalization~\cite{wolpert1992stacking} combines the per-source models our Midterm ensemble
+inherits. HINT-lite reuses HINT's structural idea---one node per trial component, attention
+deciding which interactions matter---replacing the dynamic attentive GNN with standard
+multi-head self-attention~\cite{vaswani2017attention} in PyTorch~\cite{paszke2019pytorch};
+everything else is scikit-learn~\cite{pedregosa2011sklearn} and RDKit~\cite{rdkit}. Because
+the metric is log loss, calibration is part of the objective rather than an
+afterthought~\cite{niculescu2005probabilities,guo2017calibration}; Section~\ref{sec:q4} uses
+the Brier score~\cite{brier1950verification} with Murphy's
+decomposition~\cite{murphy1973partition} and Wilson intervals~\cite{wilson1927interval}.

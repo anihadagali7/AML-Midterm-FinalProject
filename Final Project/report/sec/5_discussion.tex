@@ -1,0 +1,46 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why we moved away from the Midterm model.}
+Its limits are structural, not a matter of tuning. Section~\ref{sec:q3} showed the clearest:
+it caught 30 of 135 recruitment failures but missed half the efficacy failures, because its
+entire view of a trial is the document describing it. Eligibility text betrays enrollment
+risk; it cannot say whether this compound already missed its endpoint in a neighboring
+indication, because that evidence lives in \emph{other rows of the training set}. Section~\ref{sec:q4} added two more: the model is worst calibrated where the metric is most
+sensitive (Phase~I ECE .100, slope 1.20, on the phase with the
+fewest rows and a full third of the score), and in Phase~III it ranks well while flagging
+only 43\% of failures. Sparse TF-IDF also cannot know that ``metastatic colorectal
+carcinoma'' and ``stage IV colorectal cancer'' are one indication. Each Part~2 addition
+targets one of these: program histories give a row access to its own program's past outcomes,
+PubMedBERT blocks let similar indications pool evidence, and trial-level pooling removes an
+inconsistency the metric penalizes twice.
+
+\paragraph{Why the final model beats pretrained HINT.}
+The 0.03326 gap combines several differences, which we can separate only partially.
+\emph{Objective and selection:} HINT is trained and reported on F1 and ROC-AUC, while we
+selected directly on per-phase log loss, making calibration an explicit
+target~\cite{niculescu2005probabilities} under a metric that punishes a confident wrong
+probability far harder than a mis-ordering. \emph{Training cohort and the
+direction of time:} the checkpoints are frozen artifacts of HINT's own cohort, whereas our
+models fit 9{,}050 labels from the same curation as the test rows and weight recent trials up
+(Eq.~\ref{eq:recency}); correcting only HINT's Phase~I level recovers 0.00161. \emph{Learned vs.\ pretrained risk:} HINT's disease-risk encoder is pretrained then frozen,
+while our Eq.~\ref{eq:rate} encodings estimate the same quantity from the labels at hand,
+cross-fitted and extended past disease to drug, target, pathway and program pairs.
+\emph{Capacity matched to data:} HINT fits one deep model per phase, while we fit one shared
+model with phase effects, so Phase~I---149 validation rows---borrows strength from the
+others. HINT-lite is the controlled version of this argument: the same component-graph idea
+on our data reached only 0.5402. At this scale the architecture is not the binding
+constraint.
+
+\paragraph{Limitations and future work.}
+These explanations fit the evidence but are not isolated by it: the comparison confounds
+architecture, training cohort, inputs and selection. Retraining HINT on the supplied data
+would separate the first two and is the first thing we would do next. Nor did we run an
+otherwise identical ensemble with time weighting removed, so the recency argument is
+supported, not proven. The local splits overlap and were reused
+across dozens of decisions; file~11 shows how far they can diverge from the leaderboard, and
+a nested, time-respecting selection procedure would be far more defensible. The reason groups
+are small and overlapping---9 Funding trials, 20 Efficacy---and only 44\% of failed
+validation rows are annotated, and our program histories still key on exact strings rather
+than canonical drug and ICD identifiers. \emph{AI disclosure:} we used AI tools for model
+improvements, debugging and editing this report.

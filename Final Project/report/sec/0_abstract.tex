@@ -1,0 +1,19 @@
+\begin{abstract}
+We predict whether a clinical trial meets its primary endpoint, scored as the mean of three
+per-phase log losses over 1{,}500 held-out trial--phase rows that all start after the last
+labeled year. Run without retraining, the three pretrained HINT checkpoints score
+\textbf{0.61076}---0.02611 \emph{worse} than the classical stacked ensemble we built for the
+Midterm (\textbf{0.58465}) on identical rows. Diagnosing that gap drove our design. HINT's
+mean Phase~I probability is 0.494 against a historical rate of 0.567, and one constant shift
+of the Phase~I log odds, which cannot reorder anything, recovers 0.00161. On our own model,
+efficacy failures are the hardest category (10 of 20 failed trials called successful, versus
+30 of 135 for recruitment), and metrics beyond log loss show it ranks Phase~III well (ROC-AUC
+0.795) while flagging only 43\% of Phase~III failures at a 0.5 threshold. Our final model
+therefore gives the ensemble a \emph{memory} of related trials: PubMedBERT embeddings of
+criteria, indication and treatment text; smoothed, recency-weighted, cross-fitted success
+rates over nine entity families; drug-program histories keyed on drug, drug--disease,
+drug--ICD and target--ICD pairs; and logit pooling across the two rows of a combined-phase
+trial. It scores \textbf{0.57750}, beating the Midterm by 0.00715 and HINT by 0.03326 and
+beating a refit control on all four local splits, with ablations isolating trial-level
+pooling as the most consistent single change.
+\end{abstract}

@@ -1,0 +1,222 @@
+\section{Results}
+\label{sec:results}
+
+\begin{table}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Official & Fwd. & 4-split & Kaggle \\
+\midrule
+HINT, frozen checkpoints & --- & --- & --- & 0.61076 \\
+\quad $+$ Phase I shift (suppl.) & --- & --- & --- & 0.60915 \\
+\addlinespace
+Midterm file 13 (control) & 0.55430 & 0.53283 & 0.53820 & 0.58465 \\
+\addlinespace
+01 $+$ knowledge, text & 0.55517 & 0.52858 & 0.53523 & 0.58153 \\
+07 $+$ program hist., pooling & 0.55091 & 0.52712 & 0.53307 & 0.57799 \\
+11 $+$ mixed-phase, calib. & \textbf{0.54625} & \textbf{0.52272} & \textbf{0.52860} & 0.58133 \\
+\textbf{15} $+$ history weight & 0.55061 & 0.52800 & 0.53366 & \textbf{0.57750} \\
+17 $+$ criteria matching & 0.54991 & 0.52720 & 0.53288 & 0.57961 \\
+\bottomrule
+\end{tabular*}
+\caption{Mean per-phase log loss; lower is better, bold is best among trained models.
+HINT has no local columns: frozen checkpoints cannot be scored on our chronological splits.
+File 11 wins every local column and still loses on Kaggle.}
+\label{tab:headline}
+\end{table}
+
+\subsection{Part 1: pretrained HINT vs.\ the Midterm model}
+\label{sec:q2}
+
+Run unchanged, HINT scores \textbf{0.61076} against \textbf{0.58465} for our Midterm
+ensemble---a gap of 0.02611 in favor of the classical model (Table~\ref{tab:headline}). Both
+competitions score the same 1{,}500 IDs, so the comparison is direct. With the test labels
+hidden, we compared the prediction sets with each other and with the historical base rates.
+By phase (I/II/III), HINT's mean prediction is 0.494/0.545/0.714, the Midterm model's is
+0.585/0.547/0.732, and the labeled historical rate is 0.567/0.476/0.654, with Spearman
+agreement between the models of 0.44/0.61/0.66. Phase~I is thus where HINT's probability
+\emph{level} sits furthest from the labeled history and where the two models agree least
+(only 64\% of rows fall on the same side of 0.5, against 86\% in Phase~III). A supplementary
+experiment tests the level hypothesis: a recency-weighted forecast over labeled trials
+through 2013 puts the Phase~I rate at 0.61734, and adding a constant $+0.26476$ to the
+Phase~I log odds moves the mean prediction from 0.494 to 0.556, leaving the other phases
+untouched. This cannot reorder any trial, yet it improves the score to \textbf{0.60915}---real
+but small, 6\% of the gap, so most of the difference lies in ranking or the other phases,
+which the hidden labels prevent us from separating. Other post-hoc adjustments were worse
+(sharpening Phase~II/III logits: 0.61502; a fixed shift on standalone Phase~I trials:
+0.61254), so the gain came from matching a specific estimated level, not from post-processing
+in general. \emph{The required comparison uses the unmodified output.}
+
+\subsection{Q3: errors by stopping reason}
+\label{sec:q3}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{fig/q3_reason_errors.png}
+\caption{Share of annotated validation failures the Midterm model called successful
+($p\geq0.5$), 95\% Wilson intervals, counts wrong/$n$. All 198 trials failed, so this is
+purely a false-success rate.}
+\label{fig:q3}
+\end{figure}
+
+The annotations cover 198 validation trials, all of which failed; 19 carry several reasons
+and count in every category. Figure~\ref{fig:q3} gives the false-success rate per category
+for our Midterm recipe fit on the 8{,}037 training rows only. The ordering is sharp:
+\textbf{Efficacy} is worst, with success predicted for \textbf{10 of 20} efficacy failures
+(CI 0.30--0.70), then Other at 16/34; \textbf{Recruitment} is the best-detected large
+category at 30/135, with Safety 5/21 and Funding 2/9. Across all annotated failures the rate
+is 0.273; among the 254 unannotated failed rows it is 0.374.
+
+The interpretation we carried into Part~2 is that \emph{a protocol describes who may enroll,
+not whether the drug works}. Restrictive criteria leave a textual trace of enrollment risk
+that a bag-of-words model can pick up; whether a compound beats its endpoint is a property of
+the drug--disease program, not of the document---which is what the program-history features
+of Section~\ref{sec:representations}(d) were built to test. Phase also changes what the
+threshold means: among recruitment failures, false successes rise from 3/24 in Phase~I and
+15/90 in Phase~II to \textbf{12/21 in Phase~III}, and the model calls 81\% of Phase~III
+validation rows successful, close to predicting the majority class.
+
+\subsection{Q4: evaluation beyond log loss}
+\label{sec:q4}
+
+\begin{table}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Metric (baseline in parens) & Ph.\ I & Ph.\ II & Ph.\ III \\
+ & $n{=}149$ & $n{=}501$ & $n{=}363$ \\
+\midrule
+Log loss $\downarrow$        & .559 (.556) & .587 (.600) & .513 (.529) \\
+ROC-AUC $\uparrow$           & .791 (.783) & .757 (.740) & .795 (.774) \\
+Brier skill $\uparrow$       & .234 (.231) & .197 (.173) & .235 (.214) \\
+ECE $\downarrow$             & \textbf{.100} (.063) & .029 (.027) & .059 (.058) \\
+Calib.\ slope (1 ideal)      & 1.20 & 0.95 & 1.18 \\
+F1 at 0.5 $\uparrow$         & .788 (.765) & .647 (.657) & .839 (.833) \\
+Failure recall $\uparrow$    & .719 (.562) & .770 (.702) & \textbf{.431} (.423) \\
+\bottomrule
+\end{tabular*}
+\caption{Midterm model on the 1{,}013 validation rows, eligibility-text logistic baseline in
+parentheses. Brier skill is against a constant per-phase prior (log loss .683/.692/.640);
+failure recall is the share of \emph{failed} trials correctly flagged. PR-AUC
+(.832/.735/.883) and balanced accuracy (.753/.686/.682) follow ROC-AUC and are omitted.}
+\label{tab:q4}
+\end{table}
+
+Log loss mixes three things a stakeholder wants separately: \emph{can the model rank},
+\emph{are its probabilities honest}, and \emph{what happens at a decision threshold}. We
+therefore evaluate per phase with ROC-AUC and PR-AUC; with ECE, calibration slope and a
+binned Murphy decomposition~\cite{murphy1973partition} of the Brier
+score~\cite{brier1950verification}, skill-scored against a featureless per-phase predictor;
+and at 0.5 with F1, balanced accuracy and \textbf{failure recall}, the share of failed trials
+flagged as failing (Table~\ref{tab:q4}). Failure recall is what matters for decisions: a
+false ``success'' is capital committed to a doomed trial, and success-class F1 hides it.
+
+Three findings do not follow from log loss. \textbf{(1) Ranking and calibration move
+independently.} In Phase~I the Midterm model ranks slightly better than the baseline (ROC-AUC
+.791 vs.\ .783) yet has worse log loss \emph{and} worse ECE (.100 vs.\ .063); its slope of
+1.20 says it is under-confident, and the Brier reliability term is largest there.
+\textbf{(2) Averages hide phases.} Pooled ECE is .039 against .100 within Phase~I, and the
+metric gives that small, badly calibrated phase a full third of the weight. \textbf{(3) The
+threshold tells a different story than the ranking.} Phase~III has the best ROC-AUC (.795)
+but the worst failure recall (\textbf{.431}): good ordering, and still more than half the
+failures missed at 0.5---the pattern Section~\ref{sec:q3} found. Conversely, in Phase~II the
+model improves failure recall over the baseline (.702 $\rightarrow$ .770) while success-class
+F1 \emph{falls} (.657 $\rightarrow$ .647); which is the improvement depends on the cost of
+each error. These two analyses gave us the hypotheses Part~2 tests: add information about the
+drug program, and treat probability level as separate from ranking.
+
+\subsection{Part 2: what each component is worth}
+\label{sec:components}
+
+\begin{table}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Component & Official & Fwd.\ mean \\
+\midrule
+\texttt{mid\_file13} (Midterm control) & \textbf{0.5543} & \textbf{0.5328} \\
+\addlinespace
+\texttt{know\_cb} (knowledge only) & 0.5958 & 0.5814 \\
+\texttt{knowtext\_cb} ($+$ text PCs) & 0.5788 & 0.5403 \\
+\texttt{kt2\_nn} ($+$ neighbors) & 0.5837 & 0.5400 \\
+\texttt{hint\_lite} / \texttt{\_v2} & 0.5932 & 0.5402 / 0.5422 \\
+\addlinespace
+\texttt{program\_tree} / no history & 0.5573 / 0.5598 & 0.5437 / 0.5420 \\
+\texttt{program\_year} / no history & 0.5548 / 0.5643 & 0.5443 / 0.5452 \\
+\bottomrule
+\end{tabular*}
+\caption{Standalone log loss per component; ``no history'' is the matched ablation with the
+drug-program features removed. Omitted: \texttt{emb\_lr} (0.5859/0.5531), \texttt{know\_lr},
+\texttt{kernel\_pooled}, \texttt{kt2\_full} (0.5773/0.5430) and the protocol trees.}
+\label{tab:components}
+\end{table}
+
+Table~\ref{tab:components} states something worth saying plainly: \emph{none of the new
+models beats the Midterm control on its own.} The best new standalone forward mean is
+\texttt{kt2\_nn} at 0.5400, against 0.5328 for the control. HINT-lite---the most expressive
+architecture we built---lands at 0.5402, and training it longer and gentler made it
+\emph{worse} (0.5422): on roughly 8{,}000 rows an attentive component graph cannot beat
+boosted trees over the same information. The kernels trailed badly (0.5573, 0.5832).
+
+The ablation ladder is more informative than the absolute numbers. Knowledge features alone
+(0.5814) are insufficient; adding text PCs (0.5403) is worth 0.041, so biomedical text does
+most of the work inside the trees. Semantic neighbors help marginally (0.5400), while adding
+phase-specific rates too (0.5430) hurts the forward mean even as it improves official---the
+reason we never selected on official alone. The program histories improve official loss for
+both tree variants but the forward mean only for the year-aware one, so both enter the
+blend.
+
+\subsection{Part 2: the final model and what helped}
+\label{sec:ablation}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{fig/tuning.png}
+\caption{CatBoost capacity scan on the knowledge$+$text features: four-split mean log loss
+vs.\ boosting iterations, three depths, two $L2$ strengths.}
+\label{fig:tuning}
+\end{figure}
+
+\begin{table}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Variant & Off. & w2007 & w2009 & w2011 & Fwd. \\
+\midrule
+Midterm refit (control) & .5543 & .5855 & .5580 & .4550 & .5328 \\
+\midrule
+\textbf{File 15 as submitted} & .5506 & .5750 & \textbf{.5547} & .4544 & .5280 \\
+$-$ program history & .5526 & .5762 & .5549 & .4530 & .5280 \\
+$-$ trial pooling & .5516 & .5759 & .5555 & .4547 & .5287 \\
+$+$ Phase I shift (Q2) & \textbf{.5493} & .5750 & .5570 & \textbf{.4527} & .5282 \\
+\bottomrule
+\end{tabular*}
+\caption{Controlled comparisons: each row changes one aspect of file 15, using saved split
+predictions. Ties at this precision are left unbolded.}
+\label{tab:ablation}
+\end{table}
+
+File 15 (Eqs.~\ref{eq:blend}--\ref{eq:pool}) scores \textbf{0.57750}: 0.00715 better than the
+Midterm submission and 0.03326 better than pretrained HINT, beating a refit of the control on
+\emph{all four} local splits, so the gain is not an artifact of one holdout.
+Table~\ref{tab:ablation} then changes one thing at a time. \textbf{Trial-level pooling is the
+most consistent single change}: removing it hurts on all four splits. This is the gain we
+trust most, because it adds no information---it enforces a constraint true by construction,
+that the two rows of a combined-phase trial share one outcome, and the metric rewards getting
+both right together. \textbf{Program history} helps on three of four splits including
+official (.5526\,$\rightarrow$\,.5506), but its average forward effect is a wash because the
+newest window moves the other way. \textbf{The Part~1 Phase~I shift does not transfer}:
+folding it in improves official loss but slightly worsens the forward mean, so we left it
+out---the ensemble already uses recency in its weights and features.
+
+Two results argue against over-trusting the local splits. File~11---mixed-phase weights plus
+a confidence adjustment---is the best model we produced by every local measure
+(Table~\ref{tab:headline}) yet scores 0.58133, worse than the file 07 it dominates locally.
+And raising the program-history weight from 0.25 to 0.3125 to 0.375 improves the leaderboard
+monotonically (0.57799, 0.57761, 0.57750) while the forward mean degrades monotonically
+(0.52712, 0.52746, 0.52800); file 17 repeats it. Several decisions therefore used leaderboard
+feedback, so 0.57750 is honest on this test set but optimistic for a fresh cohort.

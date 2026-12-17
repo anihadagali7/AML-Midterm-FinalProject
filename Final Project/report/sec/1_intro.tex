@@ -1,0 +1,36 @@
+\section{Introduction}
+\label{sec:intro}
+
+Most drug programs that enter human testing never reach approval---roughly one in seven, with
+the lowest transition rate out of Phase~II~\cite{wong2019success}---and the capitalized cost
+of an approved compound runs to billions of dollars~\cite{dimasi2016cost}. A calibrated
+success probability for a \emph{planned} trial is therefore useful before any patient is
+enrolled: it supports portfolio triage, protocol design, and prioritizing oversight for
+trials likely to stop early. These are decisions under uncertainty, so the quality of the
+probability matters and not only the ranking---hence a strictly proper scoring
+rule~\cite{gneiting2007scoring}.
+
+\paragraph{Task and data.}
+Each row is one \emph{trial in one phase}, derived from ClinicalTrials.gov
+registrations~\cite{clinicaltrials} in the benchmark released with HINT~\cite{fu2022hint};
+the label is 1 if the trial met its primary endpoint. A combined Phase~I/II or II/III study
+appears as two rows sharing a \texttt{trial\_id} and one outcome---58 such trials among the
+test rows. Every row carries free-text inclusion and exclusion criteria, cleaned disease
+names, ICD-10 codes, drug names, start year, and, where a drug-database match succeeded,
+matched drug names, targets, actions, pathways and SMILES. The splits are 8{,}037 training,
+1{,}013 validation and 1{,}500 test rows (500 per phase). Part~1 adds the molecular inputs
+HINT needs and ground-truth stopping-reason annotations (Safety, Funding, Efficacy,
+Recruitment, Other; a trial may carry several), which we used only for error analysis, never
+as model inputs.
+
+\paragraph{The shift that shapes every design choice.}
+Labeled rows with a recorded start year run through 2013; every test row starts in 2014 or
+later, and success rates are not stationary over that period. Estimating a per-phase success
+probability from earlier trials and scoring the next two years at three cutoffs, mean log
+loss falls from 0.65567 with equal weights to 0.63795 with exponential recency weights. That
+gap, found during the Midterm, is the thread connecting both halves of this project. We run
+the pretrained HINT checkpoints unchanged against our Midterm ensemble and locate the gap
+between them (Section~\ref{sec:q2}); we analyze that ensemble's errors by stopping reason and
+under metrics log loss hides (Sections~\ref{sec:q3}--\ref{sec:q4}), yielding two hypotheses;
+and we build five families of new models to test them, reporting what each contributes,
+including what failed.

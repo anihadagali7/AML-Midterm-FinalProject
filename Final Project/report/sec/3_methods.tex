@@ -1,0 +1,138 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Evaluation protocol}
+\label{sec:protocol}
+
+Every score below is the unweighted mean of the three per-phase log losses, matching the
+Kaggle metric, so each phase contributes one third regardless of row count. We use four local
+splits: \emph{official} fits the 8{,}037 training rows and scores the 1{,}013 validation
+rows, while three \emph{forward windows} fit everything up to 2007, 2009 or 2011 and score
+the next two years---the only local proxy for the real task of predicting a later cohort. We
+report the \emph{forward mean} over the windows and a \emph{four-split mean} adding official
+with equal weight. Rows of a trial always stay together, and fitting uses only the labels of
+the fitting side. The four splits overlap and were reused across many decisions, so they are
+development evidence, not an independent test; once the recipe was frozen, the submission was
+refit on all 9{,}050 labeled rows.
+
+\subsection{Pretrained HINT and the Midterm control}
+\label{sec:hint}
+
+We completed the data-format conversion in the provided Colab notebook and ran the official
+Phase~I, II and III checkpoints in evaluation mode with \textbf{no retraining and no weight
+updates}. The conversion merges the outcome and SMILES tables and splits rows by the Kaggle
+\texttt{phase} column \emph{before} renaming, so \texttt{phase\_detail} can take over HINT's
+\texttt{phase} field without a name clash. The cached BioBERT embeddings covered all
+60{,}294 criteria sentences.
+
+Our Midterm submission---the control for everything in Part~2---is a classical probability
+blend, $0.70\,P_{10}+0.30\,P_{\text{early}}$ with
+$P_{10}=0.50\,P_{\text{recency}}+0.50\,P_{\text{fast nbr}}$. Each $P$ is a
+stack~\cite{wolpert1992stacking} of eight base learners (logistic regressions on TF-IDF of
+eligibility text, disease text, drug names, ICD codes, drug annotations and metadata, plus
+naive Bayes and a 50-neighbor model on eligibility text) combined by a logistic meta-learner
+on trial-grouped out-of-fold predictions; the stacks differ in recency time constant and
+$P_{\text{early}}$ adds CatBoost models. Refit on the Final inputs it becomes
+\texttt{mid\_file13}. Relative to HINT it is shallow and sparse: bag-of-words rather than
+pretrained encoders, no molecular graphs or external knowledge, one shared model across
+phases instead of three, and explicit recency weighting HINT has no analogue for.
+
+\subsection{New representations}
+\label{sec:representations}
+
+The Midterm model sees a trial only as a bag of words plus metadata. Part~2 adds four kinds
+of information it structurally cannot express.
+
+\paragraph{(a) Biomedical text embeddings.}
+We encode four text blocks per trial---inclusion criteria, exclusion criteria, disease names,
+drug names---with a PubMedBERT sentence encoder~\cite{gu2021pubmedbert}, splitting criteria
+into inclusion and exclusion halves so ``must have'' and ``must not have'' do not collapse
+into one bag. Linear models use the standardized 768-d blocks; tree models use 32 principal
+components per block plus log line counts, both fit on all supplied rows without labels.
+
+\paragraph{(b) Historical-risk features (``knowledge'').}
+Our stand-in for HINT's pretrained disease-risk encoder, estimated from our own labels rather
+than frozen weights. For nine entity families (ICD chapter, ICD-3 code, disease, drug,
+matched drug, target, action, pathway, \texttt{phase\_detail}) we compute a smoothed,
+recency-weighted success rate~\cite{miccibarreca2001preprocessing} per key $k$,
+\begin{equation}
+r_k=\frac{\sum_{i\in k} w_i y_i + \lambda p}{\sum_{i\in k} w_i + \lambda},\qquad \lambda=5,
+\label{eq:rate}
+\end{equation}
+with $p$ the global rate and $w_i$ the recency weight of Eq.~\ref{eq:recency}. A row receives,
+per family, the mean, min and max of $r_k-p$ over its keys plus a log support term, computed
+\emph{out-of-fold} on trial-grouped splits so no row contributes to its own encoding.
+
+\paragraph{(c) Semantic neighbors and protocol design.}
+Using the embeddings of (a) we form an \emph{indication} space (disease $\oplus$ drug) and a
+\emph{protocol} space (inclusion $\oplus$ exclusion), $\ell_2$-normalize, and summarize the
+labels of each row's nearest training trials, so a trial borrows evidence from trials similar
+in meaning rather than in shared vocabulary. Fourteen regular expressions additionally mark
+design choices that correlate with risk (healthy volunteers, placebo, randomization,
+blinding, crossover, refractory disease, ECOG status).
+
+\paragraph{(d) Drug-program history.}
+The strongest hypothesis from the Part~1 error analysis (Section~\ref{sec:q3}) is that
+efficacy failures are invisible in protocol text, so we give the model a memory of how the
+same \emph{program} has fared. For four key families---drug, drug\,$\times$\,disease,
+drug\,$\times$\,ICD-3 and target\,$\times$\,ICD-3, with placebo and control arms
+removed---we accumulate \emph{per phase} a recency-weighted count and a smoothed deviation
+from the phase-specific expected rate, as in Eq.~\ref{eq:rate} with $p_{\text{ph}}$ for $p$.
+A Phase~III trial can therefore see how the same drug--disease pair performed in Phase~II.
+These features are cross-fitted on trial-grouped folds.
+
+\subsection{Models tested and training}
+\label{sec:models}
+
+Five families were trained on these representations, each saved as a reusable component so
+blends could be compared without retraining. \textbf{Linear} models are $\ell_2$ logistic
+regressions on the embeddings (\texttt{emb\_lr}) or the knowledge features
+(\texttt{know\_lr}). \textbf{Boosted trees} (\texttt{know\_cb}, \texttt{knowtext\_cb},
+\texttt{kt2\_*}) run CatBoost~\cite{prokhorenkova2018catboost} on knowledge features alone,
+on knowledge $+$ text PCs, and with phase-specific rates and/or semantic neighbors
+added---an ablation ladder isolating what text adds to trees and what neighbors add on top.
+\textbf{HINT-lite} is a PyTorch network mirroring HINT at our data scale: six 64-d nodes
+(inclusion, exclusion, disease, drug, a knowledge node standing in for HINT's pretrained
+ADMET/disease-risk modules, and a learned phase node) refined by multi-head
+self-attention~\cite{vaswani2017attention}---a fully connected, attention-weighted component
+graph, the analogue of HINT's dynamic attentive GNN---then mean-pooled into a head with a
+per-phase bias, trained with recency-weighted BCE, early-stopped on a trial-grouped inner
+holdout and averaged over 5 seeds. \textbf{Similarity kernels} run over criteria TF-IDF and
+character $n$-grams of indication and treatment strings.
+\textbf{Protocol and program trees} run CatBoost on design flags, cross-fitted text scores
+and knowledge features, with and without the histories of (d) and a start-year column.
+
+Every new model weights a training row by
+\begin{equation}
+w_i \;\propto\; \exp\!\big(-(y_{\max}-y_i)/\tau\big),\qquad \tau=3\ \text{years},
+\label{eq:recency}
+\end{equation}
+so a trial three years older carries about 37\% of the newest one's weight. The
+knowledge/text CatBoost models use 800 iterations, depth 6, learning rate 0.03,
+$\lambda_{L2}=6$ over three seeds; the program models use 650 iterations, depth 5, learning
+rate 0.035, $\lambda_{L2}=8$ over two. Depth, iterations and $L2$ strength come from the scan
+in Figure~\ref{fig:tuning}.
+
+\subsection{The final ensemble}
+\label{sec:final}
+
+Blending happens in log odds. With $z_c=\mathrm{logit}\,\mathrm{clip}(p_c,10^{-5},1-10^{-5})$,
+the selected submission (file~15) is
+\begin{equation}
+\begin{split}
+z \;=\;& 0.3875\,z_{\texttt{mid\_file13}} + 0.2250\,z_{\texttt{kt2\_nn}} + 0.0125\,z_{\texttt{knowtext\_cb}}\\
+      & + 0.2250\,z_{\texttt{program\_tree}} + 0.1500\,z_{\texttt{program\_year}} ,
+\end{split}
+\label{eq:blend}
+\end{equation}
+so the control keeps the largest share, the rest splitting between the neighbor-augmented
+knowledge model and the two program-history trees. Because a combined-phase trial has one
+outcome but two scored rows, we then pool logits within a trial,
+\begin{equation}
+\tilde z_i=\frac{\sum_{j:\,t_j=t_i} a_{\mathrm{ph}(j)}\,z_j}{\sum_{j:\,t_j=t_i} a_{\mathrm{ph}(j)}},
+\qquad a=(3,\,1,\,0.2)
+\label{eq:pool}
+\end{equation}
+for phases (I, II, III), so both rows of each paired test trial get a common probability,
+dominated by the lower-phase evidence. The submission uses neither the pretrained HINT
+outputs nor the Phase~I shift of Section~\ref{sec:q2}.
