@@ -4,7 +4,7 @@
 
 ## Results to use in the report
 
-| Model | Official validation | Forward mean | Reported Kaggle log loss ↓ |
+| Model | Official validation | Forward mean | Reported public log loss ↓ |
 | --- | ---: | ---: | ---: |
 | Pretrained HINT, Q2 | — | — | 0.61076 |
 | Midterm file 13 | 0.55430 | 0.53283 | 0.58465 |
@@ -14,7 +14,9 @@
 | **Final 18, 10% HINT-lite on single-phase trials** | **0.55046** | 0.52706 | **0.57727** |
 | Final 24, 20% HINT-lite on single-phase trials | 0.55064 | 0.52650 | 0.57746 |
 
-File 18 reduced reported log loss by **0.00738 versus the Midterm** and **0.03349 versus pretrained HINT**. Both 18 and 24 improved on the refitted Midterm control on all four original checks. The 0.00019 public difference between them is small. The [restored Midterm validation](part%202/VALIDATION.md) adds trial-grouped CV and longer forecast gaps.
+File 18 scored **0.00738 lower than Midterm 13** and **0.03349 lower than pretrained HINT** on the reported public leaderboards. Those gaps compare competitions whose public subsets may differ. Both 18 and 24 improved on the refitted Midterm control on all four original checks. The 0.00019 public difference between them is small. The [restored Midterm validation](part%202/VALIDATION.md) adds trial-grouped CV and longer forecast gaps.
+
+The forward column here uses the original four-check protocol. File 18 scored 0.52706 in this table and 0.52711 after restoring the Midterm training IDs. Use one protocol throughout a comparison. The [restored results](part%202/results/validation/scored.csv) were completed after those uploads.
 
 Local columns use the [same Final data splits](part%202/README.md#evaluation) and equal weight per phase. The Midterm Kaggle result comes from the original submission, while the local columns use its refit on the Final inputs. The supplied HINT assets covered the test set. We leave the local HINT cells empty because the historical approximation used different inputs. The [local table through 17](part%202/results/variants.csv) and [Kaggle ledger](part%202/submissions/LEDGER.md) include unsuccessful follow-ups.
 
@@ -67,6 +69,10 @@ These are retrospective comparisons using saved split predictions. Each row chan
 [Comparison code](part%202/src/compare.py) · [Comparison table](part%202/results/comparisons.csv)
 
 ## 5. Report guidance
+
+**How selection evolved.** We used the four original checks during the first experiments. After the five December 16 uploads, the completed [13-split replay](part%202/VALIDATION.md) showed that file 24 won five chronological windows while 18 won both grouped CV repeats. We then [froze a rule](part%202/SCORE_V1.md) for subsequent experiments. It favors recent forecasts and penalizes the largest regression against 18. The rule was developed with the earlier scores in view. It cannot independently validate those choices.
+
+**Which Midterm model?** File 13 is the public baseline and the model used for the error analysis. In the [two reported private results](part%202/SCORE_V1.md#midterm-evidence), file 11 edged out file 13 by 0.00010. Keep public and private scores in separate columns.
 
 In Methods, describe the shared prediction task, the frozen checkpoint comparison and the two independent uses of recent outcomes. In Results, pair the first table with the [stopping-reason plot](part%201/results/q3_reason_errors.png) or [reliability diagram](part%201/results/q4_reliability.png). Use the controlled comparisons to explain why the final recipe kept pooling.
 

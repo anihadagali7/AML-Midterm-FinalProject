@@ -1,5 +1,6 @@
 """Freeze a completed validation run for lightweight replay. Never change scored files."""
 
+import gzip
 import hashlib
 import json
 
@@ -11,7 +12,9 @@ from validation_splits import ALL, PROTOCOL, folds
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Preserve the original Midterm protocol hash across compression formats.
+    raw = path.read_bytes()
+    return hashlib.sha256(gzip.decompress(raw) if path == PROTOCOL else raw).hexdigest()
 
 
 def pack():

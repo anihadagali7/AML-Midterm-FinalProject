@@ -14,16 +14,15 @@
   changes from the Colab notebook were the working directory and the `%pip` lines. The Phase III checkpoint
   comes from an older repository revision and raises a harmless `SourceChangeWarning`.
 
-## Kaggle log loss (same 1,500 test trials)
+## Public Kaggle log loss on the shared test cohort
 
 | Model | Kaggle log loss (lower is better) |
 | --- | ---: |
 | Pretrained HINT (Part 1 Kaggle) | 0.61076 |
-| Midterm Part 2, final submission (file 13) | 0.58465 |
+| Midterm Part 2, public leader (file 13) | 0.58465 |
 | Midterm Part 2, initial phase-specialized ensemble (file 03) | 0.59562 |
 
-Both competitions score the same 1,500 test IDs. Every ID in the HINT file matches an ID in our Midterm
-submission, so the two scores are directly comparable.
+Both submissions cover the same 1,500 trial-phase IDs from 1,442 distinct trials. We can compare predictions by ID. The public partitions may differ between competitions. The [Midterm private scores](../part%202/SCORE_V1.md#midterm-evidence) belong to a separate comparison.
 
 ## Comparing the predictions (no labels needed)
 

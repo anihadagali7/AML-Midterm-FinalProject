@@ -1,8 +1,8 @@
 # Part 2 | Reported submissions
 
-**[File 18](p2_18_hint_single.csv) scored 0.57727, second on the public leaderboard as reported by the team on December 16.** [File 15](p2_15_history_step.csv) is the reference for the [restored validation checks and follow-ups](../VALIDATION.md). Lower log loss is better. Only files with a reported score live here. The team reported the Kaggle values. Files 11, 12, 15 and 17 were matched to the reported submission sequence. The upload history and private scores have not been independently verified.
+**[File 18](p2_18_hint_single.csv) scored 0.57727, second on the public leaderboard as reported by the team on December 16.** The original follow-ups compare against [file 15](p2_15_history_step.csv). The [locked rule for new experiments](../SCORE_V1.md) compares against file 18. Lower log loss is better. Only files with a reported score live here. The team reported the Kaggle values. Files 11, 12, 15 and 17 were matched to the reported submission sequence. The upload history and private scores have not been independently verified.
 
-| File | Change | Official | Forward mean | Four-split mean | Kaggle |
+| File | Change | Official | Forward mean | Four-split mean | Public Kaggle |
 | --- | --- | ---: | ---: | ---: | ---: |
 | [Midterm 13](../../../Midterm/part2/submissions/13_file10_legacy30.csv) | Local columns use Final data refit | 0.55430 | 0.53283 | 0.53820 | 0.58465 |
 | [01](p2_01_mid70_knowtext30.csv) | 69.45% Midterm plus knowledge and text CatBoost | 0.55517 | 0.52858 | 0.53523 | 0.58153 |

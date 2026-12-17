@@ -4,7 +4,7 @@
 
 [Best reported CSV](submissions/p2_18_hint_single.csv) · [Model decisions](../MODEL_DEVELOPMENT.md) · [Submission ledger](submissions/LEDGER.md) · [Variants through 17](results/variants.csv)
 
-The [restored validation report](VALIDATION.md) covers both grouped CV repeats, longer forecast gaps, matched phase designs and paired trial uncertainty.
+Use the [validation guide](VALIDATION.md) to run the 13 restored checks and interpret the results. The evaluation section below preserves the original four checks used to develop the first submissions.
 
 ## Selected model
 

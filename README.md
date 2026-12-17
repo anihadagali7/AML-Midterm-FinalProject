@@ -2,11 +2,12 @@
 
 ## [Final Project · Clinical trial outcomes](Final%20Project/README.md)
 
-Start with the [model decisions and report evidence](Final%20Project/MODEL_DEVELOPMENT.md).
+[Report checklist and figures](Final%20Project/README.md#report-checklist) · [Model development](Final%20Project/MODEL_DEVELOPMENT.md) · [Validation and replay](Final%20Project/part%202/VALIDATION.md) · [Submission ledger](Final%20Project/part%202/submissions/LEDGER.md)
+
 The [Part 1 evaluation](Final%20Project/part%201/README.md) uses the original pretrained HINT predictions.
 [Part 2](Final%20Project/part%202/README.md) develops and tests the new ensemble.
 
-| Comparison | Reported Kaggle log loss |
+| Comparison | Reported public log loss |
 | --- | ---: |
 | [Pretrained HINT](Final%20Project/part%201/hint_part1_submission.csv) | 0.61076 |
 | [Midterm Part 2, file 13](Midterm/part2/submissions/13_file10_legacy30.csv) | 0.58465 |

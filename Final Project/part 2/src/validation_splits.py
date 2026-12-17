@@ -1,5 +1,6 @@
 """Midterm Part 2 split membership, applied by ID to Final data."""
 
+import gzip
 import json
 
 import pandas as pd
@@ -7,7 +8,7 @@ import pandas as pd
 from common import HERE
 
 ROOT = HERE / "generated" / "benchmark"
-PROTOCOL = HERE.parents[1] / "Midterm/part2/experiments/local_benchmark/protocol.json"
+PROTOCOL = HERE / "predictions/validation/protocol.json.gz"
 CV = [f"group_repeat{r}_fold{f}" for r in range(2) for f in range(3)]
 GAPS = [f"gap_{c}_to_{c + 3}_{c + 4}" for c in (2005, 2007, 2009)]
 TIME = [f"time_{c}_to_{c + 1}_{c + 2}" for c in (2007, 2009, 2011)]
@@ -17,7 +18,8 @@ ALL = ["official", *TIME, *GAPS, *CV]
 def folds(data):
     pool = pd.concat([data["train"], data["val"]], ignore_index=True).set_index("ID", drop=False)
     assert pool.index.is_unique and not set(pool.trial_id).intersection(data["test"].trial_id)
-    spec = json.loads(PROTOCOL.read_text())["splits"]
+    with gzip.open(PROTOCOL, "rt", encoding="utf-8") as stream:
+        spec = json.load(stream)["splits"]
     years = pool.start_year.fillna(2007)
     for name, cut in zip(GAPS, (2005, 2007, 2009)):
         spec.append(

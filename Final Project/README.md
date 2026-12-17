@@ -1,26 +1,44 @@
 # Final Project | Clinical trial outcome prediction
 
-**Start with [Model development and report evidence](MODEL_DEVELOPMENT.md).** It connects the Midterm findings to both final tasks, explains the choices behind each model and links to the supporting tables.
+**Writing the report?** Start with [model development and results](MODEL_DEVELOPMENT.md) for the comparison table, why each model changed and the controlled experiments. Use the [validation guide](part%202/VALIDATION.md) for how we evaluated changes and the [submission ledger](part%202/submissions/LEDGER.md) for exact files and scores.
 
-| What to report | Reported Kaggle log loss ↓ | Evidence |
+## Results for the draft
+
+| Comparison | Reported public log loss ↓ | Evidence |
 | --- | ---: | --- |
-| Part 1 · pretrained HINT, unchanged | 0.61076 | [Notebook](part%201/q2_hint_inference.ipynb) · [Predictions](part%201/hint_part1_submission.csv) |
-| Midterm · file 13 | 0.58465 | [Original submission](../Midterm/part2/submissions/13_file10_legacy30.csv) |
-| Part 2 · file 18 | **0.57727** | [Recipe](part%202/README.md) · [Predictions](part%202/submissions/p2_18_hint_single.csv) |
+| Part 1 · pretrained HINT, unchanged | 0.61076 | [Completed notebook](part%201/q2_hint_inference.ipynb) · [Predictions](part%201/hint_part1_submission.csv) |
+| Midterm · file 13 | 0.58465 | [Original submission](../Midterm/part2/submissions/13_file10_legacy30.csv) · [Midterm private results](part%202/SCORE_V1.md#midterm-evidence) |
+| Final Part 2 · file 18 | **0.57727** | [Recipe](part%202/README.md#selected-model) · [Predictions](part%202/submissions/p2_18_hint_single.csv) |
 
-The separate [Phase I calibration experiment](part%201/supplement/README.md) scored 0.60915. Keep that result separate from the required pretrained comparison. Both final tasks use the same 1,500 test rows. Each phase contributes one third of the log loss.
+These are the team's reported public results as of December 16. Use the unchanged HINT score for Q2. The [Phase I calibration study](part%201/supplement/README.md) scored 0.60915 in a separate experiment. Midterm 11 narrowly won the private comparison with Midterm 13. The Final private results are unknown. Check the ledger again before freezing the abstract and results table.
 
-## Find the material
+## Report checklist
 
-- [Assignment](assignment/AML_2026___Final_Project.pdf) · [HINT paper](assignment/HINT%20Paper.pdf) · [Staff notebook](assignment/HINT_Final_Project.ipynb)
-- [Part 1 questions, answers and figures](part%201/README.md) covers HINT and the Midterm error analysis.
-- [Part 2 methods and reproduction](part%202/README.md) links the training code, split definitions, [controlled comparisons](part%202/results/comparisons.csv) and [scored submissions](part%202/submissions/LEDGER.md).
-- [Shared data](data/) holds the byte-identical outcome and sample files from both competitions once. [Part 1 only](data/part1_only/) holds the supplied HINT structures and stopping reasons. Part 2 excludes these additional files.
+The [assignment, pages 1 and 4–7](assignment/AML_2026___Final_Project.pdf) calls for the [provided template](https://www.overleaf.com/latex/templates/cvpr-2018-template/qgmrfntfbqns), at most six pages including figures, plus references. Include the class, team members and each person's contribution on the cover page.
+
+| Section | What to include | Sources |
+| --- | --- | --- |
+| Abstract and introduction | Predict success probabilities on later trials. Give row and trial counts and the comparison metric. | [Dataset and scoring](part%202/VALIDATION.md#why-these-checks) · [Shared inputs](data/) |
+| Related work and methods | Explain HINT's encoders, the Midterm baseline, and how our Final ensemble uses protocol text, treatment history and shared trial outcomes. | [HINT paper](assignment/HINT%20Paper.pdf) · [Q1](part%201/q1_hint_architecture.md) · [Midterm recipe](../Midterm/part2/MODEL_DEVELOPMENT.md) · [Final weights](part%202/README.md#selected-model) |
+| Results | Include validation and Kaggle results, stopping-reason analysis, an alternative metric and an ablation. | [Q2 comparison](part%201/q2_hint_vs_midterm.md) · [Q3 counts](part%201/results/q3_reason_errors.csv) · [Q4 metrics](part%201/results/q4_metrics.csv) · [Controlled changes](part%202/results/comparisons.csv) |
+| Discussion | Explain what the Midterm missed, what changed, and why our model could outperform HINT. Address overlapping splits, model selection and private uncertainty. | [Interpretation](MODEL_DEVELOPMENT.md#5-report-guidance) · [Evidence available at upload time](part%202/VALIDATION.md#what-was-available-at-submission-time) |
+| References and code | Cite papers, websites, ideas and code used. Submit the PDF and a separate folder named `final` with experiment and figure sources. | [Part 1 code and figures](part%201/README.md) · [Part 2 training and replay](part%202/README.md) · [Staff notebook](assignment/HINT_Final_Project.ipynb) |
+
+For a compact figure, use the [stopping-reason plot](part%201/results/q3_reason_errors.png) with its [source](part%201/q3_stopping_reason_errors.py) or the [reliability diagram](part%201/results/q4_reliability.png) with its [source](part%201/q4_alternative_metrics.py). Stopping reasons are for evaluation only. Part 2 excludes the [Part 1 supplementary inputs](data/part1_only/).
 
 ## Verify without retraining
 
-From this directory, run `python verify.py` using Python with NumPy, pandas, SciPy, scikit-learn and Matplotlib. The [verification script](verify.py) checks [file hashes](SHA256SUMS), IDs, probability ranges, calibration exports, Q3/Q4 tables, Part 2 comparisons and submission replay. It writes into ignored `generated/` folders. It uses saved checkpoint outputs and component predictions. Kaggle scores are team reports and cannot be recomputed from the unlabeled test inputs.
+From `Final Project/`, in a Python 3.12 environment, run
 
-## Scope of the cleanup
+```sh
+python -m pip install -r requirements-replay.txt
+python verify.py
+```
 
-The previous layout is in Git at `c6e30a6f`. Scored predictions, experiment source, supplied inputs and report evidence remain. Unscored exports, completion flags and raw logs have been replaced by replay commands and compact tables. Five split files preserve the original component scores. The independent fixed-shift trials came from `e0dd1967`. Use full filenames when comparing those trials with other runs numbered 01 or 02.
+The [verification script](verify.py) checks [file hashes](SHA256SUMS), submission IDs and probabilities, Q3/Q4 tables, Part 2 comparisons, the 13 restored splits and the frozen selection rule. It replays saved probabilities on CPU. Hidden Kaggle outcomes cannot be recomputed here. Full model training has [additional dependencies](part%202/README.md#refit-the-models), including the Midterm implementation.
+
+## Where new work goes
+
+- Keep methods, interpretation and decision history in [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md). Keep benchmark definitions and instructions in [VALIDATION.md](part%202/VALIDATION.md).
+- Use `part 2/src/` for reproducible code, `predictions/` for the minimal inputs needed for replay, and `results/` for checked tables. The compressed fold records let the team reproduce results without training or Git history.
+- Keep exploratory predictions, scratch tables, logs and caches local under `generated/` or `cache/`. Only move a scored CSV into [submissions](part%202/submissions/) with its ledger entry and hash. Include its recipe in replay checks.
