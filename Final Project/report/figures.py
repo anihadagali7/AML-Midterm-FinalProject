@@ -34,7 +34,7 @@ def reason_figure():
     labels = [f"{r} ({int(v.false_success)}/{int(v.n)})" for r, v in reasons.iterrows()]
     y = np.arange(len(reasons))[::-1]
 
-    fig, ax = plt.subplots(figsize=(3.35, 1.45))
+    fig, ax = plt.subplots(figsize=(3.35, 1.2))
     ax.barh(y, reasons.rate, color="#1f77b4", height=.62)
     ax.errorbar(reasons.rate, y, xerr=[reasons.rate - reasons.wilson_low,
                                        reasons.wilson_high - reasons.rate],
@@ -57,7 +57,7 @@ def reason_figure():
 
 def tuning_figure():
     scan = pd.read_csv(ROOT / "part 2" / "results" / "catboost_scan.csv")
-    fig, left = plt.subplots(figsize=(3.35, 1.7))
+    fig, left = plt.subplots(figsize=(3.35, 1.42))
 
     colors = {4: "#1f77b4", 6: "#d62728", 8: "#2ca02c"}
     for (depth, l2), g in scan.groupby(["depth", "l2_leaf_reg"]):
@@ -69,7 +69,7 @@ def tuning_figure():
     left.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
     left.minorticks_off()
     left.set_xlabel("boosting iterations", fontsize=8)
-    left.set_ylabel("four-split mean log loss", fontsize=8)
+    left.set_ylabel("four-split log loss", fontsize=8)
     left.legend(fontsize=6, ncol=2, frameon=False, loc="upper center",
                 columnspacing=.7, handlelength=1.3)
     left.tick_params(labelsize=7)

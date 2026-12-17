@@ -3,6 +3,11 @@
 **Built PDF: [final-report.pdf](final-report.pdf) — 6 body pages + 1 page of references.**
 The limit is 6 pages excluding references, so the body must end by page 6.
 
+The reported model is **file 18 (0.57727 public)**, with file 15 as its base. Re-check
+[the ledger](../part%202/submissions/LEDGER.md) and
+[MODEL_DEVELOPMENT.md](../MODEL_DEVELOPMENT.md) before submitting: the selected model and
+its deltas changed once already after the first draft was written.
+
 Build `main.tex` with pdfLaTeX + BibTeX (two passes, BibTeX, two more), or upload the folder
 to Overleaf. It also builds with a single `tectonic -X compile main.tex`.
 

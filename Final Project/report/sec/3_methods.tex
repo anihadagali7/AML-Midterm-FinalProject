@@ -13,27 +13,28 @@ report the \emph{forward mean} over the windows and a \emph{four-split mean} add
 with equal weight. Rows of a trial always stay together, and fitting uses only the labels of
 the fitting side. The four splits overlap and were reused across many decisions, so they are
 development evidence, not an independent test; once the recipe was frozen, the submission was
-refit on all 9{,}050 labeled rows.
+refit on all 9{,}050 labeled rows. A later 13-split suite adds three repeats with a two-year
+training gap and two repeats of trial-grouped cross-validation
+(Section~\ref{sec:ablation}).
 
 \subsection{Pretrained HINT and the Midterm control}
 \label{sec:hint}
 
 We completed the data-format conversion in the provided Colab notebook and ran the official
 Phase~I, II and III checkpoints in evaluation mode with \textbf{no retraining and no weight
-updates}. The conversion merges the outcome and SMILES tables and splits rows by the Kaggle
-\texttt{phase} column \emph{before} renaming, so \texttt{phase\_detail} can take over HINT's
-\texttt{phase} field without a name clash. The cached BioBERT embeddings covered all
+updates}. The conversion merges the outcome and SMILES tables and splits rows by
+the Kaggle \texttt{phase} column \emph{before} renaming, so \texttt{phase\_detail} can take
+over HINT's \texttt{phase} field without a clash. The cached BioBERT embeddings covered all
 60{,}294 criteria sentences.
 
 Our Midterm submission---the control for everything in Part~2---is a classical probability
 blend, $0.70\,P_{10}+0.30\,P_{\text{early}}$ with
 $P_{10}=0.50\,P_{\text{recency}}+0.50\,P_{\text{fast nbr}}$. Each $P$ is a
-stack~\cite{wolpert1992stacking} of eight base learners (logistic regressions on TF-IDF of
+stack~\cite{wolpert1992stacking} of eight base learners---logistic regressions on TF-IDF of
 eligibility text, disease text, drug names, ICD codes, drug annotations and metadata, plus
-naive Bayes and a 50-neighbor model on eligibility text) combined by a logistic meta-learner
-on trial-grouped out-of-fold predictions; the stacks differ in recency time constant and
-$P_{\text{early}}$ adds CatBoost models. Refit on the Final inputs it becomes
-\texttt{mid\_file13}. Relative to HINT it is shallow and sparse: bag-of-words rather than
+naive Bayes and a 50-neighbor model---combined by a logistic meta-learner on trial-grouped
+out-of-fold predictions; the stacks differ in recency time constant and $P_{\text{early}}$
+adds CatBoost models. Refit on the Final inputs it becomes \texttt{mid\_file13}. Relative to HINT it is shallow and sparse: bag-of-words rather than
 pretrained encoders, no molecular graphs or external knowledge, one shared model across
 phases instead of three, and explicit recency weighting HINT has no analogue for.
 
@@ -53,8 +54,8 @@ components per block plus log line counts, both fit on all supplied rows without
 \paragraph{(b) Historical-risk features (``knowledge'').}
 Our stand-in for HINT's pretrained disease-risk encoder, estimated from our own labels rather
 than frozen weights. For nine entity families (ICD chapter, ICD-3 code, disease, drug,
-matched drug, target, action, pathway, \texttt{phase\_detail}) we compute a smoothed,
-recency-weighted success rate~\cite{miccibarreca2001preprocessing} per key $k$,
+matched drug, target, action, pathway, phase detail) we compute a smoothed, recency-weighted
+success rate~\cite{miccibarreca2001preprocessing} per key $k$,
 \begin{equation}
 r_k=\frac{\sum_{i\in k} w_i y_i + \lambda p}{\sum_{i\in k} w_i + \lambda},\qquad \lambda=5,
 \label{eq:rate}
@@ -86,21 +87,19 @@ These features are cross-fitted on trial-grouped folds.
 
 Five families were trained on these representations, each saved as a reusable component so
 blends could be compared without retraining. \textbf{Linear} models are $\ell_2$ logistic
-regressions on the embeddings (\texttt{emb\_lr}) or the knowledge features
-(\texttt{know\_lr}). \textbf{Boosted trees} (\texttt{know\_cb}, \texttt{knowtext\_cb},
-\texttt{kt2\_*}) run CatBoost~\cite{prokhorenkova2018catboost} on knowledge features alone,
-on knowledge $+$ text PCs, and with phase-specific rates and/or semantic neighbors
-added---an ablation ladder isolating what text adds to trees and what neighbors add on top.
+regressions on the embeddings or the knowledge features. \textbf{Boosted trees} run
+CatBoost~\cite{prokhorenkova2018catboost} on knowledge features alone, on knowledge $+$ text
+PCs, and with phase-specific rates and/or semantic neighbors added.
 \textbf{HINT-lite} is a PyTorch network mirroring HINT at our data scale: six 64-d nodes
 (inclusion, exclusion, disease, drug, a knowledge node standing in for HINT's pretrained
 ADMET/disease-risk modules, and a learned phase node) refined by multi-head
 self-attention~\cite{vaswani2017attention}---a fully connected, attention-weighted component
 graph, the analogue of HINT's dynamic attentive GNN---then mean-pooled into a head with a
 per-phase bias, trained with recency-weighted BCE, early-stopped on a trial-grouped inner
-holdout and averaged over 5 seeds. \textbf{Similarity kernels} run over criteria TF-IDF and
-character $n$-grams of indication and treatment strings.
-\textbf{Protocol and program trees} run CatBoost on design flags, cross-fitted text scores
-and knowledge features, with and without the histories of (d) and a start-year column.
+holdout and averaged over 5 seeds. \textbf{Similarity kernels} run over criteria TF-IDF and character $n$-grams of indication
+and treatment strings. \textbf{Protocol and program trees} run CatBoost on design flags,
+cross-fitted text scores and knowledge features, with and without the histories of (d) and a
+year column.
 
 Every new model weights a training row by
 \begin{equation}
@@ -134,5 +133,10 @@ outcome but two scored rows, we then pool logits within a trial,
 \label{eq:pool}
 \end{equation}
 for phases (I, II, III), so both rows of each paired test trial get a common probability,
-dominated by the lower-phase evidence. The submission uses neither the pretrained HINT
-outputs nor the Phase~I shift of Section~\ref{sec:q2}.
+dominated by the lower-phase evidence.
+
+The reported submission, file~18, adds one step: on the 1{,}244 single-phase test rows it
+replaces $\tilde z_i$ by $0.90\,\tilde z_i+0.10\,z^{\text{HL}}_i$, the logit of our own
+HINT-lite network (Section~\ref{sec:models}), leaving the 256 mixed-phase rows at file 15's
+values; file 24 uses 0.80/0.20. No blend touches the pretrained checkpoints or the Phase~I
+shift---HINT-lite is trained by us on the supplied data alone.

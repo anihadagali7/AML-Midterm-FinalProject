@@ -13,7 +13,10 @@ therefore gives the ensemble a \emph{memory} of related trials: PubMedBERT embed
 criteria, indication and treatment text; smoothed, recency-weighted, cross-fitted success
 rates over nine entity families; drug-program histories keyed on drug, drug--disease,
 drug--ICD and target--ICD pairs; and logit pooling across the two rows of a combined-phase
-trial. It scores \textbf{0.57750}, beating the Midterm by 0.00715 and HINT by 0.03326 and
-beating a refit control on all four local splits, with ablations isolating trial-level
-pooling as the most consistent single change.
+trial. Adding a 10\% contribution from HINT-lite---our own re-implementation of HINT's
+attentive component graph---on single-phase rows gives \textbf{0.57727} publicly, beating the
+Midterm by 0.00738 and pretrained HINT by 0.03349 and beating a refit control on all four
+local splits. Ablations isolate trial-level pooling as the most consistent single change,
+while rank correlations between our local checks and the public score across eleven uploads
+run from $+0.06$ to $-0.32$.
 \end{abstract}
