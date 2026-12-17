@@ -1,0 +1,17 @@
+batch,metric,n,spearman,same_side_as_public_vs_15,comparisons
+original_six,official,6,0.085714,3,5
+original_six,forward,6,-0.142857,1,5
+original_six,gap,6,-0.771429,0,5
+original_six,cv,6,0.371429,2,5
+original_six,forward_worst,6,0.028571,1,5
+original_six,gap_worst,6,-0.828571,0,5
+original_six,forward_matched,6,-0.142857,1,5
+original_six,gap_matched,6,-0.771429,0,5
+all,official,11,-0.136364,5,10
+all,forward,11,-0.318182,3,10
+all,gap,11,-0.290909,2,10
+all,cv,11,0.063636,3,10
+all,forward_worst,11,0.209091,3,10
+all,gap_worst,11,-0.245455,3,10
+all,forward_matched,11,-0.354545,3,10
+all,gap_matched,11,-0.281818,2,10

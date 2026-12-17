@@ -10,7 +10,7 @@ The [Part 1 evaluation](Final%20Project/part%201/README.md) uses the original pr
 | --- | ---: |
 | [Pretrained HINT](Final%20Project/part%201/hint_part1_submission.csv) | 0.61076 |
 | [Midterm Part 2, file 13](Midterm/part2/submissions/13_file10_legacy30.csv) | 0.58465 |
-| [Final Part 2, file 15](Final%20Project/part%202/submissions/p2_15_history_step.csv) | **0.57750** |
+| [Final Part 2, file 18](Final%20Project/part%202/submissions/p2_18_hint_single.csv) | **0.57727** |
 
 ## [Midterm](Midterm/README.md)
 

@@ -10,11 +10,13 @@
 | Midterm file 13 | 0.55430 | 0.53283 | 0.58465 |
 | Final 01, Midterm plus knowledge and text | 0.55517 | 0.52858 | 0.58153 |
 | Final 07, shared trials and program history | 0.55091 | 0.52712 | 0.57799 |
-| **Final 15, greater weight on history and similar trials** | **0.55061** | 0.52800 | **0.57750** |
+| Final 15, greater weight on history and similar trials | 0.55061 | 0.52800 | 0.57750 |
+| **Final 18, 10% HINT-lite on single-phase trials** | **0.55046** | 0.52706 | **0.57727** |
+| Final 24, 20% HINT-lite on single-phase trials | 0.55064 | 0.52650 | 0.57746 |
 
-File 15 reduced reported log loss by **0.00715 versus the Midterm** and **0.03326 versus pretrained HINT**. It also beat the refitted Midterm control on all four local splits. File 07 retained a slightly better forward mean than 15.
+File 18 reduced reported log loss by **0.00738 versus the Midterm** and **0.03349 versus pretrained HINT**. Both 18 and 24 improved on the refitted Midterm control on all four original checks. The 0.00019 public difference between them is small. The [restored Midterm validation](part%202/VALIDATION.md) adds trial-grouped CV and longer forecast gaps.
 
-Local columns use the [same Final data splits](part%202/README.md#evaluation) and equal weight per phase. The Midterm Kaggle result comes from the original submission, while the local columns use its refit on the Final inputs. The supplied HINT assets covered the test set. We leave the local HINT cells empty because the historical approximation used different inputs. The [complete local table](part%202/results/variants.csv) and [Kaggle ledger](part%202/submissions/LEDGER.md) include unsuccessful follow-ups.
+Local columns use the [same Final data splits](part%202/README.md#evaluation) and equal weight per phase. The Midterm Kaggle result comes from the original submission, while the local columns use its refit on the Final inputs. The supplied HINT assets covered the test set. We leave the local HINT cells empty because the historical approximation used different inputs. The [local table through 17](part%202/results/variants.csv) and [Kaggle ledger](part%202/submissions/LEDGER.md) include unsuccessful follow-ups.
 
 ## 1. Why we carried recency forward
 
@@ -42,8 +44,10 @@ We checked the underlying assumption directly. At each of three cutoffs we estim
 | Test stronger calibration and specialization, 08–11 | Give mixed-phase trials different model weights and test adjustments to confidence. | File 11 achieved the best four-split mean, 0.52860, yet scored 0.58133 on Kaggle. We returned to 07. |
 | Increase history and neighbor weights, 12–16 | Test whether more emphasis on related outcomes would transfer to the newer cohort. | Reported Kaggle loss moved from 0.57799 to 0.57761 to 0.57750 for 07, 12 and 15. Several weights moved together. Local forward loss moved in the opposite direction. |
 | Match uncommon eligibility lines, 17 | Similar protocols could identify related trials that the general encoders missed. | Local loss improved on three splits, but Kaggle loss rose to 0.57961. Retain 15. |
+| Isolate single-phase HINT-lite, 18–20 | File 11 changed several things at once. Test its neural contribution separately from probability adjustments. | A 10% HINT-lite contribution improved all four original checks and reached 0.57727. The isolated mixed-phase and confidence adjustments both hurt the public score. |
+| Compare more year weight and more HINT-lite, 23–24 | Check whether single-phase predictions benefited from a larger neural contribution or more emphasis on start year. | File 24 improved the chronological averages over 18. File 18 retained the better official and public scores. File 23 scored 0.57782. |
 
-[Component scores](part%202/results/components.csv) · [Variant scores](part%202/results/variants.csv) · [Exact file 15 recipe and code](part%202/README.md#selected-model)
+[Component scores](part%202/results/components.csv) · [Variant scores](part%202/results/variants.csv) · [File 18 and its file 15 base](part%202/README.md#selected-model)
 
 ## 4. Which changes held up?
 

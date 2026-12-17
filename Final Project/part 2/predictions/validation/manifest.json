@@ -1,0 +1,20 @@
+{
+  "data/outcome_test.csv": "36cf3c5ed6ed74bef26ceced0057864a6c9b01aa6fa06ebd5722c03a5bdef771",
+  "data/outcome_train.csv": "b6ab50f5868214b4057da0c0581628760110e36ee7968ddf491b1de4717c3caa",
+  "data/outcome_val.csv": "b23916fc32d10683879144ff75a7fc0610648cab5607f697ae4239c85a040beb",
+  "part 2/predictions/official.csv": "5a26dbd53d63a3adf9775f19514ed87d49e6ea2baa56b6ecff8463a57f07b0a6",
+  "part 2/predictions/test.csv": "c1c50f92fec1e80afec99aac21eaa904012282dd6ee14923d349533fef7e997c",
+  "part 2/predictions/validation/gap_2005_to_2008_2009.csv.gz": "6f0ab449a2087903c381d5953948d0c20cbc7b0399ef3c8c8da5bfa8756814dc",
+  "part 2/predictions/validation/gap_2007_to_2010_2011.csv.gz": "4022676850b9aba8eff5eb6c8242a638ac0194a7cfa4805d7a2b884ace7e9149",
+  "part 2/predictions/validation/gap_2009_to_2012_2013.csv.gz": "3b7cffff0f6002877761d93169c2df462705ada1f10245f24f9e1a30e1d18671",
+  "part 2/predictions/validation/group_repeat0_fold0.csv.gz": "d07ee0d9424170ac487b8289ca94f8b7939c57ac1f721b94b9904bb440fc5603",
+  "part 2/predictions/validation/group_repeat0_fold1.csv.gz": "f50162cbb4b35afdc49388fcd6acccda539a9211a6f8694308ea46aee549c026",
+  "part 2/predictions/validation/group_repeat0_fold2.csv.gz": "ba8fb787369c4901ca341bc21b7f854a351333dffe84c5314a318256a12ea9ea",
+  "part 2/predictions/validation/group_repeat1_fold0.csv.gz": "1a0ea934df00b6395e3ff978fa4e3163c561988c164ea37d85ee78f97023f6b8",
+  "part 2/predictions/validation/group_repeat1_fold1.csv.gz": "1dae7ce6b862fc60824d129f7034f90615c176197ff3b6ba8aa314365387209b",
+  "part 2/predictions/validation/group_repeat1_fold2.csv.gz": "7277f2ae6447abb08190b0e3f7279e7af7c90999d496715821629a1d4370b846",
+  "part 2/predictions/validation/time_2007_to_2008_2009.csv.gz": "dbfc11b1d226848aeb3f5b67b8d15843bb4e21a58443d85f47356e9cf0f39744",
+  "part 2/predictions/validation/time_2009_to_2010_2011.csv.gz": "5e813664c784add830146502f37783955590bc2071d4ba4c486f703027d5e59d",
+  "part 2/predictions/validation/time_2011_to_2012_2013.csv.gz": "1f91b594aec791c9b3fd5f540f2b34c3b30489c1ed054cf5579e81e6104a8912",
+  "protocol": "52ac0d16c7b55224f4f5d108c6ff2dd1c1659c931b09ccd10364a8f0d047eb43"
+}

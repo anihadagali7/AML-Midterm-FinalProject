@@ -1,10 +1,18 @@
 # Part 2 | Predicting trial outcomes
 
-[Selected CSV](submissions/p2_15_history_step.csv) · [Model decisions](../MODEL_DEVELOPMENT.md) · [Submission ledger](submissions/LEDGER.md) · [All local variants](results/variants.csv)
+[Best reported CSV](submissions/p2_18_hint_single.csv) · [Model decisions](../MODEL_DEVELOPMENT.md) · [Submission ledger](submissions/LEDGER.md) · [Variants through 17](results/variants.csv)
+
+The [restored validation report](VALIDATION.md) covers both grouped CV repeats, longer forecast gaps, matched phase designs and paired trial uncertainty.
 
 ## Selected model
 
-**File 15 scored 0.57750** on the reported Kaggle leaderboard. [program_followup.py](src/program_followup.py) combines these probabilities on the log-odds scale.
+**File 18 scored 0.57727**, which the team reported was second on the public leaderboard on December 16. It keeps [file 15](submissions/p2_15_history_step.csv) on the 256 mixed-phase rows. For the other 1,244 rows, average the logits of file 15 and the [team-trained HINT-lite model](src/m02_hint_lite.py) with weights 90% and 10%, then apply the sigmoid. [File 24](submissions/p2_24_hint_twenty.csv) uses 80% and 20% and scored 0.57746. The private results remain unknown.
+
+Run `python src/validation_candidates.py` to reproduce both from the saved test components. [Validation and controlled follow-ups](VALIDATION.md) explains the selection evidence.
+
+### Base ensemble for file 15
+
+File 15 scored 0.57750. [program_followup.py](src/program_followup.py) combines these probabilities on the log-odds scale.
 
 | Component | Weight | Role |
 | --- | ---: | --- |
@@ -14,7 +22,7 @@
 | [program_tree](src/m06_program_history.py) | 22.50% | Protocol and drug-program history features without a direct year column |
 | [program_year](src/m06_program_history.py) | 15.00% | Same model with start year included |
 
-Clip probabilities to [0.00001, 0.99999], take the weighted sum of their logits, then [pool logits for the same trial](src/submission_sprint.py) using relative weights of 3, 1 and 0.2 for phases I, II and III. This gives both rows of each of 58 paired test trials a common probability after the sigmoid. The final blend uses neither pretrained HINT outputs nor the supplementary Phase I shift.
+Clip probabilities to [0.00001, 0.99999], take the weighted sum of their logits, then [pool logits for the same trial](src/submission_sprint.py) using relative weights of 3, 1 and 0.2 for phases I, II and III. This gives both rows of each of 58 paired test trials a common probability after the sigmoid. All three blends exclude the frozen Part 1 checkpoint outputs and supplementary Phase I shift.
 
 The newer models use [exponential recency weighting](src/features.py) with a three-year time constant. [Historical features and neighbor rates](src/knowledge.py) use trial-grouped out-of-fold values for training. [Program history](src/m06_program_history.py) adds counts and smoothed deviations from phase-specific success rates for drugs, drug–disease, drug–ICD and target–ICD pairs. Both program models use recency weighting.
 

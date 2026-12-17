@@ -6,7 +6,7 @@
 | --- | ---: | --- |
 | Part 1 · pretrained HINT, unchanged | 0.61076 | [Notebook](part%201/q2_hint_inference.ipynb) · [Predictions](part%201/hint_part1_submission.csv) |
 | Midterm · file 13 | 0.58465 | [Original submission](../Midterm/part2/submissions/13_file10_legacy30.csv) |
-| Part 2 · file 15 | **0.57750** | [Recipe](part%202/README.md) · [Predictions](part%202/submissions/p2_15_history_step.csv) |
+| Part 2 · file 18 | **0.57727** | [Recipe](part%202/README.md) · [Predictions](part%202/submissions/p2_18_hint_single.csv) |
 
 The separate [Phase I calibration experiment](part%201/supplement/README.md) scored 0.60915. Keep that result separate from the required pretrained comparison. Both final tasks use the same 1,500 test rows. Each phase contributes one third of the log loss.
 

@@ -45,13 +45,14 @@ def main():
     compare(P1 / "supplement/results/historical_prior_scores.csv",
             pd.read_csv(P1 / "generated/hint_prior_trials/historical_prior_scores.csv"))
 
-    for script in ("compare", "submission_sprint", "followup", "program_followup", "criteria_match"):
+    for script in ("compare", "submission_sprint", "followup", "program_followup", "criteria_match", "validation_candidates"):
         run(P2 / "src" / (script + ".py"))
     replay = P2 / "generated/submissions"
     for path in (P2 / "submissions").glob("p2_*.csv"):
         # File 01 was written with more decimals. compare.py checks it numerically.
         if not path.name.startswith("p2_01_"):
-            assert path.read_bytes() == (replay / path.name).read_bytes()
+            folder = P2 / "generated/benchmark/candidates" if int(path.name.split("_")[1]) >= 18 else replay
+            assert path.read_bytes() == (folder / path.name).read_bytes()
     stages = ("SPRINT", "FOLLOWUP", "PROGRAM", "CRITERIA")
     frames = [pd.read_csv(replay / (stage + "_SCORES.csv")) for stage in stages]
     scores = pd.concat(frames, ignore_index=True).groupby("variant", as_index=False)
