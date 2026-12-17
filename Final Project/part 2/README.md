@@ -1,5 +1,7 @@
 # Part 2 | Predicting trial outcomes
 
+[Locked scoring rule and Midterm private results](SCORE_V1.md) · [Reference scores](results/validation/score_v1/scores.csv)
+
 [Best reported CSV](submissions/p2_18_hint_single.csv) · [Model decisions](../MODEL_DEVELOPMENT.md) · [Submission ledger](submissions/LEDGER.md) · [Variants through 17](results/variants.csv)
 
 The [restored validation report](VALIDATION.md) covers both grouped CV repeats, longer forecast gaps, matched phase designs and paired trial uncertainty.

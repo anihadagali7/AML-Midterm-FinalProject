@@ -1,5 +1,7 @@
 # Part 2 validation
 
+[Locked scoring rule and Midterm private results](SCORE_V1.md) · [Reference scores](results/validation/score_v1/scores.csv)
+
 [Submission ledger](submissions/LEDGER.md) · [Original four checks](results/validation/saved/summary.csv) · [Midterm replay](results/validation/archive/summary.csv) · [Year and trial sensitivity](results/validation/stress.csv)
 
 File 15 is the fixed benchmark reference. The [submission ledger](submissions/LEDGER.md) tracks subsequent scores. The experiments below use the supplied outcome data. The leaderboard is excluded from the scoring code. The team already knew the public results when designing the follow-ups, so this is a retrospective analysis.
