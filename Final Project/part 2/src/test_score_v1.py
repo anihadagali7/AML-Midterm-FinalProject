@@ -29,6 +29,10 @@ class RuleTest(unittest.TestCase):
         np.testing.assert_array_equal(samples["18"], 0)
         for name, frame in [("scores", table), ("checks", changes), ("phases", phases)]:
             expected = pd.read_csv(root / "score_v1" / f"{name}.csv", dtype={"model": str})
+            if name == "phases":
+                expected = expected[["split", "phase", *CONTROLS]]
+            else:
+                expected = expected.loc[expected.model.isin(CONTROLS)].reset_index(drop=True)
             pd.testing.assert_frame_equal(frame.reset_index(), expected, atol=1e-9, rtol=0)
         # Independent comparison against the original per-split reports.
         old = pd.read_csv(root / "directions_full/splits.csv").pivot(

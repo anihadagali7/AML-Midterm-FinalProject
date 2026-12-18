@@ -23,7 +23,8 @@ def pack():
     tables = {s: components(s, ev, "refit") for s, (_, ev) in pairs.items() if s != "official"}
     dest.mkdir(exist_ok=True, parents=True)
     files = [DATA / f"outcome_{s}.csv" for s in ("train", "val", "test")]
-    files += [HERE / "predictions" / f"{name}.csv" for name in ("test", "official")]
+    files += [HERE / "predictions" / f"{name}.csv.gz" for name in ("test", "official", "w2007", "w2009", "w2011")]
+    files.append(HERE / "predictions/final.npz")
     for s in ALL[1:]:
         ev = pairs[s][1]
         table = tables[s]

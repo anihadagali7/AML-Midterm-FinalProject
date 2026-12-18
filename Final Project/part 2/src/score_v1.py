@@ -125,5 +125,5 @@ def save(dest, results):
 
 if __name__ == "__main__":
     result = run()
-    save(ROOT / "score_v1", result)
+    save(ROOT / "controls", result)
     print(result[0].to_string())

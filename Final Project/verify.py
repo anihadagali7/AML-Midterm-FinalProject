@@ -47,11 +47,16 @@ def main():
 
     for script in ("compare", "submission_sprint", "followup", "program_followup", "criteria_match", "validation_candidates"):
         run(P2 / "src" / (script + ".py"))
-    for script in ("validation_check", "validation_results", "test_score_v1"):
+    for script in ("validation_check", "final_models", "validation_results", "test_score_v1", "gain_audit"):
         run(P2 / "src" / (script + ".py"))
     for name in ("scored", "agreement", "stress"):
         compare(P2 / "results/validation" / (name + ".csv"),
                 pd.read_csv(P2 / "generated/benchmark" / (name + ".csv")))
+    for folder, names in (("score_v1", ("scores", "checks", "phases")), ("final", ("summary", "splits", "phases"))):
+        for name in names:
+            compare(P2 / "results/validation" / folder / (name + ".csv"),
+                    pd.read_csv(P2 / "generated/benchmark" / folder / (name + ".csv")))
+    compare(P2 / "results/attribution.csv", pd.read_csv(P2 / "generated/final/attribution.csv"))
     replay = P2 / "generated/submissions"
     for path in (P2 / "submissions").glob("p2_*.csv"):
         # File 01 was written with more decimals. compare.py checks it numerically.

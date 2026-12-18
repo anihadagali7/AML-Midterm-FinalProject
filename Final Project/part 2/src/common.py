@@ -85,7 +85,7 @@ def preds(component, s, d=None):
     else:
         # Both source recipes produced byte-identical probabilities on all five splits.
         column = "knowtext_cb" if component == "kt2_base" else component
-        p = pd.read_csv(HERE / "predictions" / f"{s}.csv", usecols=["ID", column])
+        p = pd.read_csv(HERE / "predictions" / f"{s}.csv.gz", usecols=["ID", column])
     if not p.ID.equals(ev.ID.reset_index(drop=True)):
         raise ValueError(f"Prediction IDs do not match {component} on {s}")
     return p[column].to_numpy()

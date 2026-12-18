@@ -39,7 +39,7 @@ def read(path, ev):
 
 def components(name, ev, mode):
     if mode == "saved" or name in ("official", "test"):
-        return read(HERE / "predictions" / f"{name}.csv", ev)
+        return read(HERE / "predictions" / f"{name}.csv.gz", ev)
     if mode == "full":
         return read(HERE / "predictions" / "validation" / f"{name}.csv.gz", ev)
     parts = [read(ROOT / family / f"{name}.csv", ev) for family in ("mid", "program", "text", "hint")]

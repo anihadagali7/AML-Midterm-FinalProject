@@ -76,9 +76,7 @@ def main():
         late = rows.phase_detail.eq("phase 2/phase 3")
         changed = (p - base).abs().gt(1e-9)
         expected = late if name.startswith("p2_19") else ~mixed
-        if name.startswith("p2_21"):
-            expected = expected | late
-        if name.startswith(("p2_23", "p2_25")):
+        if name.startswith("p2_23"):
             assert changed.any() and changed[mixed].any()
         else:
             assert changed.equals(expected)

@@ -64,7 +64,7 @@ def compare():
 
 if __name__ == "__main__":
     comparisons, data = compare()
-    names = pd.read_csv(HERE / "predictions/official.csv", nrows=0).columns.drop("ID")
+    names = pd.read_csv(HERE / "predictions/official.csv.gz", nrows=0).columns.drop("ID")
     components = score_table(names, data)
     dest = HERE / "generated"
     dest.mkdir(exist_ok=True)

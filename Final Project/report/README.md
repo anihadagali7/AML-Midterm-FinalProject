@@ -1,15 +1,16 @@
 # Final Project report
 
-**Built PDF: [final-report.pdf](final-report.pdf) — 6 body pages + 1 page of references.**
-The limit is 6 pages excluding references, so the body must end by page 6.
+The [current PDF](final-report.pdf) and LaTeX draft still describe file 18. **The selected model is [26](../part%202/README.md#selected-model), with public loss 0.57719.** The six body pages are full. Replace outdated comparisons as you revise. Keep references on page seven.
 
-The reported model is **file 18 (0.57727 public)**, with file 15 as its base. Re-check
-[the ledger](../part%202/submissions/LEDGER.md) and
-[MODEL_DEVELOPMENT.md](../MODEL_DEVELOPMENT.md) before submitting: the selected model and
-its deltas changed once already after the first draft was written.
+## Revision checklist
 
-Build `main.tex` with pdfLaTeX + BibTeX (two passes, BibTeX, two more), or upload the folder
-to Overleaf. It also builds with a single `tectonic -X compile main.tex`.
+1. Update the abstract, introduction, methods, tables and discussion together. The gain is 0.00746 over Midterm 13 and 0.03357 over frozen HINT. File 15 supplies the base logits. File 26 uses 10% or 20% HINT-lite on single-phase rows depending on treatment history, then mixes in a 5% earlier-trial model on every row. Earlier starts do not guarantee observed outcomes at prediction time.
+2. Use the [restored validation table](../MODEL_DEVELOPMENT.md#results-to-use-in-the-report) for the headline comparison. Label the [original four-check ablations](../part%202/results/text_ablation.csv) separately. Update agreement to [14 uploads](../part%202/results/validation/agreement.csv). File 11 led three local measures. File 27 led the frozen rule. File 26 led publicly by 0.00008 over 18. The private outcome is unknown.
+3. Focus the explanation on the matched biomedical text test and [pooling and neighbors](../part%202/results/attribution.csv). The Midterm already used text and related trials. Distinguish local evidence from public changes across multiple simultaneous adjustments.
+4. Correct [Q3](../part%201/q3_stopping_reason_errors.md) throughout, including figure labels. The 198 annotated rows cover 171 trials. The Midterm predicted success on 30 of 135 recruitment failures and correctly flagged 105. For Q2 use unchanged HINT at 0.61076. The calibration experiment alone cannot explain the rest of its gap.
+5. Confirm team responsibilities in [main.tex](main.tex), check the [assignment template and length](../README.md#report-checklist), regenerate figures and rebuild the PDF.
+
+## Sources
 
 | File | Contents |
 | --- | --- |
@@ -23,46 +24,8 @@ to Overleaf. It also builds with a single `tectonic -X compile main.tex`.
 | [main.bib](main.bib) | References |
 | [figures.py](figures.py) | Regenerates everything in `fig/` |
 
-Numbers come from [MODEL_DEVELOPMENT.md](../MODEL_DEVELOPMENT.md), the
-[Part 1 answers](../part%201/README.md), [part 2/results/](../part%202/results/) and the
-[submission ledger](../part%202/submissions/LEDGER.md).
+## Build
 
-Run `python figures.py` from this folder (needs NumPy, pandas, Matplotlib) to rebuild
-`fig/q3_reason_errors.png` and `fig/tuning.png`. It reads recorded result tables; it retrains
-nothing. Both figures are sized for one column — **changing their height changes the page
-count**, so re-check the body ends on page 6 after editing them.
+Run `python figures.py` here with NumPy, pandas and Matplotlib for the two report figures. Review the captions and page breaks after any changes. Compile with `tectonic -X compile main.tex` or run pdfLaTeX twice, BibTeX, then pdfLaTeX twice. Review `main.pdf` before replacing `final-report.pdf`.
 
-## Staying inside 6 pages
-
-The body fills all six pages with no slack. Anything added needs something of equal size
-removed. Levers already spent: `\usepackage{microtype}` is enabled in
-[preamble.tex](preamble.tex), tables are `\footnotesize` with `\tabcolsep` at 2pt, and the
-per-phase reliability diagram was cut (its ECE and calibration-slope numbers live in the Q4
-table instead). To check after an edit, compile and confirm the References heading still
-lands at the top of page 7.
-
-[midterm-report.pdf](midterm-report.pdf) is the Midterm write-up, kept here for reference.
-
----
-
-# CVPR/ICCV/3DV Official LaTeX template 
-
-**Note:** the Microsoft Word version of the template is in the branch [`main-msword`](https://github.com/cvpr-org/author-kit/tree/main-msword).
-
-### History (in reverse chronological order)
-
-- updated for CVPR 2026 [Vladimir Pavlovic](mailto:vladimir@rutgers.edu)
-- added styles for `subsubsection` and fixed the wrong PDF bookmarks by [Di Fang](https://github.com/fang-d)
-- modernized for CVPR 2025 by [Christian Richardt](https://richardt.name/)
-- fixed page centering for CVPR 2025 by [Stefan Roth](mailto:stefan.roth@NOSPAMtu-darmstadt.de)
-- inline enumerations and `cvprblue` links for CVPR 2025 by [Ioannis Gkioulekas
-](https://www.cs.cmu.edu/~igkioule/)
-- added automated LaTeX build testing for CVPR 2025 by [Ahan Shabanov](https://ahanio.github.io)
-- references in `cvprblue` for CVPR 2024 by [Klaus Greff](https://github.com/Qwlouse) 
-- added natbib for CVPR 2024 by [Christian Richardt](https://richardt.name/)
-- replaced buggy (review-mode) line numbering for 3DV 2024 by [Adín Ramírez Rivera
-](https://openreview.net/profile?id=~Ad%C3%ADn_Ram%C3%ADrez_Rivera1)
-- logic for inline supplementary for 3DV 2024 by [Andrea Tagliasacchi](https://taiya.github.io) 
-- modernized for CVPR 2022 by [Stefan Roth](mailto:stefan.roth@NOSPAMtu-darmstadt.de)
-- created cvpr.sty file to unify review/rebuttal/final versions by [Ming-Ming Cheng](https://github.com/MCG-NKU/CVPR_Template)
-- developed CVPR 2005 template  by [Paolo Ienne](mailto:Paolo.Ienne@di.epfl.ch) and [Andrew Fitzgibbon](mailto:awf@acm.org)
+The [Midterm report](midterm-report.pdf) is here for reference. See the [Part 1 answers](../part%201/README.md), [model development](../MODEL_DEVELOPMENT.md) and [submission ledger](../part%202/submissions/LEDGER.md) for evidence.

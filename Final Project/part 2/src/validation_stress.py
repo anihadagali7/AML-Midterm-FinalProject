@@ -26,11 +26,8 @@ def main():
                     ("18", "hint_single"),
                     ("19", "late_half"),
                     ("20", "confidence_single"),
-                    ("21", "hint_and_mixed"),
-                    ("22", "hint_and_confidence"),
                     ("23", "hint_year"),
                     ("24", "hint_20"),
-                    ("25", "year_soft"),
                 ]
             },
         }

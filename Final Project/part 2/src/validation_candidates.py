@@ -1,4 +1,4 @@
-"""Prepare a small, fixed set of unscored candidate files. No upload functionality."""
+"""Replay the five December 16 submissions."""
 
 import hashlib
 
@@ -16,11 +16,8 @@ CANDIDATES = {
     "p2_18_hint_single": "hint_single",
     "p2_19_mixed_23": "late_half",
     "p2_20_confidence_single": "confidence_single",
-    "p2_21_hint_and_mixed": "hint_and_mixed",
-    "p2_22_hint_and_confidence": "hint_and_confidence",
     "p2_23_hint_year": "hint_year",
     "p2_24_hint_twenty": "hint_20",
-    "p2_25_year_soft": "year_soft",
 }
 
 

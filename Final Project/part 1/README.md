@@ -1,6 +1,6 @@
 # Part 1 | Evaluate pretrained HINT
 
-**Use the [unchanged checkpoint predictions](hint_part1_submission.csv) and 0.61076 for Q2.** The Midterm file 13 comparison is 0.58465. The [calibration study](supplement/README.md) is optional supporting evidence for the recency discussion.
+**Use the [unchanged checkpoint predictions](hint_part1_submission.csv) and 0.61076 for Q2.** The Midterm file 13 comparison is 0.58465. The selected [Part 2 model](../part%202/submissions/p2_26_adaptive_history.csv) scored 0.57719. The [calibration study](supplement/README.md) is optional supporting evidence for the recency discussion.
 
 | Question | Write-up | Reproduction and report assets |
 | --- | --- | --- |

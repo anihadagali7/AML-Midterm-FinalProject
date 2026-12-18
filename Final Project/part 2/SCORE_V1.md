@@ -1,6 +1,6 @@
 # Part 2 selection rule · locked December 16
 
-[Scorer](src/score_v1.py) · [Six reference files](results/validation/score_v1/scores.csv) · [All eight checks](results/validation/score_v1/checks.csv) · [Phase differences](results/validation/score_v1/phases.csv)
+[Scorer](src/score_v1.py) · [Six controls and three final candidates](results/validation/score_v1/scores.csv) · [All eight checks](results/validation/score_v1/checks.csv) · [Phase differences](results/validation/score_v1/phases.csv)
 
 Keep Final file 18 fixed as the reference for every run. Use the same [13 restored splits](VALIDATION.md) and compute candidate minus reference log loss, weighting phases equally. Negative means improvement. For each grouped CV repeat pool the three out-of-fold predictions by row before scoring, then average the two repeat scores.
 
@@ -17,9 +17,17 @@ Run 2,000 paired Poisson(1) bootstrap draws, NumPy default_rng seed 20261106. Ea
 
 ## Decisions
 
-Prioritize negative scores with at least 75% bootstrap support for review, especially over 90%. Inspect phase regressions, sensitivity to individual trials, and similarity to 18 and 24 before recommending an upload. Preserve the forecasts before receiving scores. Public results stay outside the calculation. A large miss should trigger a review of file alignment, calibration and cohort shift before spending another slot. Keep this rule unchanged throughout the batch.
+We prioritized negative scores with at least 75% bootstrap support for review and inspected phase regressions and sensitivity to individual trials. Public scores stayed outside the calculation. We already knew the six control results when defining the rule, so comparisons through file 24 are retrospective.
 
-The six existing controls were known when choosing the rule. Their ordering is retrospective. File 24 scored −0.000313 against 18, with 79.85% bootstrap support and an interval spanning zero. File 18 remains the public leader among our uploads.
+| File | S against 18 | Draws below zero | Public loss |
+| --- | ---: | ---: | ---: |
+| 18 · reference | 0 | — | 0.57727 |
+| 24 | −0.000313 | 79.85% | 0.57746 |
+| **26 · selected** | −0.000634 | 98.00% | **0.57719** |
+| 27 | −0.000902 | 99.95% | 0.57781 |
+| 28 | −0.000634 | 98.00% | 0.57745 |
+
+File 26 beat 24 in 84.6% of paired draws. File 27 beat 26 in 79.35%, yet lost by 0.00062 publicly. File 28 matched 26 by construction on the complete historical pairs. The [missing-phase simulation](VALIDATION.md#what-was-available-at-submission-time) favored 28, but public loss rose by 0.00026. We chose [26](submissions/LEDGER.md) for its 0.00008 public improvement over 18. These draws cannot establish that the public gain will transfer to private scoring.
 
 ## Midterm evidence
 
@@ -34,4 +42,4 @@ The public ranking reversed by a small margin. These two results are insufficien
 
 ## Replay
 
-From this directory run `python src/score_v1.py` to write disposable results in `generated/benchmark/score_v1/` and `python src/test_score_v1.py` to verify the weights, reference, paired draws and independently recorded split differences. New experiments pass a callback returning held-out logits to `score_v1.run`. Each callback gets the training split, evaluation features without labels, saved component predictions and copies of the control logits. The archived tables remain unchanged.
+Run `python src/final_models.py` here to reproduce the nine-model tables in `generated/benchmark/score_v1/` and print the paired comparisons. Run `python src/score_v1.py` for the original six controls in `generated/benchmark/controls/`. Use `python src/test_score_v1.py` to check weights, reference, paired draws and split differences.

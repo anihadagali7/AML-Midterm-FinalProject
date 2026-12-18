@@ -20,7 +20,7 @@ def comparison():
             public[key] = float(line.split("|")[-2].strip(" *"))
     assert len(public) == len(list((HERE / "submissions").glob("p2_*.csv")))
     summaries = []
-    for folder in ("full", "directions_full"):
+    for folder in ("full", "directions_full", "final"):
         frame = pd.read_csv(ROOT / folder / "summary.csv", index_col="model", dtype={"model": str})
         if folder == "directions_full":
             frame = frame.loc[list(CANDIDATES.values())].rename(
@@ -43,7 +43,7 @@ def comparison():
     result.to_csv(ROOT / "scored.csv", float_format="%.8f")
     print(result.round(6).to_string())
     diagnostics = []
-    for label, frame in [("original_six", result.loc[:"17"]), ("all", result)]:
+    for label, frame in [("original_six", result.loc[:"17"]), ("dec16", result.loc[:"24"]), ("all", result)]:
         for metric in fields:
             actual = frame.reported_public
             local = frame[metric]

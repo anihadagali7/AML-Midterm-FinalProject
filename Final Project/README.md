@@ -8,9 +8,9 @@
 | --- | ---: | --- |
 | Part 1 · pretrained HINT, unchanged | 0.61076 | [Completed notebook](part%201/q2_hint_inference.ipynb) · [Predictions](part%201/hint_part1_submission.csv) |
 | Midterm · file 13 | 0.58465 | [Original submission](../Midterm/part2/submissions/13_file10_legacy30.csv) · [Midterm private results](part%202/SCORE_V1.md#midterm-evidence) |
-| Final Part 2 · file 18 | **0.57727** | [Recipe](part%202/README.md#selected-model) · [Predictions](part%202/submissions/p2_18_hint_single.csv) |
+| Final Part 2 · file 26 | **0.57719** | [Recipe](part%202/README.md#selected-model) · [Predictions](part%202/submissions/p2_26_adaptive_history.csv) |
 
-These are the team's reported public results as of December 16. Use the unchanged HINT score for Q2. The [Phase I calibration study](part%201/supplement/README.md) scored 0.60915 in a separate experiment. Midterm 11 narrowly won the private comparison with Midterm 13. The Final private results are unknown. Check the ledger again before freezing the abstract and results table.
+These are the team's reported public results through December 17. Use the unchanged HINT score for Q2. The [Phase I calibration study](part%201/supplement/README.md) scored 0.60915 in a separate experiment. Midterm 11 narrowly won the private comparison with Midterm 13. The Final private results are unknown. The [current PDF](report/final-report.pdf) still describes file 18. See the [report revision checklist](report/README.md) before handing it in.
 
 ## Report checklist
 
@@ -21,7 +21,7 @@ The [assignment, pages 1 and 4–7](assignment/AML_2026___Final_Project.pdf) cal
 | Abstract and introduction | Predict success probabilities on later trials. Give row and trial counts and the comparison metric. | [Dataset and scoring](part%202/VALIDATION.md#why-these-checks) · [Shared inputs](data/) |
 | Related work and methods | Explain HINT's encoders, the Midterm baseline, and how our Final ensemble uses protocol text, treatment history and shared trial outcomes. | [HINT paper](assignment/HINT%20Paper.pdf) · [Q1](part%201/q1_hint_architecture.md) · [Midterm recipe](../Midterm/part2/MODEL_DEVELOPMENT.md) · [Final weights](part%202/README.md#selected-model) |
 | Results | Include validation and Kaggle results, stopping-reason analysis, an alternative metric and an ablation. | [Q2 comparison](part%201/q2_hint_vs_midterm.md) · [Q3 counts](part%201/results/q3_reason_errors.csv) · [Q4 metrics](part%201/results/q4_metrics.csv) · [Controlled changes](part%202/results/comparisons.csv) |
-| Discussion | Explain what the Midterm missed, what changed, and why our model could outperform HINT. Address overlapping splits, model selection and private uncertainty. | [Interpretation](MODEL_DEVELOPMENT.md#5-report-guidance) · [Evidence available at upload time](part%202/VALIDATION.md#what-was-available-at-submission-time) |
+| Discussion | Explain what the Midterm missed, what changed, and why our model could outperform HINT. Address overlapping splits, model selection and private uncertainty. | [Interpretation](MODEL_DEVELOPMENT.md#final-selection) · [Evidence available at upload time](part%202/VALIDATION.md#what-was-available-at-submission-time) |
 | References and code | Cite papers, websites, ideas and code used. Submit the PDF and a separate folder named `final` with experiment and figure sources. | [Part 1 code and figures](part%201/README.md) · [Part 2 training and replay](part%202/README.md) · [Staff notebook](assignment/HINT_Final_Project.ipynb) |
 
 For a compact figure, use the [stopping-reason plot](part%201/results/q3_reason_errors.png) with its [source](part%201/q3_stopping_reason_errors.py) or the [reliability diagram](part%201/results/q4_reliability.png) with its [source](part%201/q4_alternative_metrics.py). Stopping reasons are for evaluation only. Part 2 excludes the [Part 1 supplementary inputs](data/part1_only/).
@@ -35,9 +35,9 @@ python -m pip install -r requirements-replay.txt
 python verify.py
 ```
 
-The [verification script](verify.py) checks [file hashes](SHA256SUMS), submission IDs and probabilities, Q3/Q4 tables, Part 2 comparisons, the 13 restored splits and the frozen selection rule. It replays saved probabilities on CPU. Hidden Kaggle outcomes cannot be recomputed here. Full model training has [additional dependencies](part%202/README.md#refit-the-models), including the Midterm implementation.
+The [verification script](verify.py) checks [file hashes](SHA256SUMS), submission IDs and probabilities, Q3/Q4 tables, Part 2 comparisons, the 13 restored splits, the frozen selection rule and all 14 scored Part 2 files. It replays saved probabilities on CPU. Hidden Kaggle outcomes cannot be recomputed here. Full model training has [additional dependencies](part%202/README.md#refit-the-models), including the Midterm implementation.
 
-## Where new work goes
+## Evidence retained
 
 - Keep methods, interpretation and decision history in [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md). Keep benchmark definitions and instructions in [VALIDATION.md](part%202/VALIDATION.md).
 - Use `part 2/src/` for reproducible code, `predictions/` for the minimal inputs needed for replay, and `results/` for checked tables. The compressed fold records let the team reproduce results without training or Git history.

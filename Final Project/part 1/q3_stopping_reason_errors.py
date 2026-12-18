@@ -32,7 +32,7 @@ def summarize(rows, name):
                 wilson_low=lo, wilson_high=hi, mean_prob=rows.probability.mean())
 
 
-val = pd.read_csv(DATA / "outcome_val.csv", usecols=["ID", "phase", "label"])
+val = pd.read_csv(DATA / "outcome_val.csv", usecols=["ID", "trial_id", "phase", "label"])
 reasons = pd.read_csv(DATA / "part1_only" / "stopping_reason_val.csv")
 pred = pd.read_csv(HERE / "inputs" / "midterm_file13_val_predictions.csv", usecols=["ID", "probability"])
 assert pred.ID.equals(val.ID), "predictions must align with outcome_val.csv"
@@ -42,13 +42,14 @@ df["annotated"] = df[REASONS].notna().all(axis=1)
 df[REASONS] = df[REASONS].fillna(0).astype(int)
 df["false_success"] = (df.label == 0) & (df.probability >= THRESHOLD)
 ann = df[df.annotated]
+assert ann.trial_id.nunique() == 171 and df.loc[df.label == 0, "trial_id"].nunique() == 398
 assert len(ann) == 198 and (ann.label == 0).all()  # every annotated trial is a failure
 
 # Overall table: one row per category (multi-label trials count in each), plus context rows.
 rows = [summarize(ann[ann[r] == 1], r) for r in REASONS]
 rows += [summarize(ann, "All annotated failures"),
          summarize(df[(df.label == 0) & ~df.annotated], "Unannotated failures"),
-         summarize(df[df.label == 0], "All failed validation trials")]
+         summarize(df[df.label == 0], "All failed validation rows")]
 overall = pd.DataFrame(rows)
 
 # Per-phase breakdown of the five categories.
@@ -63,7 +64,7 @@ overall.to_csv(OUTPUT / "q3_reason_errors.csv", index=False)
 by_phase.to_csv(OUTPUT / "q3_reason_errors_by_phase.csv", index=False)
 with pd.option_context("display.width", 200, "display.precision", 3):
     print(overall.to_string(index=False)); print(); print(by_phase.to_string(index=False))
-    print("\nMulti-label annotated trials:", int((ann[REASONS].sum(axis=1) > 1).sum()))
+    print("\nMulti-label annotated rows:", int((ann[REASONS].sum(axis=1) > 1).sum()))
 
 # Figure: false-success rate per category with 95% Wilson intervals; n in the labels.
 plot = overall.iloc[:5].sort_values("rate")
@@ -77,7 +78,7 @@ ax.axvline(ref.rate, color="#666666", lw=1, ls="--")
 ax.text(ref.rate + 0.01, -0.45, f"all annotated: {ref.rate:.0%}", color="#666666", fontsize=8, va="center")
 ax.set_yticks(y, [f"{g} ({k}/{n})" for g, k, n in zip(plot.group, plot.false_success, plot.n)])
 ax.set_xlim(0, 1)
-ax.set_xlabel("Share of failed trials predicted successful (p ≥ 0.5)")
+ax.set_xlabel("Share of failed rows predicted successful (p ≥ 0.5)")
 ax.set_ylim(-0.75, len(plot) - 0.5)
 fig.suptitle("Midterm false-success rate by stopping reason (validation, 95% CI)", fontsize=10)
 ax.grid(axis="x", color="#e5e5e5", lw=0.8); ax.set_axisbelow(True)
