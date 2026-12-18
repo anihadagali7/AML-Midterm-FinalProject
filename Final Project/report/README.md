@@ -14,7 +14,7 @@ The paper traces the development of the Midterm ensemble through biomedical text
 | Q2 through Q4 | [Results](sec/4_results.tex), [frozen HINT inference](../part%201/q2_hint_inference.ipynb), [stopping reasons](../part%201/results/q3_reason_errors.csv) and [alternative metrics](../part%201/results/q4_metrics.csv) |
 | Creativity and training choices | [Methods](sec/3_methods.tex) covers representations, history, pooling and HINT-lite. [Training instructions](../part%202/README.md#refit-the-models) give the implementation details. |
 | Performance and optimization | [Results](sec/4_results.tex) covers [13-split comparisons](../part%202/results/validation/scored.csv), [tuning](../part%202/results/catboost_scan.csv), [matched text controls](../part%202/results/text_ablation.csv), [attribution](../part%202/results/attribution.csv) and [selection](../part%202/SCORE_V1.md). |
-| Insight, limitations and future work | [Discussion](sec/5_discussion.tex) examines failure detection, HINT, validation and the hindsight experiment. |
+| Insight, limitations and future work | [Discussion](sec/5_discussion.tex) examines trial-level consistency, failure detection, the HINT comparison and the limits of the public scores. |
 | Format and references | The [assigned Overleaf URL](https://www.overleaf.com/latex/templates/cvpr-2018-template/qgmrfntfbqns) serves the CVPR 2026 source. We use its numbered, named-author option, 10 pt, two columns, US letter. Keep the body within six pages including figures. References begin on page seven. |
 
 ## Reproduce the report

@@ -2,52 +2,45 @@
 \label{sec:discussion}
 
 \paragraph{What changed from the Midterm.}
-The Midterm had already shown the value of recent evidence. Our largest gains came
-from changing how the model finds and combines that evidence. Biomedical embeddings
-let similar protocols share information even when their wording differs. Program
-histories distinguish a drug's record for one indication from its record elsewhere.
-Trial-level pooling enforces a common outcome across phases. These changes helped
-the ensemble beat its Midterm control on all four validation summaries.
+The Midterm already used recent trials and sparse text to find related studies.
+Biomedical embeddings helped match protocols that used different language, and
+program histories gave the ensemble a record specific to each drug and indication.
+The final ensemble reduced log loss on all four validation summaries relative to
+the Midterm refit. At the 0.5 threshold, the original Midterm model gave opposite
+decisions for 20 of 112 validation trials with two phase records. The final ensemble
+assigned a shared probability to each pair. At that same threshold it missed 59 of
+198 annotated failures versus 54 for the Midterm, including 11 of 20 efficacy failures
+versus 10.
 
-The original error analysis also shows where progress was limited. At 0.5, file~26
-missed 59 of 198 annotated failures versus 54 for the Midterm, including 11 of 20
-efficacy failures versus 10. Improving probability estimates overall left the
-problem of flagging failures for review unresolved.
-
-\paragraph{Why the final model beats pretrained HINT.}
-The 0.03357 gap combines several differences, which we can separate only partially.
-The checkpoints are frozen artifacts of HINT's own cohort, whereas our models fit
-9{,}050 labels from the same curation as the test rows and weight recent trials up
-(Eq.~\ref{eq:recency}). Correcting only HINT's Phase~I level recovers 0.00161.
-HINT's disease-risk encoder is pretrained, while our Eq.~\ref{eq:rate} encodings
-estimate risk from the labels at hand, extended beyond disease to drugs and targets.
-Training across phases also lets Phase~I borrow strength from the others.
-HINT-lite's contribution to the blend suggests that attention can still add useful
-information. Retraining HINT on the same cohort would help separate the effect
-of architecture from the effect of training data.
+\paragraph{What may explain the public score gap to HINT.}
+Our final test refit used 9{,}050 labels from the course dataset, weighted recent
+trials more heavily and shared information across phases. HINT's frozen checkpoints
+were trained on their original cohort with one model per phase. Shifting HINT's
+Phase~I probabilities toward a recent historical rate reduced public loss by
+0.00161 with the within-phase ranking held fixed. The
+competitions may score different public subsets of the shared test rows. Fitting
+both architectures on the same data and evaluating them on the same chronological
+holdout would help isolate the effect of architecture.
 
 \paragraph{Limitations and future work.}
-The scoring rule helped us decide which experiments to run. It favored 26 over 18
-and also favored 27 over 26. Only the first ordering held publicly. Across 14 uploads,
-Spearman correlations with public loss were $-0.28$ for official validation, $-0.16$
-for forward, $-0.15$ for gap and $+0.23$ for grouped CV. The splits overlap and
-we used leaderboard feedback repeatedly. The two best Midterm submissions reversed
-order on the private leaderboard. The Final private scores remain unknown.
+The chronological windows and grouped cross-validation let us check whether gains
+held across time periods and groups of trials. Some trials appear in more than one
+check, so the local scores reflect partly shared data. On Kaggle, we observed log
+loss on the public subset of test rows. Its membership, the test outcomes and the
+Final private scores remain unknown.
 
-To estimate the best possible performance of a model selector, we used the known
-validation outcomes to choose the lowest-loss predictor for each trial.
-This yielded log loss of 0.50006 among 14 submissions and 0.40475 among
-the six components of file~18. Even an
-unreliable predictor can help in hindsight. We would test whether the amount of
-relevant treatment history predicts which model to trust on a later, untouched
-cohort. That test should use outcome release dates. An earlier start alone does
-not establish that an outcome was available when the next trial began.
+Different predictors worked best for different trials. On official validation,
+we used the known outcomes to choose the predictor with the lowest loss for each
+trial, using one predictor across all its phase records. This gave a hindsight
+log loss of 0.50006 when choosing among the 14 submissions and 0.40475 when choosing
+among the six components of the fixed-weight blend (file~18).
 
-To assess the practical value of these forecasts, we would give each model
-the same review budget and compare the number of subsequent failures among
-the trials it flagged.
-That would show whether the gains in log loss help direct investigators'
-time to the protocols most in need of scrutiny.
+On a new cohort, we would compare adaptive and fixed neural weights to see whether
+giving HINT-lite more weight helps on trials with no matching drug--indication pair.
+We would build each trial's treatment history from outcomes released before its
+prediction date. To evaluate the models as tools for prioritizing review, we would
+take the same number of highest-risk trials from each model and count how many
+ultimately failed.
 
 \emph{AI disclosure.} AI tools assisted model development, debugging, analysis
 and report editing.

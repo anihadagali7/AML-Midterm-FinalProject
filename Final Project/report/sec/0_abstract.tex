@@ -1,17 +1,16 @@
 \begin{abstract}
 \frenchspacing
-We predict whether a clinical trial meets its primary endpoint, scored as the mean of three
-per-phase log losses over 1{,}500 held-out trial--phase rows that all start after the last
-labeled year. Run without retraining, the three pretrained HINT checkpoints score
-\textbf{0.61076}, 0.02611 higher than the classical stacked ensemble we built for the
-Midterm (\textbf{0.58465}). Drawing on HINT's representations of drugs, diseases and
-protocols, we extended the Midterm ensemble with biomedical text embeddings
-and histories of related drug programs. We also pooled predictions across phases
-of the same trial. The new models
-were weaker individually but improved the ensemble. Adding biomedical embeddings to a model
-that used historical rates and eligibility counts reduced the ensemble's mean
-log loss on later cohorts by 0.00686. Semantic neighbors and trial-level
-pooling accounted for most of the improvement in the next round. Adapting the neural contribution
-to treatment history and adding a model of earlier trials brought public loss to
-\textbf{0.57719}, an improvement of 0.00746 over the Midterm.
+We predict whether a clinical trial meets its primary endpoint. The test set contains
+1{,}500 trial--phase rows from trials that started after the last labeled year, and
+the evaluation metric averages log loss equally across phases. The pretrained HINT
+checkpoints and our Midterm ensemble recorded public losses of \textbf{0.61076}
+and \textbf{0.58465}, respectively. Drawing on HINT's representations of drugs,
+diseases and protocols, we extended the Midterm ensemble with biomedical text
+embeddings and histories of related drug programs. In a controlled comparison,
+adding the embeddings reduced mean forward log loss by 0.00686. Semantic neighbors
+and pooling across phases of the same trial accounted for most of the next gain on
+the local forward windows. The final ensemble adjusts the neural weight according to
+treatment history and adds a model based on earlier trials. It improved on the Midterm
+refit across all four local validation summaries and recorded a public loss of
+\textbf{0.57719}.
 \end{abstract}

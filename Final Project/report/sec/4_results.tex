@@ -22,8 +22,9 @@ Midterm 13 & Text, recency and neighbors & 0.55430 & 0.53229 & 0.56133 & 0.57756
 28 & Reconstruct missing phase records for 26 & 0.55081 & 0.52684 & 0.55927 & 0.57602 & 0.57745 \\
 \bottomrule
 \end{tabular*}
-\caption{Log loss for selected submissions (lower is better). Local columns summarize the same
-13 splits, with equal weights across forward periods and across gap periods. The Midterm row pairs
+\caption{Log loss for selected submissions (lower is better). Local columns summarize the
+13 splits in Section~\ref{sec:protocol}, with equal weights across forward windows and across
+gap windows. The Midterm row pairs
 the local refit with its original public score. The supplied HINT assets covered test inference.
 Competitions share test IDs but may score different public subsets.}
 \label{tab:headline}
@@ -32,8 +33,9 @@ Competitions share test IDs but may score different public subsets.}
 \subsection{Part 1, Q2. Pretrained HINT vs.\ Midterm}
 \label{sec:q2}
 
-Run unchanged, HINT scores \textbf{0.61076} against \textbf{0.58465} for our Midterm
-ensemble (Table~\ref{tab:headline}). With test labels hidden, we compared the
+The unchanged HINT checkpoints recorded a public log loss of \textbf{0.61076},
+and our Midterm ensemble recorded \textbf{0.58465} in its competition
+(Table~\ref{tab:headline}). With test labels hidden, we compared the
 predictions by phase. HINT predicts 0.494/0.545/0.714 on average, the Midterm
 0.585/0.547/0.732, against historical rates of 0.567/0.476/0.654.
 The models agree least in Phase~I (64\% of rows on the same side of 0.5,
@@ -105,14 +107,15 @@ protocols to review, we also measured the fraction of failures flagged below 0.5
 Table~\ref{tab:q4} shows three differences. \textbf{(1) Ranking and calibration move
 independently.} In Phase~I the Midterm model ranks slightly better than the baseline (ROC-AUC
 .791 vs.\ .783) yet has worse log loss \emph{and} worse ECE (.100 vs.\ .063). A slope of 1.20 suggests underconfidence, though the estimate uses only 149 rows.
-\textbf{(2) Averages hide phases.} Pooled ECE is .039 against .100 within Phase~I, and the
-metric gives that small phase a full third of the weight. \textbf{(3)~The threshold tells a different story than the
+\textbf{(2) Averages hide phases.} Pooled ECE is .039 and Phase~I ECE is .100.
+Phase~I carries one third of the weight in the competition log loss.
+\textbf{(3)~The threshold tells a different story than the
 ranking.} Phase~III has the best ROC-AUC (.795) but the worst failure recall
 (\textbf{.431}). It misses more than half the failures at 0.5. Conversely, in Phase~II the
 model improves failure recall over the baseline (.702 $\rightarrow$ .770) while success-class
 F1 \emph{falls} (.657 $\rightarrow$ .647). The preferred trade-off depends on the cost of each error.
 
-\subsection{Part 2. What each component is worth}
+\subsection{Part 2. Building the base ensemble}
 \label{sec:components}
 
 \begin{table}[tb]
@@ -134,8 +137,8 @@ $+$ eligibility counts & 0.5954 & 0.5754 \\
 \texttt{program\_year} / no history & 0.5548 / 0.5643 & 0.5443 / 0.5452 \\
 \bottomrule
 \end{tabular*}
-\caption{Standalone log loss on the original four checks. The first three tree
-variants use matched seeds. The no-history controls remove drug-program features
+\caption{Standalone log loss on the official split and three forward windows used in early
+development. The first three tree variants use matched seeds. The no-history controls remove drug-program features
 from the corresponding program tree.}
 \label{tab:components}
 \end{table}
@@ -152,48 +155,27 @@ We held the Midterm share of the logit blend at 69.45\% and varied the remaining
 tree model, keeping three seeds and its training settings fixed. Rates alone gave
 a forward mean of 0.53512. Adding criteria counts gave 0.53544. Adding biomedical
 embeddings brought it down to \textbf{0.52858}, an improvement of 0.00686 on average, with gains in each window.
-The resulting file~01 scored 0.58153 publicly.
-
-\subsection{Part 2. The final model and what helped}
-\label{sec:ablation}
+The resulting biomedical text blend (file~01) scored 0.58153 publicly.
 
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\columnwidth]{fig/tuning.png}
-\caption{CatBoost capacity scan on the knowledge$+$text features. The horizontal axis shows boosting iterations and the vertical axis shows the four-split mean loss.}
+\caption{Single-seed CatBoost scan on historical risk and text features. The vertical
+axis shows mean log loss across the four early validation checks.}
 \label{fig:tuning}
 \end{figure}
 
-\begin{table}[tb]
-\centering\footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
-\toprule
-Variant & Off. & w2007 & w2009 & w2011 & Fwd. \\
-\midrule
-Midterm refit (control) & .5543 & .5855 & .5580 & .4550 & .5328 \\
-\midrule
-\textbf{File 15 as submitted} & .5506 & .5750 & \textbf{.5547} & .4544 & .5280 \\
-$-$ program history & .5526 & .5762 & .5549 & .4530 & .5280 \\
-$-$ trial pooling & .5516 & .5759 & .5555 & .4547 & .5287 \\
-$+$ Phase I shift (Q2) & \textbf{.5493} & .5750 & .5570 & \textbf{.4527} & .5282 \\
-\bottomrule
-\end{tabular*}
-\caption{Controlled changes to file 15 using saved split predictions. Each window is named by the last fitting year.}
-\label{tab:ablation}
-\end{table}
-
 The tuning scan (Fig.~\ref{fig:tuning}) gave little reason to keep growing the
 trees. At depth six and penalty 3, moving from 800 to 1,500 trees raised mean loss
-from 0.5541 to 0.5567. We next tested how the models shared evidence.
+from 0.5541 to 0.5567.
 
-\paragraph{The largest step within Part~2.}
-File~07 cut public loss from 0.58153 to 0.57799, accounting for 82\% of the
-improvement from 01 to 26. Four changes came together. We reduced the initial
-Midterm share to 65\%, moved 20 percentage points from the text model to semantic
-neighbors, pooled predictions within trials and gave 25\% of the blend to program
-trees. To separate their contributions locally, we added the changes in all
-24 orders and averaged the reduction in loss as each entered.
+\paragraph{Semantic neighbors and trial-level pooling.}
+The next blend (file~07) cut public loss from 0.58153 to 0.57799, accounting for
+82\% of the public improvement from the first Final submission to our selected
+ensemble. We reduced the initial Midterm share to 65\%, moved 20 percentage points
+from the text model to semantic neighbors, pooled predictions within trials and
+gave 25\% of the blend to program trees. We replayed the four changes in all 24
+orders and averaged the local reduction in loss as each change entered.
 
 \begin{figure}[tb]
 \centering
@@ -204,34 +186,57 @@ validation. Pooling and neighbors contributed most on later cohorts.}
 \label{fig:gains}
 \end{figure}
 
-On the forward windows, semantic neighbors and pooling accounted for 87\% of the reduction in loss.
-Program trees helped most on official validation (Fig.~\ref{fig:gains}). Raising their weight from 25\%
-to 31.25\% to 37.5\%, while also increasing the neighbor share, improved the public
-score from 0.57799 to 0.57761 to 0.57750 (file~15).
+Semantic neighbors and pooling accounted for 87\% of the reduction on the local
+forward windows. Program trees helped most on official validation (Fig.~\ref{fig:gains}).
+Increasing the weights of the program trees and semantic neighbors brought public
+loss down to 0.57750 in the base ensemble (file~15).
 
-Table~\ref{tab:ablation} checks which gains survived the change in weights.
-\textbf{Trial-level pooling} was the most consistent single change. Removing it
-hurt all four checks. \textbf{Program history} helped on three, including official
-(.5526\,$\rightarrow$\,.5506), but its average forward effect was small because
-the newest window moved the other way. \textbf{The Phase~I adjustment} improved
-official loss and slightly worsened the forward mean, so we left it out.
+On the four early checks, removing pooling from the base ensemble raised loss
+on every check. Removing drug-program history raised official loss from 0.55061
+to 0.55265 and left mean forward loss near 0.5280. A split-specific Phase~I shift
+reduced official loss and raised the forward mean slightly. We prioritized later
+cohorts and carried the unadjusted base blend forward.
 
-\paragraph{Deciding what to try next.}
-Giving HINT-lite 10\% on single-phase trials improved public loss to 0.57727
-(file~18). Doubling its share to 20\% gave back most of that gain (file~24).
-This suggested trying the larger weight only where the program trees lacked
-a direct match.
+\subsection{Part 2. Testing the final ensemble}
+\label{sec:ablation}
 
-\paragraph{The final choice.}
-Under Eq.~\ref{eq:score}, file~26 scored $-0.000634$ and beat 18 in 98\% of draws. It improved forward,
-gap and grouped CV loss despite slightly worse official validation. Replaying the
-two changes separately showed that adaptive neural weighting provided most of
-the gap improvement. Adding only the earlier-trial component to 18 reduced CV loss from 0.57692
-to 0.57601, almost exactly the combined result.
+Giving HINT-lite a fixed 10\% weight on single-phase trials lowered public loss
+to 0.57727 (file~18). A 20\% weight gave 0.57746 (file~24). We then tested a
+coverage-based weight that used the larger share only when the fitting data lacked
+a matching drug--indication pair.
 
-File~27 varied neural weight by predicted cohort membership. Our rule favored it
-($-0.000902$), but it lost to 26 by 0.00062 publicly. File~28 reconstructed
-missing phase records. It tied 26 on fully observed historical pairs and improved
-simulated missing-phase forecasts, yet lost by 0.00026 publicly. We selected
-\textbf{file~26 at 0.57719}, improving on the Midterm by 0.00746 and pretrained
-HINT by 0.03357.
+\begin{table}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Variant & Official & Forward & Gap & Grouped CV \\
+\midrule
+Fixed weight (18) & \textbf{0.55046} & 0.52711 & 0.56052 & 0.57692 \\
+Adaptive weight only & 0.55054 & 0.52705 & 0.55959 & 0.57693 \\
+Earlier-trial model only & 0.55073 & 0.52690 & 0.56014 & \textbf{0.57601} \\
+\textbf{Final ensemble (26)} & 0.55081 & \textbf{0.52684} & \textbf{0.55927} & 0.57602 \\
+\bottomrule
+\end{tabular*}
+\caption{Log loss for the two changes from the fixed-weight blend to the final
+ensemble, evaluated on the common validation splits. The final ensemble combines
+both changes.}
+\label{tab:ablation}
+\end{table}
+
+Adaptive weighting supplied most of the improvement on the gap windows, and the
+earlier-trial model supplied nearly all of the grouped-CV gain (Table~\ref{tab:ablation}).
+Together they gave the lowest forward and gap losses in this comparison. The fixed
+weight retained the lowest official loss.
+
+\paragraph{Selecting the final submission.}
+The final ensemble scored $-0.000634$ relative to the fixed-weight blend under
+Eq.~\ref{eq:score}, with a negative score in 98\% of paired historical bootstrap
+draws. A variant that weighted HINT-lite by predicted cohort membership (file~27)
+scored better locally ($-0.000902$) and had public loss 0.00062 higher than the final
+ensemble. Reconstructing missing phase records (file~28) tied the final model on
+complete historical pairs, improved simulated missing-phase forecasts and raised
+public loss by 0.00026. We selected the
+\textbf{adaptive ensemble (file~26)} for the lowest observed public loss, 0.57719
+compared with 0.57727 for the fixed-weight blend, 0.58465 for the Midterm and
+0.61076 for frozen HINT.

@@ -4,21 +4,47 @@
 \subsection{Evaluation protocol}
 \label{sec:protocol}
 
-Every log loss below is the unweighted mean of the three per-phase log losses, matching the
-Kaggle metric, so each phase contributes one third regardless of row count. We began with
-four local splits. \emph{Official} fits the 8{,}037 training rows and scores the 1{,}013
-validation rows, while three \emph{forward windows} fit everything up to 2007, 2009 or 2011
-and score the next two years. We use the forward mean to judge transfer to later trials.
-Rows of a trial always stay together, and fitting uses only the labels of the fitting
-side. We refit on all 9{,}050 labeled rows for test prediction.
+We built a validation framework for the Midterm to test how well models transfer
+to later trials. The supplied validation set mixes historical years, and the test
+set contains trials that started after the last labeled year. The framework showed
+that adding recent neighbors reduced loss on later trials and increased it on the
+supplied validation set. We carried it into the Final Project to compare
+new models with the Midterm ensemble on the same splits.
 
-We restored the Midterm's 13 splits for a common comparison. Alongside these four
-checks we ended training two years earlier for each forecast (\emph{gap}) and ran
-three-fold trial-grouped cross-validation twice (\emph{CV}), scoring the pooled
-predictions in each repeat before averaging. The original chronological checks excluded
-27 rows with unknown start years. The restored splits assign them to 2007 for splitting.
-Table~\ref{tab:headline} uses the restored splits. We retain the original four checks
-for the experiments that guided early development.
+The framework uses 13 splits. The \emph{official} split fits the 8{,}037 training
+rows and scores the 1{,}013 supplied validation rows. Three \emph{forward} windows
+fit on trials starting through 2007, 2009 or 2011 and score the following two years.
+Three \emph{gap} windows score the same cohorts with training cut off two years
+earlier, testing how well predictions hold up with older training data. Two repeats
+of three-fold trial-grouped cross-validation (\emph{CV}) check performance across
+held-out groups of trials. We pool predictions across folds before scoring each
+repeat, then average the two scores.
+
+Each split keeps rows from the same trial together, and supervised fitting uses
+only training labels. We average the three per-phase log losses equally, matching
+the Kaggle metric, and refit on all 9{,}050 labeled rows for test prediction.
+Early Final Project experiments used the official split and three forward windows,
+omitting 27 rows with unknown start years from the windows. The full comparison
+in Table~\ref{tab:headline} follows the Midterm convention of assigning those rows
+to 2007 for constructing the chronological splits.
+
+\subsection{Model selection}
+
+As we tested features, models and blends, we looked for gains on later trial cohorts
+and tracked where validation loss rose. We developed a composite score to weigh those
+trade-offs and guide model selection.
+
+We measured changes in log loss relative to the fixed-weight HINT-lite blend
+(file~18), our strongest public submission when we finalized the procedure.
+\begin{equation}
+ S=0.4F+0.4G+0.2W .
+ \label{eq:score}
+\end{equation}
+$F$ and $G$ measure changes in forward and gap loss, weighting the three periods
+25\%, 25\% and 50\% from oldest to newest. $W$ is the largest loss increase
+across the six time windows, official validation and pooled CV, or zero if none
+regressed. We prioritized candidates with $S<0$ in at least 75\% of 2,000 paired
+bootstrap draws, giving each trial a common Poisson(1) weight across all checks.
 
 \subsection{Pretrained HINT and the Midterm control}
 \label{sec:hint}
@@ -137,22 +163,13 @@ trial. File~26 uses 10\% HINT-lite for the 537 single-phase test rows with such
 a match by disease name or ICD category.
 It uses 20\% for the 707 without a match and zero for all 256 mixed-phase rows.
 We also trained a 350-tree, depth-five CatBoost model on one record per trial.
-Its logit $H_i$ uses protocol design and outcomes from similar fitting trials that
-started strictly earlier. With neural share $b_i$, our final prediction is
+Its logit $H_i$ uses protocol design and outcomes from fitting trials that started
+strictly earlier, with similarity based on treatment, indication and eligibility text.
+We used start dates to order trials. Prospective use would require checking that each
+historical outcome was available on the prediction date. With neural share $b_i$,
+our final prediction is
 \begin{equation}
  p_i=\sigma\!\left(0.95[(1-b_i)\tilde z_i+b_iN_i]+0.05H_i\right).
  \label{eq:final}
 \end{equation}
 We submitted all 1,500 probabilities without using HINT checkpoint outputs.
-
-\subsection{Selecting the last experiments}
-To prioritize files 26--28, we fixed a selection rule relative to our best public submission at the time, file~18.
-\begin{equation}
- S=0.4F+0.4G+0.2W .
- \label{eq:score}
-\end{equation}
-$F$ and $G$ measure changes in forward and gap loss, weighting the three periods
-25\%, 25\% and 50\% from oldest to newest. $W$ is the largest loss increase
-across the six time windows, official validation and pooled CV, or zero if none
-regressed. We prioritized candidates scoring below zero in at least 75\% of 2,000 paired
-bootstrap draws, giving each trial a common Poisson(1) weight across all checks.
