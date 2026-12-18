@@ -34,17 +34,18 @@ for forward, $-0.15$ for gap and $+0.23$ for grouped CV. The splits overlap and
 we used leaderboard feedback repeatedly. The two best Midterm submissions reversed
 order on the private leaderboard. The Final private scores remain unknown.
 
-How much more could we gain from combining the models differently? With outcomes
-known, choosing the best predictor for each trial yields official loss of 0.50006
-among 14 submissions and 0.40475 among the six components of file~18. Even an
+To estimate the best possible performance of a model selector, we used the known
+validation outcomes to choose the lowest-loss predictor for each trial.
+This yielded log loss of 0.50006 among 14 submissions and 0.40475 among
+the six components of file~18. Even an
 unreliable predictor can help in hindsight. We would test whether the amount of
 relevant treatment history predicts which model to trust on a later, untouched
 cohort. That test should use outcome release dates. An earlier start alone does
 not establish that an outcome was available when the next trial began.
 
-The practical question is how these probabilities would change a decision.
-For a team able to review only a fraction of planned trials, we would compare
-how many subsequent failures each model flags at the same review capacity.
+To assess the practical value of these forecasts, we would give each model
+the same review budget and compare the number of subsequent failures among
+the trials it flagged.
 That would show whether the gains in log loss help direct investigators'
 time to the protocols most in need of scrutiny.
 
