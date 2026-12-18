@@ -2,7 +2,7 @@
 
 **Writing the report?** Start with [model development and results](MODEL_DEVELOPMENT.md) for the comparison table, why each model changed and the controlled experiments. Use the [validation guide](part%202/VALIDATION.md) for how we evaluated changes and the [submission ledger](part%202/submissions/LEDGER.md) for exact files and scores.
 
-## Results for the draft
+## Reported results
 
 | Comparison | Reported public log loss ↓ | Evidence |
 | --- | ---: | --- |
@@ -10,7 +10,7 @@
 | Midterm · file 13 | 0.58465 | [Original submission](../Midterm/part2/submissions/13_file10_legacy30.csv) · [Midterm private results](part%202/SCORE_V1.md#midterm-evidence) |
 | Final Part 2 · file 26 | **0.57719** | [Recipe](part%202/README.md#selected-model) · [Predictions](part%202/submissions/p2_26_adaptive_history.csv) |
 
-These are the team's reported public results through December 17. Use the unchanged HINT score for Q2. The [Phase I calibration study](part%201/supplement/README.md) scored 0.60915 in a separate experiment. Midterm 11 narrowly won the private comparison with Midterm 13. The Final private results are unknown. The [current PDF](report/final-report.pdf) still describes file 18. See the [report revision checklist](report/README.md) before handing it in.
+These are the team's reported public results through December 17. Use the unchanged HINT score for Q2. The [Phase I calibration study](part%201/supplement/README.md) scored 0.60915 in a separate experiment. Midterm 11 narrowly won the private comparison with Midterm 13. The Final private results are unknown. The [revised report](report/final-report.pdf) covers file 26. See the [assignment checklist and build instructions](report/README.md).
 
 ## Report checklist
 

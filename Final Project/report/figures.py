@@ -1,91 +1,129 @@
-"""Build the figures used in the final report, sized for the CVPR two-column layout.
+"""Rebuild the three single-column report figures from checked result tables."""
 
-Outputs, written to fig/ next to this file:
-  fig/q3_reason_errors.png  false-success rate by stopping reason (Part 1, Q3)
-  fig/tuning.png            CatBoost capacity scan (Part 2), sized for one column
-
-The reason figure redraws the recorded Part 1 analysis at report scale from
-``part 1/results/q3_reason_errors.csv``, produced by ``q3_stopping_reason_errors.py``;
-the scan reads ``part 2/results/catboost_scan.csv``. Nothing here recomputes a model.
-
-Run from this folder:  python figures.py
-"""
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.ticker import PercentFormatter
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-P1 = ROOT / "part 1"
+P1 = HERE.parent / "part 1" / "results"
+P2 = HERE.parent / "part 2" / "results"
 FIG = HERE / "fig"
-BINS = 10  # the bin count used by q4_alternative_metrics.py
-PHASES = ["I", "II", "III"]
+INK, TEAL, RUST = "#193449", "#006d70", "#a94417"
+plt.rcParams.update(
+    {
+        "font.size": 8,
+        "text.color": INK,
+        "axes.labelcolor": INK,
+        "xtick.color": INK,
+        "ytick.color": INK,
+        "axes.axisbelow": True,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.spines.left": False,
+        "axes.spines.bottom": False,
+        "xtick.major.size": 0,
+        "ytick.major.size": 0,
+        "legend.frameon": False,
+        "grid.color": "#dce3e7",
+        "grid.linewidth": 0.6,
+    }
+)
 
 
-
-def reason_figure():
-    table = pd.read_csv(P1 / "results" / "q3_reason_errors.csv").set_index("group")
-    reasons = table.loc[["Efficacy", "Other", "Safety", "Recruitment", "Funding"]]
-    overall = table.loc["All annotated failures", "rate"]
-    labels = [f"{r} ({int(v.false_success)}/{int(v.n)})" for r, v in reasons.iterrows()]
-    y = np.arange(len(reasons))[::-1]
-
-    fig, ax = plt.subplots(figsize=(3.35, 1.2))
-    ax.barh(y, reasons.rate, color="#1f77b4", height=.62)
-    ax.errorbar(reasons.rate, y, xerr=[reasons.rate - reasons.wilson_low,
-                                       reasons.wilson_high - reasons.rate],
-                fmt="none", ecolor="#333333", elinewidth=.9, capsize=2.5)
-    ax.axvline(overall, color="gray", ls="--", lw=.9)
-    ax.text(overall + .02, 4.52, f"all annotated: {overall:.0%}", color="gray", fontsize=6.5,
-            va="center")
-    ax.set_ylim(-.6, 4.9)
-    ax.set_yticks(y, labels, fontsize=7.5)
-    ax.set_xlim(0, 1)
-    ax.set_xticks(np.arange(0, 1.01, .25))
-    ax.tick_params(axis="x", labelsize=7.5)
-    ax.set_xlabel("failed trials predicted successful ($p \\geq 0.5$)", fontsize=8)
-    ax.grid(axis="x", alpha=.3)
-    ax.set_axisbelow(True)
-    fig.tight_layout(pad=.4)
-    fig.savefig(FIG / "q3_reason_errors.png", dpi=320)
+def save(fig, name):
+    fig.savefig(FIG / (name + ".png"), dpi=400, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 
-def tuning_figure():
-    scan = pd.read_csv(ROOT / "part 2" / "results" / "catboost_scan.csv")
-    fig, left = plt.subplots(figsize=(3.35, 1.42))
+def reasons():
+    table = pd.read_csv(P1 / "q3_reason_errors.csv", index_col="group")
+    data = table.loc[["Efficacy", "Other", "Safety", "Recruitment", "Funding"]]
+    y = np.arange(len(data))[::-1]
+    fig, ax = plt.subplots(figsize=(3.55, 1.48))
+    fig.subplots_adjust(left=0.26, right=0.87, bottom=0.17, top=0.98)
+    ax.set_yticks(y, [f"{r}  {int(v.false_success)}/{int(v.n)}" for r, v in data.iterrows()])
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.grid(axis="x")
+    ax.axvline(table.loc["All annotated failures", "rate"], color="#687883", lw=1, ls="--")
+    ax.errorbar(
+        data.rate,
+        y,
+        xerr=[data.rate - data.wilson_low, data.wilson_high - data.rate],
+        fmt="o",
+        ms=4.5,
+        color=TEAL,
+        capsize=2.5,
+        lw=1.3,
+    )
+    for i, v in zip(y, data.rate):
+        ax.text(1.06, i, f"{v:.1%}", ha="left", va="center", fontweight="bold")
+    ax.set(xlim=(0, 1), ylim=(-0.55, 4.55))
+    save(fig, "q3_reason_errors")
 
-    colors = {4: "#1f77b4", 6: "#d62728", 8: "#2ca02c"}
-    for (depth, l2), g in scan.groupby(["depth", "l2_leaf_reg"]):
-        g = g.sort_values("iterations")
-        left.plot(g.iterations, g.all_mean, marker="o", ms=3.5, lw=1.2, color=colors[depth],
-                  ls="-" if l2 == 3 else "--", label=f"depth {depth}, $\\lambda_{{L2}}={l2}$")
-    left.set_xscale("log")
-    left.set_xticks([400, 800, 1500])
-    left.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
-    left.minorticks_off()
-    left.set_xlabel("boosting iterations", fontsize=8)
-    left.set_ylabel("four-split log loss", fontsize=8)
-    left.legend(fontsize=6, ncol=2, frameon=False, loc="upper center",
-                columnspacing=.7, handlelength=1.3)
-    left.tick_params(labelsize=7)
-    left.grid(alpha=.3)
 
-    fig.tight_layout(pad=.4)
-    fig.savefig(FIG / "tuning.png", dpi=320)
-    plt.close(fig)
+def attribution():
+    data = pd.read_csv(P2 / "attribution.csv", index_col=0)
+    data = -1000 * data.loc[["pooling", "neighbors", "program", "weights"], ["forward", "official"]]
+    fig, ax = plt.subplots(figsize=(3.45, 1.7))
+    y = np.arange(len(data))[::-1]
+    ax.set_yticks(y, ["Trial pooling", "Neighbors", "Program trees", "Base weights"])
+    for k, name, off, color in [
+        ("forward", "Forward", 0.17, TEAL),
+        ("official", "Official", -0.17, RUST),
+    ]:
+        ax.barh(y + off, data[k], height=0.27, color=color, label=name)
+    ax.axvline(0, color=INK, lw=0.75)
+    ax.set_xticks([-1, 0, 1, 2, 3])
+    ax.set_xlim(-1, 3.6)
+    ax.grid(axis="x")
+    ax.set_xlabel("Reduction in log loss (× 1,000)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.45, 0.96), ncol=2, handlelength=1.3)
+    save(fig, "attribution")
 
 
-def main():
-    FIG.mkdir(exist_ok=True)
-    reason_figure()
-    tuning_figure()
-    print(f"wrote {FIG}")
+def tuning():
+    scan = pd.read_csv(P2 / "catboost_scan.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(3.5, 1.45), sharey=True)
+    for ax, penalty in zip(axes, (3, 10)):
+        ax.set_title(f"L2 penalty {penalty}", fontsize=8, pad=3)
+        for depth, marker, color in [(4, "s", INK), (6, "o", TEAL), (8, "^", RUST)]:
+            data = scan.loc[(scan.depth == depth) & (scan.l2_leaf_reg == penalty)].sort_values(
+                "iterations"
+            )
+            ax.plot(
+                data.iterations,
+                data.all_mean,
+                marker=marker,
+                ms=3.8,
+                lw=1.1,
+                color=color,
+                label=f"Depth {depth}",
+            )
+        ax.set_xticks([400, 800, 1500])
+        ax.set_yticks([0.554, 0.558, 0.562, 0.566])
+        ax.set_xlim(285, 1615)
+        ax.grid(axis="y")
+    axes[0].set_ylabel("Mean log loss")
+    fig.legend(
+        *axes[0].get_legend_handles_labels(),
+        loc="upper center",
+        bbox_to_anchor=(0.53, -0.02),
+        ncol=3,
+        handlelength=1.2,
+        columnspacing=1.0,
+    )
+    save(fig, "tuning")
 
 
 if __name__ == "__main__":
-    main()
+    FIG.mkdir(exist_ok=True)
+    reasons()
+    attribution()
+    tuning()

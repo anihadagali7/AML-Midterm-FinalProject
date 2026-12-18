@@ -1,22 +1,14 @@
 \begin{abstract}
-We predict whether a clinical trial meets its primary endpoint, scored as the mean of three
-per-phase log losses over 1{,}500 held-out trial--phase rows that all start after the last
-labeled year. Run without retraining, the three pretrained HINT checkpoints score
-\textbf{0.61076}---0.02611 \emph{worse} than the classical stacked ensemble we built for the
-Midterm (\textbf{0.58465}) on identical rows. Diagnosing that gap drove our design. HINT's
-mean Phase~I probability is 0.494 against a historical rate of 0.567, and one constant shift
-of the Phase~I log odds, which cannot reorder anything, recovers 0.00161. On our own model,
-efficacy failures are the hardest category (10 of 20 failed trials called successful, versus
-30 of 135 for recruitment), and metrics beyond log loss show it ranks Phase~III well (ROC-AUC
-0.795) while flagging only 43\% of Phase~III failures at a 0.5 threshold. Our final model
-therefore gives the ensemble a \emph{memory} of related trials: PubMedBERT embeddings of
-criteria, indication and treatment text; smoothed, recency-weighted, cross-fitted success
-rates over nine entity families; drug-program histories keyed on drug, drug--disease,
-drug--ICD and target--ICD pairs; and logit pooling across the two rows of a combined-phase
-trial. Adding a 10\% contribution from HINT-lite---our own re-implementation of HINT's
-attentive component graph---on single-phase rows gives \textbf{0.57727} publicly, beating the
-Midterm by 0.00738 and pretrained HINT by 0.03349 and beating a refit control on all four
-local splits. Ablations isolate trial-level pooling as the most consistent single change,
-while rank correlations between our local checks and the public score across eleven uploads
-run from $+0.06$ to $-0.32$.
+A clinical trial can span two phases and still have a single outcome.
+Our Midterm model put the two records on opposite sides of a 50\% success threshold
+for 20 of 112 such trials in validation. We asked which evidence should be shared
+within a trial and which evidence should carry over from other trials.
+We pooled predictions for the same study, used biomedical embeddings to find
+similar protocols, and estimated how related treatments had performed in each phase.
+Our final ensemble reduced public log loss from 0.58465 for the Midterm and
+0.61076 for pretrained HINT to \textbf{0.57719}. It also beat the Midterm refit
+on all four validation summaries. Pooling and semantic neighbors explained most
+of the gain in a controlled comparison on later cohorts.
+The improved probabilities still missed more annotated failures at the original
+threshold, a distinction that matters when using predictions to flag trials for review.
 \end{abstract}

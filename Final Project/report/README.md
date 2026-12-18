@@ -1,31 +1,33 @@
-# Final Project report
+# Predicting Clinical Trial Success Across Phases and Over Time
 
-The [current PDF](final-report.pdf) and LaTeX draft still describe file 18. **The selected model is [26](../part%202/README.md#selected-model), with public loss 0.57719.** The six body pages are full. Replace outdated comparisons as you revise. Keep references on page seven.
+[Read the revised PDF](final-report.pdf) · [Edit the LaTeX](main.tex) · [Assignment](../assignment/AML_2026___Final_Project.pdf) · [Model development](../MODEL_DEVELOPMENT.md) · [Submission ledger](../part%202/submissions/LEDGER.md)
 
-## Revision checklist
+The paper follows a Phase I/II study from two conflicting Midterm forecasts to one final forecast. It compares submission 26 (0.57719 public log loss) with the Midterm and frozen HINT. The [Midterm report](midterm-report.pdf) is available for context.
 
-1. Update the abstract, introduction, methods, tables and discussion together. The gain is 0.00746 over Midterm 13 and 0.03357 over frozen HINT. File 15 supplies the base logits. File 26 uses 10% or 20% HINT-lite on single-phase rows depending on treatment history, then mixes in a 5% earlier-trial model on every row. Earlier starts do not guarantee observed outcomes at prediction time.
-2. Use the [restored validation table](../MODEL_DEVELOPMENT.md#results-to-use-in-the-report) for the headline comparison. Label the [original four-check ablations](../part%202/results/text_ablation.csv) separately. Update agreement to [14 uploads](../part%202/results/validation/agreement.csv). File 11 led three local measures. File 27 led the frozen rule. File 26 led publicly by 0.00008 over 18. The private outcome is unknown.
-3. Focus the explanation on the matched biomedical text test and [pooling and neighbors](../part%202/results/attribution.csv). The Midterm already used text and related trials. Distinguish local evidence from public changes across multiple simultaneous adjustments.
-4. Correct [Q3](../part%201/q3_stopping_reason_errors.md) throughout, including figure labels. The 198 annotated rows cover 171 trials. The Midterm predicted success on 30 of 135 recruitment failures and correctly flagged 105. For Q2 use unchanged HINT at 0.61076. The calibration experiment alone cannot explain the rest of its gap.
-5. Confirm team responsibilities in [main.tex](main.tex), check the [assignment template and length](../README.md#report-checklist), regenerate figures and rebuild the PDF.
+## Reading and editing
 
-## Sources
-
-| File | Contents |
+| Assignment requirement | Draft and supporting material |
 | --- | --- |
-| [main.tex](main.tex) | Title, author block, team responsibilities, section includes |
-| [sec/0_abstract.tex](sec/0_abstract.tex) | Abstract |
-| [sec/1_intro.tex](sec/1_intro.tex) | Motivation, dataset, temporal shift |
-| [sec/2_related.tex](sec/2_related.tex) | HINT and the methods our models build on |
-| [sec/3_methods.tex](sec/3_methods.tex) | Evaluation protocol, frozen HINT, Midterm control, new representations, models, final blend |
-| [sec/4_results.tex](sec/4_results.tex) | Q2 HINT comparison, Q3 stopping reasons, Q4 metrics, Part 2 components and ablations |
-| [sec/5_discussion.tex](sec/5_discussion.tex) | Why the final model wins, limitations, future work |
-| [main.bib](main.bib) | References |
-| [figures.py](figures.py) | Regenerates everything in `fig/` |
+| Cover, team contributions and abstract | [Author block](main.tex) and [abstract](sec/0_abstract.tex) |
+| Motivation and data | [Introduction](sec/1_intro.tex) and [trial counts](../part%202/VALIDATION.md) |
+| Related work and Q1 | [HINT architecture](sec/2_related.tex), [Midterm comparison](sec/3_methods.tex) and [references](main.bib) |
+| Q2 through Q4 | [Results](sec/4_results.tex), [frozen HINT inference](../part%201/q2_hint_inference.ipynb), [stopping reasons](../part%201/results/q3_reason_errors.csv) and [alternative metrics](../part%201/results/q4_metrics.csv) |
+| Creativity and training choices | [Methods](sec/3_methods.tex) covers representations, history, pooling and HINT-lite. [Training instructions](../part%202/README.md#refit-the-models) give the implementation details. |
+| Performance and optimization | [Results](sec/4_results.tex) covers [13-split comparisons](../part%202/results/validation/scored.csv), [tuning](../part%202/results/catboost_scan.csv), [matched text controls](../part%202/results/text_ablation.csv), [attribution](../part%202/results/attribution.csv) and [selection](../part%202/SCORE_V1.md). |
+| Insight, limitations and future work | [Discussion](sec/5_discussion.tex) examines failure detection, HINT, validation and the hindsight experiment. |
+| Format and references | The [assigned Overleaf URL](https://www.overleaf.com/latex/templates/cvpr-2018-template/qgmrfntfbqns) serves the CVPR 2026 source. We use its numbered, named-author option, 10 pt, two columns, US letter. Keep the body within six pages including figures. References begin on page seven. |
 
-## Build
+## Reproduce the report
 
-Run `python figures.py` here with NumPy, pandas and Matplotlib for the two report figures. Review the captions and page breaks after any changes. Compile with `tectonic -X compile main.tex` or run pdfLaTeX twice, BibTeX, then pdfLaTeX twice. Review `main.pdf` before replacing `final-report.pdf`.
+From this directory with Python 3.12 and the [replay dependencies](../requirements-replay.txt), run
 
-The [Midterm report](midterm-report.pdf) is here for reference. See the [Part 1 answers](../part%201/README.md), [model development](../MODEL_DEVELOPMENT.md) and [submission ledger](../part%202/submissions/LEDGER.md) for evidence.
+```sh
+python ../verify.py
+python evidence.py
+python figures.py
+tectonic -X compile main.tex
+```
+
+[Evidence checks](evidence.py) replay all 14 submitted models on the 13 splits, verify the local losses, and report the two example trials, annotated errors, pooling comparisons and Tables 4 and 5. The oracle sees held-out labels only after prediction. It chooses one component per trial by minimizing the sum of the rows' contributions to phase-averaged loss. [Figure code](figures.py) rebuilds all three plots in `fig/` from the recorded tables.
+
+For Overleaf, upload the report folder including `sec/`, `fig/`, `cvpr.sty`, `ieeenat_fullname.bst`, `preamble.tex` and `main.bib`. Select `main.tex` as the root file. Review `main.pdf` and replace `final-report.pdf` after checking pagination. The assignment calls for a single report PDF and a separate code folder named `final` including experiment and figure sources.

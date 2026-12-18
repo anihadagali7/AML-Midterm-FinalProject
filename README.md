@@ -5,7 +5,7 @@
 [Report checklist and figures](Final%20Project/README.md#report-checklist) · [Model development](Final%20Project/MODEL_DEVELOPMENT.md) · [Validation and replay](Final%20Project/part%202/VALIDATION.md) · [Submission ledger](Final%20Project/part%202/submissions/LEDGER.md)
 
 The [Part 1 evaluation](Final%20Project/part%201/README.md) uses the original pretrained HINT predictions.
-[Part 2](Final%20Project/part%202/README.md) selects file 26. The [report draft](Final%20Project/report/README.md) still uses file 18.
+[Part 2](Final%20Project/part%202/README.md) selects file 26. Read the [revised report](Final%20Project/report/final-report.pdf) or [edit and rebuild it](Final%20Project/report/README.md).
 
 | Comparison | Reported public log loss |
 | --- | ---: |

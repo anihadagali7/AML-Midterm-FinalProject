@@ -1,70 +1,38 @@
-% CVPR 2026 Paper Template; see https://github.com/cvpr-org/author-kit
-
+% The course's Overleaf link serves the CVPR 2026 submission template.
+% https://www.overleaf.com/latex/templates/cvpr-2018-template/qgmrfntfbqns
 \documentclass[10pt,twocolumn,letterpaper]{article}
-
-%%%%%%%%% PAPER TYPE
-% Camera-ready style with page numbers. NOTE: do not switch to [review]: review mode
-% anonymizes the author block, and the assignment requires the class name and the team
-% members' names on the cover page.
 \usepackage[pagenumbers]{cvpr}
-
-% Import additional packages in the preamble file, before hyperref
 \input{preamble}
-
 \graphicspath{{./}{fig/}}
-
-% It is strongly recommended to use hyperref, especially for the review version.
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
-
-%%%%%%%%% PAPER ID
 \def\paperID{*****}
 \def\confName{CVPR}
 \def\confYear{2026}
 
-%%%%%%%%% TITLE
-\title{From Mechanism to Memory: Improving Clinical-Trial Outcome Prediction\\
-Beyond Pretrained HINT\\
-\vspace{0.35em}
+\title{Predicting Clinical Trial Success Across Phases and Over Time\\
 \large CS5785 / ORIE5750 / ECE5414 --- Final Project}
-
-%%%%%%%%% AUTHORS
-\author{Anirudha Hadagali\\
-Cornell University
-\and
-Michael Mazzola\\
-Cornell University
-\and
-Tarun Mandalapu\\
-Cornell University
-}
-
+\author{Anirudha Hadagali \qquad Michael Mazzola \qquad Tarun Mandalapu\\
+Cornell University}
 \begin{document}
 \maketitle
-
 \input{sec/0_abstract}
 
-% TODO(team): confirm this split before submitting; it mirrors the Midterm division of labour.
-\noindent\textbf{Team responsibilities.}
-All three authors contributed to Part~1, Part~2 and this report.
-\textbf{Michael Mazzola} led the Part~1 HINT study: the data-format conversion in the
-inference notebook, the three frozen checkpoint runs and the Phase~I calibration
-experiments. \textbf{Tarun Mandalapu} built the new feature representations and the
-first Part~2 models (biomedical text embeddings, historical-risk features, HINT-lite),
-ran the Part~1 error and metric analyses, and wrote this report.
-\textbf{Anirudha Hadagali} led the Part~2 ensemble work: the program-history models,
-the blend search, the controlled comparisons and the submission ledger.
+\noindent\textbf{Team contributions.}
+Anirudha Hadagali led Part~1, including HINT inference and Midterm error analysis,
+and built the first Part~2 submission. Michael Mazzola developed and tuned the
+later ensembles, built the validation framework, ran the separate recency check
+and revised the report. Tarun Mandalapu drafted the report, prepared the original
+figures and interpreted the Midterm comparisons.
 
 \input{sec/1_intro}
 \input{sec/2_related}
 \input{sec/3_methods}
 \input{sec/4_results}
 \input{sec/5_discussion}
-
-{
-    \small
-    \bibliographystyle{ieeenat_fullname}
-    \bibliography{main}
+\clearpage
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
 }
-
 \end{document}

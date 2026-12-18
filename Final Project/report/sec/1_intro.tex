@@ -1,36 +1,40 @@
 \section{Introduction}
 \label{sec:intro}
 
-Most drug programs that enter human testing never reach approval---roughly one in seven, with
-the lowest transition rate out of Phase~II~\cite{wong2019success}---and the capitalized cost
-of an approved compound runs to billions of dollars~\cite{dimasi2016cost}. A calibrated
-success probability for a \emph{planned} trial is therefore useful before any patient is
-enrolled: it supports portfolio triage, protocol design, and prioritizing oversight for
-trials likely to stop early. These are decisions under uncertainty, so the quality of the
-probability matters and not only the ranking---hence a strictly proper scoring
-rule~\cite{gneiting2007scoring}.
+Consider trial \texttt{TR02742} in our validation set. Our Midterm model gave it
+a 62\% chance of success as a Phase~I trial and 42\% as a Phase~II trial.
+A reviewer who flagged studies below 50\% would reach two different decisions
+depending on which row they read. Both rows describe the same Phase~I/II study.
+It succeeded.
 
-\paragraph{Task and data.}
-Each row is one \emph{trial in one phase}, derived from ClinicalTrials.gov
-registrations~\cite{clinicaltrials} in the benchmark released with HINT~\cite{fu2022hint};
-the label is 1 if the trial met its primary endpoint. A combined Phase~I/II or II/III study
-appears as two rows sharing a \texttt{trial\_id} and one outcome---58 such trials among the
-test rows. Every row carries free-text inclusion and exclusion criteria, cleaned disease
-names, ICD-10 codes, drug names, start year, and, where a drug-database match succeeded,
-matched drug names, targets, actions, pathways and SMILES. The splits are 8{,}037 training,
-1{,}013 validation and 1{,}500 test rows (500 per phase). Part~1 adds the molecular inputs
-HINT needs and ground-truth stopping-reason annotations (Safety, Funding, Efficacy,
-Recruitment, Other; a trial may carry several), which we used only for error analysis, never
-as model inputs.
+A team deciding which protocols deserve closer scrutiny has limited time.
+A useful forecast should give that team one estimate per study, distinguish
+more promising trials from riskier ones, and convey how much confidence to
+place in the difference. Even a model that ranks trials well can assign most failures a probability
+of success above 50\%.
 
-\paragraph{The shift that shapes every design choice.}
-Labeled rows with a recorded start year run through 2013; every test row starts in 2014 or
-later, and success rates are not stationary over that period. Estimating a per-phase success
-probability from earlier trials and scoring the next two years at three cutoffs, mean log
-loss falls from 0.65567 with equal weights to 0.63795 with exponential recency weights. That
-gap, found during the Midterm, is the thread connecting both halves of this project. We run
-the pretrained HINT checkpoints unchanged against our Midterm ensemble and locate the gap
-between them (Section~\ref{sec:q2}); we analyze that ensemble's errors by stopping reason and
-under metrics log loss hides (Sections~\ref{sec:q3}--\ref{sec:q4}), yielding two hypotheses;
-and we build five families of new models to test them, reporting what each contributes,
-including what failed.
+\paragraph{What the data represent.}
+We predict whether a trial meets its primary endpoint using the course data
+derived from the HINT benchmark~\cite{fu2022hint,course}.
+Each record describes one trial in one phase. It includes the start year,
+eligibility criteria, diseases, ICD-10 codes and treatments. Some drugs also
+have matched names, targets, actions and pathways. Part~1 supplies molecular
+structures for HINT and stopping reasons for retrospective analysis.
+The outcome belongs to the trial. A success here says nothing definitive about
+eventual approval of a drug.
+
+The training set has 8,037 rows from 7,535 trials and validation has 1,013
+rows from 901 trials. The test set has 500 rows per phase, or 1,500 rows
+from 1,442 trials. Among 198 mixed-phase test trials, 58 have two records
+and 140 have only one. We can reconcile conflicting predictions only when we
+observe both records.
+
+\paragraph{Which trials should inform a forecast?}
+The last known start year among labeled trials is 2013. Test trials began
+in 2014--2021. Even a forecast that assigns the same probability to every
+trial in a phase is sensitive to how far back we look. On three historical
+forecasts, giving recent trials more weight reduced its average log loss
+from 0.65567 to 0.63795. Our Midterm already exploited recency and neighbors.
+The next question was how to recognize relevant neighbors when two protocols
+use different language, and how much to trust a drug's history when few
+similar studies exist.
