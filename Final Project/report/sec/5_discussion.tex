@@ -1,87 +1,52 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{One probability per trial.}
-For the study that opened this paper, \texttt{TR02742}, the final model
-assigned 57.7\% to both records. Across validation, the number of paired
-trials with conflicting decisions fell from 20 of 112 to zero. Consistency
-alone cannot guarantee accuracy. Another successful study, \texttt{TR01594},
-received 58.7\% and 38.9\% from the Midterm and 47.8\% from our final model.
-Both final records fell on the wrong side of the threshold.
+\paragraph{What changed from the Midterm.}
+The Midterm had already shown the value of recent evidence. Our largest gains came
+from changing how the model finds and combines that evidence. Biomedical embeddings
+let similar protocols share information even when their wording differs. Program
+histories distinguish a drug's record for one indication from its record elsewhere.
+Trial-level pooling enforces a common outcome across phases. These changes helped
+the ensemble beat its Midterm control on all four validation summaries.
 
-That distinction matters beyond individual examples. The final model missed
-59 of the 198 annotated failures at 0.5, compared with the Midterm's 54.
-It missed 11 of 20 efficacy failures, up from 10. The error analysis led
-us to a useful question about related trials, but the resulting model
-improved probability estimates overall without solving the specific
-threshold problem. A review team should choose a threshold against its
-capacity and the cost of overlooking a failure, then evaluate it on a
-later cohort.
+The original error analysis also shows where progress was limited. At 0.5, file~26
+missed 59 of 198 annotated failures versus 54 for the Midterm, including 11 of 20
+efficacy failures versus 10. Improving probability estimates overall left the
+problem of flagging failures for review unresolved.
 
-\paragraph{Why the ensemble improved on HINT.}
-HINT brings molecular and disease knowledge from external pretraining.
-Our ensemble learned how often trials in this dataset succeeded, gave
-recent studies more influence and enforced a shared prediction for
-paired phases. The Phase~I check shows that changing probability levels
-alone could help HINT. The text and pooling experiments give separate
-evidence for the value of related protocols and shared outcomes in our
-ensemble. We cannot assign the full public gap to architecture. The
-models also differed in training data, calibration and access to
-leaderboard feedback.
+\paragraph{Why the final model beats pretrained HINT.}
+The 0.03357 gap combines several differences, which we can separate only partially.
+The checkpoints are frozen artifacts of HINT's own cohort, whereas our models fit
+9{,}050 labels from the same curation as the test rows and weight recent trials up
+(Eq.~\ref{eq:recency}). Correcting only HINT's Phase~I level recovers 0.00161.
+HINT's disease-risk encoder is pretrained, while our Eq.~\ref{eq:rate} encodings
+estimate risk from the labels at hand, extended beyond disease to drugs and targets.
+Training across phases also lets Phase~I borrow strength from the others.
+HINT-lite's contribution to the blend suggests that attention can still add useful
+information. Retraining HINT on the same cohort would help separate the effect
+of architecture from the effect of training data.
 
-\paragraph{What validation can tell us.}
-The selection score helped prioritize promising changes. Its precision
-was limited when the differences were small. Across 14 uploads, Spearman
-correlations of local and public losses were $-0.28$ for official validation,
-$-0.16$ for forward windows, $-0.15$ for gap windows and $+0.23$ for
-grouped CV. Submission 11 led the first three checks but trailed 07
-publicly. The candidates were related, the windows overlapped and we used
-public results repeatedly. Resampling the same trials cannot resolve those
-limitations. The private ranking remains unknown.
+\paragraph{Limitations and future work.}
+The scoring rule helped us decide which experiments to run. It favored 26 over 18
+and also favored 27 over 26. Only the first ordering held publicly. Across 14 uploads,
+Spearman correlations with public loss were $-0.28$ for official validation, $-0.16$
+for forward, $-0.15$ for gap and $+0.23$ for grouped CV. The splits overlap and
+we used leaderboard feedback repeatedly. The two best Midterm submissions reversed
+order on the private leaderboard. The Final private scores remain unknown.
 
-\begin{table}[tb]
-\centering\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Prediction rule & Official & Forward & CV \\
-\midrule
-Final model (26) & .55081 & .52684 & .57602 \\
-\midrule
-\multicolumn{4}{@{}l}{\emph{Hindsight selection using known outcomes}}\\
-Among 14 submissions & .50006 & .47923 & .52321 \\
-Among six components & .40475 & .38457 & .41282 \\
-With the seventh component & .37894 & .36747 & .38170 \\
-\bottomrule
-\end{tabular*}
-\caption{Best possible log loss when choosing one predictor per trial
-from each set after seeing the answer. Only the first row can be used
-to predict an unseen outcome.}
-\label{tab:oracle}
-\end{table}
+How much more could we gain from combining the models differently? With outcomes
+known, choosing the best predictor for each trial yields official loss of 0.50006
+among 14 submissions and 0.40475 among the six components of file~18. Even an
+unreliable predictor can help in hindsight. We would test whether the amount of
+relevant treatment history predicts which model to trust on a later, untouched
+cohort. That test should use outcome release dates. An earlier start alone does
+not establish that an outcome was available when the next trial began.
 
-\paragraph{How much room is left?}
-We asked what would happen if we could always tell which model to trust.
-For each held-out trial, an oracle chose the predictor with the lowest
-phase-weighted loss across all its records. We compared our 14 submissions
-with the six components behind 18 (the five in the base blend and HINT-lite),
-then added the earlier-trial model as a seventh option.
+The practical question is how these probabilities would change a decision.
+For a team able to review only a fraction of planned trials, we would compare
+how many subsequent failures each model flags at the same review capacity.
+That would show whether the gains in log loss help direct investigators'
+time to the protocols most in need of scrutiny.
 
-The oracle did much better choosing among six components than among
-14 submissions (Table~\ref{tab:oracle}). Many submissions mix the same
-predictions in slightly different proportions. The components disagree more,
-so seeing the outcome gives the oracle more scope to exploit differences.
-Even an erratic model can help this oracle. The experiment leaves open
-how much of that variation we could recognize in advance.
-
-\paragraph{A prospective test.}
-The useful question is whether we can recognize a reliable neighbor
-before the outcome is known. We would start with the number of matching
-trials and the spread of their predictions. We would fit a rule for
-weighting the components on out-of-fold forecasts, freeze it before the
-next time window and compare it with Eq.~\ref{eq:final}. We would also
-require outcome release dates. A trial that started earlier may still
-have been underway when the next one began.
-
-Giving one study a single forecast improved loss in every original
-validation check. The harder problem is deciding when two
-\emph{different} studies are similar enough for one to inform the other.
+\emph{AI disclosure.} AI tools assisted model development, debugging, analysis
+and report editing.

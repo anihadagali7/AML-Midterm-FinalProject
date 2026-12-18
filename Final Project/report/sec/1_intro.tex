@@ -1,40 +1,35 @@
 \section{Introduction}
 \label{sec:intro}
 
-Consider trial \texttt{TR02742} in our validation set. Our Midterm model gave it
-a 62\% chance of success as a Phase~I trial and 42\% as a Phase~II trial.
-A reviewer who flagged studies below 50\% would reach two different decisions
-depending on which row they read. Both rows describe the same Phase~I/II study.
-It succeeded.
+Most drug programs that enter human testing never reach approval. Wong et al.\ estimate
+that roughly one in seven programs entering Phase~I ultimately succeed~\cite{wong2019success}.
+DiMasi et al.\ estimate the capitalized cost per approved compound at \$2.56 billion
+in 2013 dollars~\cite{dimasi2016cost}. Long before approval, investigators must decide
+which protocols to pursue, where to commit funding and how to use the time patients
+volunteer for research. A calibrated success probability for a \emph{planned} trial
+could help prioritize protocol review before any patient enrolls.
 
-A team deciding which protocols deserve closer scrutiny has limited time.
-A useful forecast should give that team one estimate per study, distinguish
-more promising trials from riskier ones, and convey how much confidence to
-place in the difference. Even a model that ranks trials well can assign most failures a probability
-of success above 50\%.
+We predict the probability that a trial meets its primary endpoint. Because two
+models can rank trials identically but assign very different risks, we evaluate
+probabilities using log loss, a strictly proper scoring rule~\cite{gneiting2007scoring}.
 
-\paragraph{What the data represent.}
-We predict whether a trial meets its primary endpoint using the course data
-derived from the HINT benchmark~\cite{fu2022hint,course}.
-Each record describes one trial in one phase. It includes the start year,
-eligibility criteria, diseases, ICD-10 codes and treatments. Some drugs also
-have matched names, targets, actions and pathways. Part~1 supplies molecular
-structures for HINT and stopping reasons for retrospective analysis.
-The outcome belongs to the trial. A success here says nothing definitive about
-eventual approval of a drug.
+\paragraph{Task and data.}
+Each row is one \emph{trial in one phase}, derived from ClinicalTrials.gov
+registrations~\cite{clinicaltrials} in the benchmark released with HINT~\cite{fu2022hint,course}.
+A combined-phase study can appear twice with one outcome. The test set contains
+58 such pairs and another 140 mixed-phase trials with one record. Inputs include
+eligibility criteria, diseases, ICD-10 codes, drugs, start year and, where
+available, drug targets, actions and pathways. The splits are 8{,}037 training,
+1{,}013 validation and 1{,}500 test rows from 1{,}442 trials (500 rows per phase). Part~1 supplies molecular inputs
+for HINT. We used stopping-reason annotations only for error analysis, counting
+each row in every applicable category.
 
-The training set has 8,037 rows from 7,535 trials and validation has 1,013
-rows from 901 trials. The test set has 500 rows per phase, or 1,500 rows
-from 1,442 trials. Among 198 mixed-phase test trials, 58 have two records
-and 140 have only one. We can reconcile conflicting predictions only when we
-observe both records.
-
-\paragraph{Which trials should inform a forecast?}
-The last known start year among labeled trials is 2013. Test trials began
-in 2014--2021. Even a forecast that assigns the same probability to every
-trial in a phase is sensitive to how far back we look. On three historical
-forecasts, giving recent trials more weight reduced its average log loss
-from 0.65567 to 0.63795. Our Midterm already exploited recency and neighbors.
-The next question was how to recognize relevant neighbors when two protocols
-use different language, and how much to trust a drug's history when few
-similar studies exist.
+\paragraph{The shift to later trials.}
+Labeled trials with known dates start by 2013. Test trials start in 2014--2021.
+Forecasting each phase's success rate over three two-year windows, mean log loss
+falls from 0.65567 with equal weights to 0.63795 with exponential recency weights.
+Our Midterm
+ensemble~\cite{midterm} already gave recent results more weight. The question for the
+Final was which of those results to borrow. Taking a cue from HINT, we tested
+whether comparing treatments, diseases and protocols in more detail could improve
+on the Midterm's choice of related trials.

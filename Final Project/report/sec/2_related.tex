@@ -1,26 +1,27 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{How HINT represents a trial.}
-Fu et al.~\cite{fu2022hint} model interactions among the treatment, disease
-and eligible population. A message-passing network embeds molecular graphs
-from SMILES strings~\cite{gilmer2017mpnn}. GRAM relates disease codes to
-their ancestors in the ICD hierarchy~\cite{choi2017gram}. A clinical language
-model embeds individual eligibility criteria~\cite{alsentzer2019clinicalbert}.
-HINT pools the embeddings within each input type.
+\paragraph{HINT (Part~1, Q1).}
+HINT~\cite{fu2022hint} predicts $\hat{y}=f_\theta(M,D,C)$ from a trial's drug molecules $M$,
+diseases $D$ and eligibility criteria $C$. A message-passing network embeds molecular
+graphs~\cite{gilmer2017mpnn}, GRAM embeds the ICD hierarchy~\cite{choi2017gram},
+and a clinical BERT encodes eligibility sentences~\cite{alsentzer2019clinicalbert,lee2020biobert}.
+Two knowledge encoders use external data. An ADMET module learns from pharmacokinetic
+and toxicity assays, and a disease-risk module learns from historical success rates.
+Aggregation networks build pharmacokinetic, interaction and prediction nodes. The $K{=}13$
+node embeddings are then refined by a dynamic attentive graph convolution with learned edge
+weights, and a sigmoid over the prediction node gives the output. One model is trained per
+phase. We asked how much of this information we could learn from our own trial histories.
 
-Five knowledge nodes estimate absorption, distribution, metabolism, excretion
-and toxicity. A sixth encodes historical disease risk. Four additional nodes
-combine pharmacokinetics, interactions and risk with the three inputs.
-An attentive graph network learns how strongly the 13 nodes should influence
-one another for each trial. A sigmoid maps the prediction node to a
-probability. HINT uses a separate model for each phase.
-
-\paragraph{What we borrowed.}
-HINT suggests that a treatment's prospects depend on the population receiving
-it. We used a biomedical language model~\cite{gu2021pubmedbert,neuml} to
-compare populations and treatments across studies. We also used smoothed
-target encoding~\cite{miccibarreca2001preprocessing} to estimate how a drug
-had performed for a particular indication. We could then test the value of
-that information by removing the historical features while holding the rest
-of the model fixed.
+\paragraph{What we build on.}
+Our models stay closer to the supplied labels. Dense text representations come from
+PubMedBERT-style domain-specific pretraining~\cite{gu2021pubmedbert,neuml}, complementing the sparse
+TF-IDF of our Midterm system. The role HINT gives its pretrained disease-risk encoder is
+played here by smoothed target encoding of high-cardinality
+entities~\cite{miccibarreca2001preprocessing}, computed out-of-fold and weighted toward
+recent trials. Gradient-boosted trees~\cite{prokhorenkova2018catboost} consume these tabular
+features, and a logistic meta-learner in the style of stacked
+generalization~\cite{wolpert1992stacking} combines the per-source models our Midterm ensemble
+inherits. HINT-lite reuses HINT's structural idea of one node per trial component, with
+attention deciding which interactions matter. We implement it with
+multi-head self-attention~\cite{vaswani2017attention} in PyTorch~\cite{paszke2019pytorch}. We use scikit-learn~\cite{pedregosa2011sklearn} for the linear models.

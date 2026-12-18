@@ -1,8 +1,8 @@
-# Predicting Clinical Trial Success Across Phases and Over Time
+# From Mechanism to Memory
 
 [Read the revised PDF](final-report.pdf) · [Edit the LaTeX](main.tex) · [Assignment](../assignment/AML_2026___Final_Project.pdf) · [Model development](../MODEL_DEVELOPMENT.md) · [Submission ledger](../part%202/submissions/LEDGER.md)
 
-The paper follows a Phase I/II study from two conflicting Midterm forecasts to one final forecast. It compares submission 26 (0.57719 public log loss) with the Midterm and frozen HINT. The [Midterm report](midterm-report.pdf) is available for context.
+The paper traces the development of the Midterm ensemble through biomedical text features, treatment histories and adaptive weighting. It compares submission 26 (0.57719 public log loss) with the Midterm and frozen HINT. The [Midterm report](midterm-report.pdf) is available for context.
 
 ## Reading and editing
 
@@ -28,6 +28,6 @@ python figures.py
 tectonic -X compile main.tex
 ```
 
-[Evidence checks](evidence.py) replay all 14 submitted models on the 13 splits, verify the local losses, and report the two example trials, annotated errors, pooling comparisons and Tables 4 and 5. The oracle sees held-out labels only after prediction. It chooses one component per trial by minimizing the sum of the rows' contributions to phase-averaged loss. [Figure code](figures.py) rebuilds all three plots in `fig/` from the recorded tables.
+[Evidence checks](evidence.py) replay all 14 submitted models on the 13 splits, verify the local losses, and report annotated errors, pooling comparisons, the two changes in file 26 and the hindsight experiment. The oracle sees held-out labels only after prediction. It chooses one component per trial by minimizing the sum of the rows' contributions to phase-averaged loss. [Figure code](figures.py) rebuilds all three plots in `fig/` from the recorded tables.
 
 For Overleaf, upload the report folder including `sec/`, `fig/`, `cvpr.sty`, `ieeenat_fullname.bst`, `preamble.tex` and `main.bib`. Select `main.tex` as the root file. Review `main.pdf` and replace `final-report.pdf` after checking pagination. The assignment calls for a single report PDF and a separate code folder named `final` including experiment and figure sources.

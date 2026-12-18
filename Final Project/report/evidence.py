@@ -1,4 +1,4 @@
-"""Reproduce the trial examples, error counts and oracle comparisons in the paper."""
+"""Reproduce the ablations, error counts and oracle comparisons in the paper."""
 
 import sys
 from pathlib import Path
@@ -33,7 +33,6 @@ def official_checks(ev, final):
     disagree = pairs[cols].ge(0.5).groupby(pairs.trial_id).nunique().eq(2).sum()
     assert disagree.tolist() == [20, 0]
     print("Paired trials with opposite decisions", disagree.to_dict())
-    print(pairs[pairs.trial_id.isin(["TR02742", "TR01594"])].sort_values("ID").to_string(index=False))
     # Join reasons only after every held-out forecast has been made.
     reasons = pd.read_csv(ROOT / "data/part1_only/stopping_reason_val.csv")
     ann = old.merge(reasons, on="ID", validate="one_to_one")

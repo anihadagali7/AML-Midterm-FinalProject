@@ -1,168 +1,158 @@
 \section{Methods}
 \label{sec:methods}
 
-\subsection{Establishing two baselines}
-
-\paragraph{Pretrained HINT.}
-We completed the format conversion in the supplied Colab notebook~\cite{course}
-and ran the official implementation~\cite{hintcode} on CPU. We joined molecular
-structures to test records by ID, split the records by scoring phase, then
-passed the detailed phase designation to HINT. For each phase we ran the
-corresponding checkpoint in evaluation mode with the supplied BioBERT
-cache~\cite{lee2020biobert}. We kept all weights fixed and submitted the
-1,500 probabilities unchanged for the Part~1 comparison.
-
-\paragraph{Midterm ensemble.}
-Our Midterm model~\cite{midterm} used TF-IDF features for eligibility text,
-drugs and diseases, structured annotations and estimates from similar trials.
-Two logistic stacking models~\cite{wolpert1992stacking} learned from held-out
-predictions of base learners including logistic regression, naive Bayes and
-nearest neighbors. The stacks emphasized recent trials at different rates.
-Each supplied 35\% of the probability. An earlier ensemble of text classifiers
-and boosted trees supplied the remaining 30\%. The models shared training
-examples across phases but scored each row separately. We implemented the
-classical models using scikit-learn~\cite{pedregosa2011sklearn}.
-
-For Part~1 error analysis we used the original Midterm validation predictions.
-For Part~2 we refit the same recipe on the Final inputs so all models faced
-identical splits. The trial IDs and outcomes agree across releases, but some
-ICD codes changed. The original validation loss was 0.55328 and the refit
-scored 0.55430.
-
-\subsection{Deciding what counts as an improvement}
+\subsection{Evaluation protocol}
 \label{sec:protocol}
 
-We used binary log loss, $-y\log p-(1-y)\log(1-p)$, for outcome $y$ and predicted
-success probability $p$. This penalizes confident mistakes and rewards accurate
-probabilities~\cite{gneiting2007scoring}. We averaged losses within phase and
-then weighted the three phases equally. We kept all records of each trial
-together when splitting data.
+Every log loss below is the unweighted mean of the three per-phase log losses, matching the
+Kaggle metric, so each phase contributes one third regardless of row count. We began with
+four local splits. \emph{Official} fits the 8{,}037 training rows and scores the 1{,}013
+validation rows, while three \emph{forward windows} fit everything up to 2007, 2009 or 2011
+and score the next two years. We use the forward mean to judge transfer to later trials.
+Rows of a trial always stay together, and fitting uses only the labels of the fitting
+side. We refit on all 9{,}050 labeled rows for test prediction.
 
-\paragraph{Validation over time.}
-For official validation we fit on the 8,037 training rows and used the 1,013
-validation rows for model selection. Since this split mixes years, we also
-trained through 2007, 2009 and 2011 and predicted the next two years at each
-cutoff. We call the mean over these three periods the \emph{forward} loss.
-These four checks guided the early experiments.
+We restored the Midterm's 13 splits for a common comparison. Alongside these four
+checks we ended training two years earlier for each forecast (\emph{gap}) and ran
+three-fold trial-grouped cross-validation twice (\emph{CV}), scoring the pooled
+predictions in each repeat before averaging. The original chronological checks excluded
+27 rows with unknown start years. The restored splits assign them to 2007 for splitting.
+Table~\ref{tab:headline} uses the restored splits. We retain the original four checks
+for the experiments that guided early development.
 
-We later evaluated all submissions on 13 splits. Alongside official validation
-and the three forward windows, we used three \emph{gap} windows that ended
-training two years earlier for the same evaluation periods. Finally, we ran
-trial-grouped three-fold cross-validation (CV) twice, scoring the pooled
-out-of-fold predictions in each repeat before averaging. The original
-time splits excluded 27 rows with unknown start years. The 13-split comparison
-assigned those rows to 2007 for splitting to reproduce the Midterm protocol.
+\subsection{Pretrained HINT and the Midterm control}
+\label{sec:hint}
 
-\paragraph{Choosing the last experiments.}
-A large gain on one older cohort could conceal a loss on the newest one. To favor
-recent performance while guarding against large regressions, we fixed a rule
-before testing submissions 26--28. Relative to submission 18, then our public
-leader, we computed
+We completed the data-format conversion in the provided Colab notebook~\cite{course} and ran the official
+Phase~I, II and III checkpoints~\cite{hintcode} in evaluation mode with \textbf{no retraining and no weight
+updates}. We merged the outcome and SMILES tables by ID and split by scoring phase
+before renaming \texttt{phase\_detail} to HINT's \texttt{phase}. Cached BioBERT
+embeddings covered all 60,294 criteria sentences.
+
+Our Midterm submission---the control for everything in Part~2---is a classical probability
+blend, $0.70\,P_{10}+0.30\,P_{\text{early}}$ with
+$P_{10}=0.50\,P_{\text{recency}}+0.50\,P_{\text{fast nbr}}$. Each of the two terms in $P_{10}$ is a
+stack~\cite{wolpert1992stacking} of eight base learners---logistic regressions on TF-IDF of
+eligibility text, disease text, drug names, ICD codes, drug annotations and metadata, plus
+naive Bayes and a 50-neighbor model---combined by a logistic meta-learner on trial-grouped
+out-of-fold predictions. The stacks differ in recency time constant and neighbor features.
+$P_{\text{early}}$ blends text classifiers and CatBoost models. The original
+Midterm predictions used for Q3 and Q4 score 0.55328 on validation. Refitting on
+the Final inputs with revised ICD codes gives 0.55430 (\texttt{mid\_file13}).
+
+\subsection{New representations}
+\label{sec:representations}
+
+The Midterm already used outcomes of similar trials. We tested how to recognize
+related studies even when their protocols use different vocabulary.
+
+\paragraph{(a) Biomedical text embeddings.}
+We encode four text blocks per trial---inclusion criteria, exclusion criteria, disease names,
+drug names---with a PubMedBERT sentence encoder~\cite{gu2021pubmedbert}, splitting criteria
+into inclusion and exclusion halves so ``must have'' and ``must not have'' do not collapse
+into one bag. Linear models use the standardized 768-d blocks. Tree models use 32 principal
+components per block plus log line counts, both fit on all supplied rows without labels.
+
+\paragraph{(b) Historical-risk features (``knowledge'').}
+We estimated historical risk from our own labels. For nine entity families (ICD chapter, ICD-3 code, disease, drug,
+matched drug, target, action, pathway, phase detail) we compute a smoothed, recency-weighted
+success rate~\cite{miccibarreca2001preprocessing} per key $k$,
 \begin{equation}
- S = 0.4F + 0.4G + 0.2W .
- \label{eq:score}
+r_k=\frac{\sum_{i\in k} w_i y_i + \lambda p}{\sum_{i\in k} w_i + \lambda},\qquad \lambda=5,
+\label{eq:rate}
 \end{equation}
-$F$ and $G$ are changes in forward and gap loss, each weighting the periods
-25\%, 25\% and 50\% from oldest to newest. $W$ is the largest increase in
-loss among the six time windows, official validation and grouped CV, or zero
-if none regressed. Lower scores favor a candidate. We used 2,000 paired
-bootstrap draws, assigning each trial one Poisson(1) weight shared across
-models, phases and splits. We prioritized candidates with $S<0$ in at least
-75\% of draws. This rule helped us choose what to try. The public results
-informed our final choice.
+with $p$ the global rate and $w_i$ the recency weight of Eq.~\ref{eq:recency}. A row receives,
+per family, the mean, min and max of $r_k-p$ over its keys plus a log support term, computed
+\emph{out-of-fold} on trial-grouped splits so no row contributes to its own encoding.
 
-\subsection{Finding comparable trials}
+\paragraph{(c) Semantic neighbors and protocol design.}
+We use cosine similarity on the embeddings of (a) to find the 10 and 50 closest
+records in two spaces, indication (disease and drug) and protocol (inclusion and
+exclusion). We summarize their outcomes with recency and similarity weights.
+Fourteen regular expressions mark features such as placebo use and blinding.
 
-\paragraph{Protocols and treatments.}
-Two studies can recruit similar patients while using different terms for
-the same condition. We embedded individual eligibility criteria with
-PubMedBERT~\cite{neuml}, averaging inclusion and exclusion criteria separately
-so that requiring a condition and excluding it remain distinguishable.
-Disease and drug descriptions supplied two more vectors. We kept 32 principal
-components per block for the trees, along with criteria counts and phase.
-Some label-free steps, including vocabulary construction, scaling and principal
-component analysis, used all supplied inputs. Supervised fits used only
-labels on the fitting side of each split.
+\paragraph{(d) Drug-program history.}
+Our Part~1 error analysis (Section~\ref{sec:q3}) suggested that efficacy failures
+might be difficult to anticipate from protocol text alone. We therefore asked how the
+same \emph{program} had fared in related trials. For four key families---drug, drug\,$\times$\,disease,
+drug\,$\times$\,ICD-3 and target\,$\times$\,ICD-3, with placebo and control arms
+removed---we accumulate \emph{per phase} a count and a recency-weighted deviation
+from the phase-specific expected rate, using a phase-specific prior and smoothing strength 2.
+A Phase~III trial can therefore see how the same drug--disease pair performed in Phase~II.
+These features are cross-fitted on trial-grouped folds.
 
-\paragraph{History and neighbors.}
-For each disease, drug, target and other recorded entity, we estimated
-a success rate. If a drug appeared only once, we wanted its outcome to
-have limited influence. We shrank its weighted rate toward the fitting
-population's rate $p_0$,
+\subsection{Models tested and training}
+\label{sec:models}
+
+We saved each model's predictions to compare blends without retraining. \textbf{Linear} models are $\ell_2$ logistic
+regressions on the embeddings or the knowledge features. \textbf{Boosted trees} run
+CatBoost~\cite{prokhorenkova2018catboost} on knowledge features alone, on knowledge $+$ text
+PCs, and with phase-specific rates and/or semantic neighbors added.
+\textbf{HINT-lite} is a PyTorch network mirroring HINT at our data scale. Six 64-d nodes
+(inclusion, exclusion, disease, drug, a knowledge node standing in for HINT's pretrained
+ADMET/disease-risk modules, and a learned phase node) are refined by multi-head
+self-attention~\cite{vaswani2017attention}---a fully connected, attention-weighted component
+graph, the analogue of HINT's dynamic attentive GNN---then mean-pooled into a head with a
+per-phase bias. We used recency-weighted binary cross-entropy, early stopping on a
+grouped holdout and five seeds. \textbf{Similarity kernels} run over criteria TF-IDF and character $n$-grams of indication
+and treatment strings. \textbf{Protocol and program trees} run CatBoost on design flags,
+cross-fitted text scores and knowledge features, with and without the histories of (d) and a
+year column.
+
+For start year $t_i$ the trees and network use weights
 \begin{equation}
- r_k = \frac{\sum_{i\in k} w_i y_i+5p_0}{\sum_{i\in k}w_i+5},
- \qquad w_i = \exp((t_i-t_{\max})/3),
+w_i \;\propto\; \exp\!\big(-(t_{\max}-t_i)/\tau\big),\qquad \tau=3\ \text{years},
+\label{eq:recency}
 \end{equation}
-where $t_i$ is the start year and $t_{\max}$ the latest fitting year.
-We used five folds grouped by trial so no training record contributed
-to its own rate.
-For validation we used the entire fitting set as the reference.
-A second model added success rates for the 10 and 50 closest records
-by cosine similarity in two spaces,
-one combining diseases and drugs and the other combining inclusion and
-exclusion criteria.
+so a trial three years older carries about 37\% of the newest one's weight. The
+knowledge/text CatBoost models use 800 iterations, depth 6, learning rate 0.03,
+$\lambda_{L2}=6$ over three seeds. The program models use 650 iterations, depth 5, learning
+rate 0.035, $\lambda_{L2}=8$ over two.
 
-\paragraph{Drug programs.}
-A favorable record for a drug across all conditions may obscure poor
-results for a particular disease. We therefore counted related trials by
-phase and estimated how far their success rates departed from each phase's
-average. The matches covered drugs, drug--disease pairs, drug--ICD pairs
-and target--ICD pairs. We excluded placebo and control names from drug
-matches. Two trees combined these cross-fitted histories with protocol
-features such as blinding, randomization and text scores. One tree also
-received the start year.
-
-\paragraph{Training.}
-We used CatBoost~\cite{prokhorenkova2018catboost} with recency weights.
-The text and neighbor models averaged three seeds with 800 trees of depth
-six, learning rate 0.03 and $L_2$ penalty 6. The program models averaged two
-seeds with 650 trees of depth five, learning rate 0.035 and penalty 8.
-We compared these models with logistic regression, similarity kernels and
-a neural alternative.
-
-\paragraph{HINT-lite.}
-We trained our own PyTorch model~\cite{paszke2019pytorch} to learn when
-different kinds of evidence agree. Four text vectors, historical rates
-and phase form six 64-dimensional nodes. A four-head self-attention
-layer~\cite{vaswani2017attention} mixes the nodes. A classifier reads their
-mean and adds a phase bias. We used AdamW, recency-weighted binary
-cross-entropy and early stopping on a 15\% inner holdout grouped by trial.
-We averaged five seeds. The network uses no pretrained HINT predictions.
-
-\subsection{From two records to one forecast}
+\subsection{The final ensemble}
 \label{sec:final}
 
-We combined models on the log-odds scale, clipping probabilities to
-$[10^{-5},1-10^{-5}]$ before conversion. The base ensemble, submission 15,
-gave 38.75\% to the Midterm refit, 22.5\% to the neighbor model, 1.25\% to
-the text model and 22.5\% and 15\% to the program models without and with
-year, respectively. We averaged these logits within trial, weighting
-Phases I, II and III by 3, 1 and 0.2. These empirical weights give more
-influence to the earlier phase. We test this choice against equal weights
-in Section~\ref{sec:gains}. Let $B$ denote the resulting logit.
-
-We then asked when the neural model could add information. Submission 18
-gave HINT-lite 10\% on single-phase trials. Submission 24 tried 20\%.
-Our final rule used the larger share when we lacked a direct match for a
-drug and indication in the fitting data. We checked indication by disease
-name or three-character ICD code. For neural logit $N$, our intermediate
-prediction was $(1-a)B+aN$, where
+Blending happens in log odds. With $z_c=\mathrm{logit}\,\mathrm{clip}(p_c,10^{-5},1-10^{-5})$,
+the base ensemble (file~15) is
 \begin{equation}
- a=\begin{cases}
- 0 & \text{mixed phase (256 rows)},\\
- 0.10 & \text{single phase, match (537)},\\
- 0.20 & \text{single phase, no match (707)}.
- \end{cases}
+\begin{split}
+z ={}& 0.3875\,z_{\texttt{mid\_file13}} + 0.2250\,z_{\texttt{kt2\_nn}}\\
+ &+ 0.0125\,z_{\texttt{knowtext\_cb}} + 0.2250\,z_{\texttt{program\_tree}}\\
+ &+ 0.1500\,z_{\texttt{program\_year}},
+\end{split}
+\label{eq:blend}
 \end{equation}
-The counts refer to the test set.
-
-Finally, we trained a depth-five CatBoost model with 350 trees on one
-record per trial. It summarized outcomes of similar fitting trials with
-strictly earlier start years using treatment, disease and protocol similarity.
-With its logit $H$, \textbf{submission 26} predicts
+where the Midterm retains the largest share. We pool logits over records $T_i$ of one trial,
 \begin{equation}
- p_{26}=\sigma\!\left(0.95[(1-a)B+aN]+0.05H\right).
+\tilde z_i=\frac{\sum_{j\in T_i} a_{\mathrm{ph}(j)}\,z_j}{\sum_{j\in T_i} a_{\mathrm{ph}(j)}},
+\qquad a=(3,\,1,\,0.2)
+\label{eq:pool}
+\end{equation}
+giving more weight to the earlier phase. For single-phase trials files 18 and 24
+gave HINT-lite's logit $N_i$ a 10\% and 20\% share, respectively.
+
+\paragraph{When to rely on the neural model.}
+We trusted the program trees more when a drug and indication matched a fitting
+trial. File~26 uses 10\% HINT-lite for the 537 single-phase test rows with such
+a match by disease name or ICD category.
+It uses 20\% for the 707 without a match and zero for all 256 mixed-phase rows.
+We also trained a 350-tree, depth-five CatBoost model on one record per trial.
+Its logit $H_i$ uses protocol design and outcomes from similar fitting trials that
+started strictly earlier. With neural share $b_i$, our final prediction is
+\begin{equation}
+ p_i=\sigma\!\left(0.95[(1-b_i)\tilde z_i+b_iN_i]+0.05H_i\right).
  \label{eq:final}
 \end{equation}
-We refit the selected components on all 9,050 labeled rows for test
-prediction and submitted one probability for each of the 1,500 test IDs.
+We submitted all 1,500 probabilities without using HINT checkpoint outputs.
+
+\subsection{Selecting the last experiments}
+To prioritize files 26--28, we fixed a selection rule relative to our best public submission at the time, file~18.
+\begin{equation}
+ S=0.4F+0.4G+0.2W .
+ \label{eq:score}
+\end{equation}
+$F$ and $G$ measure changes in forward and gap loss, weighting the three periods
+25\%, 25\% and 50\% from oldest to newest. $W$ is the largest loss increase
+across the six time windows, official validation and pooled CV, or zero if none
+regressed. We prioritized candidates scoring below zero in at least 75\% of 2,000 paired
+bootstrap draws, giving each trial a common Poisson(1) weight across all checks.
