@@ -1,6 +1,19 @@
 # Final Project | Clinical trial outcome prediction
 
-**Writing the report?** Start with [model development and results](MODEL_DEVELOPMENT.md) for the comparison table, why each model changed and the controlled experiments. Use the [validation guide](part%202/VALIDATION.md) for how we evaluated changes and the [submission ledger](part%202/submissions/LEDGER.md) for exact files and scores.
+## Gradescope submission
+
+The [submission folder](submission/) contains the two files to upload separately.
+
+| Assignment | Upload |
+| --- | --- |
+| `final-code` | [final-code.zip](submission/final-code.zip) |
+| `final-report` | [final-report.pdf](submission/final-report.pdf) |
+
+The code ZIP opens to a single `final/` folder. The Kaggle predictions are separate from the Gradescope uploads. To review the executed notebooks in this checkout, open [Part 1](01_part1.ipynb), [the selected ensemble](02_final_model.ipynb) or [the experiments](03_experiments.ipynb). Each runs independently in a Python 3.12 Jupyter environment with the [replay packages](requirements-replay.txt). See [packaging instructions](packaging/BUILD.md) to refresh both uploads.
+
+## Project guide
+
+Start with [model development and results](MODEL_DEVELOPMENT.md) for the comparison table, why each model changed and the controlled experiments. Use the [validation guide](part%202/VALIDATION.md) for how we evaluated changes and the [submission ledger](part%202/submissions/LEDGER.md) for exact files and scores.
 
 ## Reported results
 

@@ -1,6 +1,7 @@
 """Build the Gradescope archive from this checkout with Python 3.12."""
 
-import argparse
+import json
+import shutil
 import tarfile
 import subprocess
 import tempfile
@@ -64,68 +65,12 @@ def midterm(code, inputs):
     ).encode()
 
 
-def exploration(code, source):
-    """Recover only the small experiment sources from the team's local archive."""
-    scripts = (
-        "failure_risk",
-        "molecular",
-        "graph_neural",
-        "neural_stacking_bases",
-        "neural_stacking",
-        "program_activity",
-        "last_two",
-        "shift",
-        "shift_gate",
-        "shift_stability",
-    )
-    with ZipFile(source) as archive:
-        for name in scripts:
-            (key,) = [s for s in archive.namelist() if s.endswith(f"/part 2/src/{name}.py")]
-            text = archive.read(key).decode()
-            # These two checks predate the addition of 26-28 to the score table.
-            if name in ("failure_risk", "molecular"):
-                text = text.replace("from score_v1 import ", "from score_v1 import CONTROLS, ")
-                text = text.replace(
-                    '.set_index("model")', '.set_index("model").loc[list(CONTROLS)]'
-                )
-            # The companion refit now has its own output folder.
-            if name == "last_two":
-                text = text.replace(
-                    "from companion_refit import DEST, swap_phase",
-                    "from companion_refit import DEST as COMPANION, swap_phase\n"
-                    "from program_activity import DEST",
-                )
-                text = text.replace('DEST / "other_phase.csv"', 'COMPANION / "other_phase.csv"')
-            # These archived scripts used the original flat import layout.
-            modules = {
-                "features": "models.features",
-                "knowledge": "models.knowledge",
-                "m05_protocol_stack": "models.m05_protocol_stack",
-                "companion_refit": "models.companion_refit",
-                "submission_sprint": "common",
-                "score_v1": "evaluation.score_v1",
-                "validation": "evaluation.validation",
-                "validation_splits": "evaluation.splits",
-                "neural_stacking_bases": "variants.exploratory.neural_stacking_bases",
-                "program_activity": "variants.exploratory.program_activity",
-            }
-            for old, new in modules.items():
-                text = text.replace(f"from {old} import", f"from {new} import")
-            text = text.replace("import score_v1", "from evaluation import score_v1")
-            text = text.replace("import shift", "from variants.exploratory import shift")
-            text = text.replace(
-                "Run from part 2 with python src/shift.py.",
-                "Run from part 2/src with python -m variants.exploratory.shift.",
-            )
-            code[f"part 2/src/variants/exploratory/{name}.py"] = text.encode()
-
-
 def format_archived_code(code):
     """Format the copied sources without editing the historical versions."""
     with tempfile.TemporaryDirectory() as directory:
         files = {}
         for name, contents in code.items():
-            if name.endswith(".py") and ("/midterm/" in name or "/exploratory/" in name):
+            if name.endswith(".py") and "/midterm/" in name:
                 path = Path(directory) / Path(name).name
                 path.write_bytes(contents)
                 files[name] = path
@@ -172,18 +117,7 @@ def pack(inputs):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--screens",
-        type=Path,
-        required=True,
-        help="Path to the archived exploratory experiments ZIP",
-    )
-    args = parser.parse_args()
-    code = {
-        name: (HERE / name).read_bytes()
-        for name in ("README.md", "run.py", "requirements-refit.txt")
-    }
+    code = {}
     for pattern in (
         "part 1/*.py",
         "part 1/q2_hint_inference.ipynb",
@@ -218,12 +152,7 @@ def main():
     ledger = "part 2/submissions/LEDGER.md"
     inputs[ledger] = inputs[ledger].split(b"## Decision record")[0].rstrip() + b"\n"
     midterm(code, inputs)
-    exploration(code, args.screens)
     format_archived_code(code)
-    # Match the version that produced the paper PNG metadata.
-    code["requirements-replay.txt"] = code["requirements-replay.txt"].replace(
-        b"matplotlib==3.11.1", b"matplotlib==3.11.2"
-    )
     checks = []
     for line in (PROJECT / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ", 1)
@@ -234,7 +163,23 @@ def main():
         checks.append(line)
     code["SHA256SUMS"] = ("\n".join(checks) + "\n").encode()
     code["inputs.tar.xz"] = pack(inputs)
-    dest = HERE / "dist/final.zip"
+    # The top level has three reading paths. Keep the supporting project layout
+    # intact so relative imports and evidence checks run just as in a checkout.
+    code["requirements-refit.txt"] = (HERE / "requirements-refit.txt").read_bytes()
+    code = {"src/" + name: data for name, data in code.items()}
+    code["README.md"] = (HERE / "README.md").read_bytes()
+    code["run.py"] = (PROJECT / "run.py").read_bytes()
+    for name in ("01_part1.ipynb", "02_final_model.ipynb", "03_experiments.ipynb"):
+        notebook = (PROJECT / name).read_bytes()
+        for cell in json.loads(notebook)["cells"]:
+            if cell["cell_type"] == "code" and (
+                cell["execution_count"] is None
+                or any(output["output_type"] == "error" for output in cell["outputs"])
+            ):
+                raise ValueError(f"Run every cell successfully in {name} before building")
+        code[name] = notebook
+
+    dest = PROJECT / "submission/final-code.zip"
     dest.parent.mkdir(exist_ok=True)
     tmp = dest.with_suffix(".tmp")
     with ZipFile(tmp, "w") as archive:
@@ -244,7 +189,12 @@ def main():
             entry = ZipInfo("final/" + name)
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    report = dest.with_name("final-report.pdf")
+    staged_pdf = report.with_suffix(".tmp")
+    shutil.copyfile(PROJECT / "report/final-report.pdf", staged_pdf)
     tmp.replace(dest)
+    staged_pdf.replace(report)
+    print(f"{report} ({report.stat().st_size:,} bytes)")
     print(
         f"{dest} ({dest.stat().st_size:,} bytes, {len(code)} files, {len(inputs)} packed inputs)"
     )

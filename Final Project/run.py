@@ -7,10 +7,15 @@ import sys
 import tarfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parent
+# The archive mirrors the project under src. A checkout already contains the inputs.
+ROOT = BASE / "src" if (BASE / "src/verify.py").is_file() else BASE
 
 
 def prepare():
+    """Expand the bundled inputs once per run, without overwriting modified files."""
+    if ROOT == BASE:
+        return
     with tarfile.open(ROOT / "inputs.tar.xz", "r:xz") as archive:
         for member in archive:
             name = Path(member.name)
@@ -33,15 +38,29 @@ def prepare():
                     out.write(data)
 
 
+def notebook_setup():
+    """Make the same imports work in the project checkout and the extracted submission."""
+    prepare()
+    for directory in ("part 1", "part 2/src", "report"):
+        path = str(ROOT / directory)
+        if path not in sys.path:
+            sys.path.insert(0, path)
+    return ROOT
+
+
 def compare_q2():
+    """Compare predictions on identical test IDs without any test outcomes."""
     import pandas as pd
 
     test = pd.read_csv(ROOT / "data/outcome_test.csv", usecols=["ID", "phase"]).set_index("ID")
-    for model, name in [
-        ("HINT", "hint_part1_submission.csv"),
-        ("Midterm", "inputs/midterm_file13_test.csv"),
+    midterm = ROOT / "part 1/inputs/midterm_file13_test.csv"
+    if ROOT == BASE:
+        midterm = ROOT.parent / "Midterm/part2/submissions/13_file10_legacy30.csv"
+    for model, path in [
+        ("HINT", ROOT / "part 1/hint_part1_submission.csv"),
+        ("Midterm", midterm),
     ]:
-        scores = pd.read_csv(ROOT / "part 1" / name, index_col="ID").label
+        scores = pd.read_csv(path, index_col="ID").label
         assert scores.index.is_unique and set(scores.index) == set(test.index)
         test[model] = scores
     test["agreement"] = test.HINT.ge(0.5) == test.Midterm.ge(0.5)
@@ -53,7 +72,7 @@ def compare_q2():
     )
     means = test.groupby("phase").mean()
     means["train+val"] = labeled.groupby("phase").label.mean()
-    print("Q2 phase means and decision agreement\n", means.round(3), flush=True)
+    return means
 
 
 def main():
@@ -65,7 +84,7 @@ def main():
     prepare()
     if args.prepare_only:
         return
-    compare_q2()
+    print("Q2 phase means and decision agreement\n", compare_q2().round(3), flush=True)
     for name in ("verify.py", "report/evidence.py", "report/figures.py"):
         subprocess.run(
             [sys.executable, name],
@@ -73,7 +92,7 @@ def main():
             check=True,
             env=dict(os.environ, MPLBACKEND="Agg", FINAL_USE_REFIT="0"),
         )
-    print("Replay complete. See report/fig for the paper figures.")
+    print("Replay complete. Paper figures are in", (ROOT / "report/fig").relative_to(BASE))
 
 
 if __name__ == "__main__":

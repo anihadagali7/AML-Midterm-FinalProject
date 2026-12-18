@@ -2,6 +2,10 @@
 
 ## [Final Project · Clinical trial outcomes](Final%20Project/README.md)
 
+**[Gradescope submission folder](Final%20Project/submission/)** · [Code ZIP](Final%20Project/submission/final-code.zip) · [Report PDF](Final%20Project/submission/final-report.pdf)
+
+Read the executed notebooks for [Part 1](Final%20Project/01_part1.ipynb), [the selected ensemble](Final%20Project/02_final_model.ipynb) and [the experiments](Final%20Project/03_experiments.ipynb).
+
 [Report checklist and figures](Final%20Project/README.md#report-checklist) · [Model development](Final%20Project/MODEL_DEVELOPMENT.md) · [Validation and replay](Final%20Project/part%202/VALIDATION.md) · [Submission ledger](Final%20Project/part%202/submissions/LEDGER.md)
 
 The [Part 1 evaluation](Final%20Project/part%201/README.md) uses the original pretrained HINT predictions.

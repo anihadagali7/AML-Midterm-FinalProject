@@ -62,7 +62,8 @@ def measure(df, uploads):
     return scores
 
 
-def main():
+def evaluate_models(show_errors=False):
+    """Recompute the four validation summaries, ablations and hindsight controls."""
     recorded = pd.read_csv(
         P2 / "results/validation/scored.csv", dtype={"model": str}
     ).set_index("model")
@@ -95,7 +96,7 @@ def main():
             records[name] = pd.concat(
                 [ev[["ID", "trial_id", "phase", "label"]], loss(ev, logits)], axis=1
             )
-            if name == "official":
+            if name == "official" and show_errors:
                 official_checks(ev, final["26"])
 
     # Combine each repeat before computing its phase means.
@@ -116,6 +117,11 @@ def main():
         }
     )
     np.testing.assert_allclose(result.loc[uploads], recorded[list(suites)], rtol=0, atol=6e-9)
+    return result
+
+
+def main():
+    result = evaluate_models(show_errors=True)
     print(
         result.loc[
             [

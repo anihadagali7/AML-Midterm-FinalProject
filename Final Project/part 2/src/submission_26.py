@@ -74,16 +74,22 @@ def program_pairs():
     return pairs
 
 
-def adaptive_blend(train, rows, pooled, neural):
-    """Use 10% HINT-lite for a known pair, 20% for no match and 0% for mixed phases."""
+def neural_weights(train, rows):
+    """Choose the neural weight from coverage in the fitting trials only."""
     pairs = program_pairs()
     seen = set().union(*(pairs[trial] for trial in train.trial_id.unique()))
     no_match = np.array([seen.isdisjoint(pairs[trial]) for trial in rows.trial_id])
     mixed = rows.phase_detail.str.contains("/").to_numpy()
 
+    return np.where(mixed, 0.0, np.where(no_match, 0.20, 0.10))
+
+
+def adaptive_blend(train, rows, pooled, neural):
+    """Keep the pooled estimate for mixed designs and blend HINT-lite for single phases."""
+    weight = neural_weights(train, rows)
     known = 0.90 * pooled + 0.10 * neural  # File 18
     unseen = 0.80 * pooled + 0.20 * neural  # File 24
-    return np.where(mixed, pooled, np.where(no_match, unseen, known))
+    return np.where(weight == 0, pooled, np.where(weight == 0.20, unseen, known))
 
 
 def with_history(base, earlier):
