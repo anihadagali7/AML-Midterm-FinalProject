@@ -1,0 +1,6 @@
+-r requirements-replay.txt
+catboost==1.2.10
+torch==2.15.0
+transformers==4.57.6
+joblib==1.6.0
+threadpoolctl==3.8.0

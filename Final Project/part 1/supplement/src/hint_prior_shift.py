@@ -8,7 +8,6 @@ import pandas as pd
 from scipy.optimize import brentq
 from scipy.special import expit, logit
 
-
 HERE = Path(__file__).resolve().parents[2]
 DATA = HERE.parent / "data"
 PHASES = ("I", "II", "III")
@@ -35,11 +34,17 @@ def score_history(history):
         for name, predicted in phase_priors(history, year).items():
             loss = -(rates * np.log(predicted) + (1 - rates) * np.log1p(-predicted))
             for phase in PHASES:
-                rows.append({
-                    "train_through": year, "prior": name, "phase": phase,
-                    "n": counts.loc[phase], "observed_rate": rates.loc[phase],
-                    "forecast_rate": predicted.loc[phase], "constant_log_loss": loss.loc[phase],
-                })
+                rows.append(
+                    {
+                        "train_through": year,
+                        "prior": name,
+                        "phase": phase,
+                        "n": counts.loc[phase],
+                        "observed_rate": rates.loc[phase],
+                        "forecast_rate": predicted.loc[phase],
+                        "constant_log_loss": loss.loc[phase],
+                    }
+                )
     return pd.DataFrame(rows)
 
 
@@ -69,7 +74,10 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     columns = ["trial_id", "start_year", "phase", "label"]
     history = pd.concat(
-        [pd.read_csv(DATA / f"outcome_{split}.csv", usecols=columns) for split in ("train", "val")],
+        [
+            pd.read_csv(DATA / f"outcome_{split}.csv", usecols=columns)
+            for split in ("train", "val")
+        ],
         ignore_index=True,
     )
     assert not history.start_year.ge(2014).any()
@@ -85,7 +93,9 @@ def main():
     test = align(pd.read_csv(DATA / "outcome_test.csv", usecols=["ID", "phase"]), template)
     original = align(pd.read_csv(HERE / "hint_part1_submission.csv"), template).label
     logits = logit(original)
-    assert len(test) == 1500 and test.phase.value_counts().to_dict() == dict.fromkeys(PHASES, 500)
+    assert len(test) == 1500 and test.phase.value_counts().to_dict() == dict.fromkeys(
+        PHASES, 500
+    )
 
     # Move the phase mean toward a prior without changing its within-phase ranking.
     # The smallest candidate isolates the strongest and most consistent direction.
@@ -111,12 +121,18 @@ def main():
             # Adding a constant to the logits changes mean log loss by
             # A - shift * prevalence, exactly, regardless of which trials succeed.
             normalizer = (np.logaddexp(0, z + shift) - np.logaddexp(0, z)).mean()
-            summary.append({
-                "variant": name, "phase": phase, "original_mean": before,
-                "shifted_mean": target, "logit_shift": shift,
-                "break_even_rate": normalizer / shift if shift else np.nan,
-                "forecast_rate": estimate, "delta_if_forecast_is_correct": normalizer - shift * estimate,
-            })
+            summary.append(
+                {
+                    "variant": name,
+                    "phase": phase,
+                    "original_mean": before,
+                    "shifted_mean": target,
+                    "logit_shift": shift,
+                    "break_even_rate": normalizer / shift if shift else np.nan,
+                    "forecast_rate": estimate,
+                    "delta_if_forecast_is_correct": normalizer - shift * estimate,
+                }
+            )
         assert np.isfinite(updated).all() and ((0 < updated) & (updated < 1)).all()
         template.assign(label=updated).to_csv(args.output / f"{name}.csv", index=False)
         if name == "02_phase1_half_recent":

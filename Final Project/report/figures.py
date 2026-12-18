@@ -70,7 +70,10 @@ def reasons():
 
 def attribution():
     data = pd.read_csv(P2 / "attribution.csv", index_col=0)
-    data = -1000 * data.loc[["pooling", "neighbors", "program", "weights"], ["forward", "official"]]
+    data = (
+        -1000
+        * data.loc[["pooling", "neighbors", "program", "weights"], ["forward", "official"]]
+    )
     fig, ax = plt.subplots(figsize=(3.45, 1.7))
     y = np.arange(len(data))[::-1]
     ax.set_yticks(y, ["Trial pooling", "Neighbors", "Program trees", "Base weights"])

@@ -1,6 +1,6 @@
 # Part 2 selection rule · locked December 16
 
-[Scorer](src/score_v1.py) · [Six controls and three final candidates](results/validation/score_v1/scores.csv) · [All eight checks](results/validation/score_v1/checks.csv) · [Phase differences](results/validation/score_v1/phases.csv)
+[Scorer](src/evaluation/score_v1.py) · [Six controls and three final candidates](results/validation/score_v1/scores.csv) · [All eight checks](results/validation/score_v1/checks.csv) · [Phase differences](results/validation/score_v1/phases.csv)
 
 Keep Final file 18 fixed as the reference for every run. Use the same [13 restored splits](VALIDATION.md) and compute candidate minus reference log loss, weighting phases equally. Negative means improvement. For each grouped CV repeat pool the three out-of-fold predictions by row before scoring, then average the two repeat scores.
 
@@ -42,4 +42,4 @@ The public ranking reversed by a small margin. These two results are insufficien
 
 ## Replay
 
-Run `python src/final_models.py` here to reproduce the nine-model tables in `generated/benchmark/score_v1/` and print the paired comparisons. Run `python src/score_v1.py` for the original six controls in `generated/benchmark/controls/`. Use `python src/test_score_v1.py` to check weights, reference, paired draws and split differences.
+From `part 2/src` run `python -m compare_finalists` to reproduce the nine-model tables in `generated/benchmark/score_v1/` and print the paired comparisons. Run `python -m evaluation.score_v1` for the original six controls in `generated/benchmark/controls/`. Use `python -m evaluation.test_score_v1` to check weights, reference, paired draws and split differences.

@@ -51,7 +51,7 @@ Adding the embedding components reduced forward loss by **0.00686** versus rates
 
 ### Neighbors, pooling and program history
 
-The largest public step within the Final came between files 01 and 07. The reduction of 0.00354 accounts for 82% of the 0.00434 improvement from 01 to 26. To separate the changes locally we [averaged each contribution](part%202/src/gain_audit.py) over all 24 orders of adding the four changes. This shares interactions among components. Only local predictions are available for this decomposition.
+The largest public step within the Final came between files 01 and 07. The reduction of 0.00354 accounts for 82% of the 0.00434 improvement from 01 to 26. To separate the changes locally we [averaged each contribution](part%202/src/variants/gain_audit.py) over all 24 orders of adding the four changes. This shares interactions among components. Only local predictions are available for this decomposition.
 
 | Change from 01 to 07 | Official Δ | Forward Δ |
 | --- | ---: | ---: |

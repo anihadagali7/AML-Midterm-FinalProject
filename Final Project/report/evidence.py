@@ -12,9 +12,10 @@ P2 = ROOT / "part 2"
 sys.path.insert(0, str(P2 / "src"))
 
 from common import load
-from final_models import predict
-from validation import components, loss, recipes, signal
-from validation_splits import CV, GAPS, TIME, folds
+from compare_finalists import predict
+from evaluation.splits import CV, GAPS, TIME, folds
+from evaluation.validation import components, loss, recipes, signal
+from submission_26 import adaptive_blend, with_history
 
 CORE = ["mid_file13", "knowtext_cb", "kt2_nn", "program_tree", "program_year", "hint_lite"]
 
@@ -42,11 +43,17 @@ def official_checks(ev, final):
 
 
 def measure(df, uploads):
+    """Score actual uploads and the hindsight choice of one model per trial."""
     # Each phase gets 1/3 of the total, including after pooling the folds of a CV repeat.
     assert df.ID.is_unique and df.groupby("trial_id").label.nunique().max() == 1
     weights = 1 / (3 * df.groupby("phase").phase.transform("size"))
     np.testing.assert_allclose(weights.sum(), 1)
-    trial = df[uploads + CORE + ["earlier"] + CONTROLS].mul(weights, axis=0).groupby(df.trial_id).sum()
+    trial = (
+        df[uploads + CORE + ["earlier"] + CONTROLS]
+        .mul(weights, axis=0)
+        .groupby(df.trial_id)
+        .sum()
+    )
     scores = trial[uploads + CONTROLS].sum()
     # Minimize AFTER grouping, so both phase rows use the same model.
     for label, keys in [("uploads", uploads), ("six", CORE), ("seven", CORE + ["earlier"])]:
@@ -56,7 +63,9 @@ def measure(df, uploads):
 
 
 def main():
-    recorded = pd.read_csv(P2 / "results/validation/scored.csv", dtype={"model": str}).set_index("model")
+    recorded = pd.read_csv(
+        P2 / "results/validation/scored.csv", dtype={"model": str}
+    ).set_index("model")
     uploads = recorded.index.tolist()
     assert len(uploads) == 14
     records = {}
@@ -68,20 +77,38 @@ def main():
             early = recipes(frame, rows, signal(train, rows))
             base = {k: logit(frame[k].clip(1e-5, 1 - 1e-5).to_numpy()) for k in CORE}
             logits = {**early, **controls, **final, **base, "earlier": saved[name][0]}
-            # Undo only the last 5% blend to hold the coverage rule fixed.
-            logits["adaptive"] = (final["26"] - 0.05 * logits["earlier"]) / 0.95
-            logits["earlier_only"] = 0.95 * controls["18"] + 0.05 * logits["earlier"]
+
+            # Table 4 changes one input at a time. Start from the fixed 10% blend
+            # for the history-only control and omit history for the adaptive control.
+            logits["adaptive"] = adaptive_blend(train, rows, controls["15"], base["hint_lite"])
+            logits["earlier_only"] = with_history(controls["18"], logits["earlier"])
+            np.testing.assert_array_equal(
+                with_history(logits["adaptive"], logits["earlier"]), final["26"]
+            )
+
+            # Hold the file 15 components fixed when comparing phase pooling rules.
             unpooled = recipes(frame, rows, 0, pool=False)["15"]
             logits["unpooled"] = unpooled
-            logits["equal_pool"] = pd.Series(unpooled).groupby(rows.trial_id).transform("mean").to_numpy()
+            logits["equal_pool"] = (
+                pd.Series(unpooled).groupby(rows.trial_id).transform("mean").to_numpy()
+            )
             records[name] = pd.concat(
                 [ev[["ID", "trial_id", "phase", "label"]], loss(ev, logits)], axis=1
             )
             if name == "official":
                 official_checks(ev, final["26"])
+
+    # Combine each repeat before computing its phase means.
     for i in range(2):
-        records[f"repeat{i}"] = pd.concat([records[k] for k in CV[3 * i : 3 * i + 3]], ignore_index=True)
-    suites = {"official": ["official"], "forward": TIME, "gap": GAPS, "cv": ["repeat0", "repeat1"]}
+        records[f"repeat{i}"] = pd.concat(
+            [records[k] for k in CV[3 * i : 3 * i + 3]], ignore_index=True
+        )
+    suites = {
+        "official": ["official"],
+        "forward": TIME,
+        "gap": GAPS,
+        "cv": ["repeat0", "repeat1"],
+    }
     result = pd.DataFrame(
         {
             suite: pd.concat([measure(records[k], uploads) for k in keys], axis=1).mean(axis=1)
